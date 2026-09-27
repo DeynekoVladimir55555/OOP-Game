@@ -23,6 +23,7 @@ namespace Game{
                 return right_cell;
             break;
         }
+        return nullptr;
     }
 
     void Cell2D::set_status(CellStatus new_stat){

@@ -1,8 +1,9 @@
 #pragma once
 #include <cstddef>
-#include "../Level/Map/Cell2D.h"
+#include "../../Constants.h"
 
 namespace Game{
+    class Cell2D;
 
     class Robot{
         size_t hp, max_hp;
