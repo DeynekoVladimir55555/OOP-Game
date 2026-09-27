@@ -1,18 +1,17 @@
+#pragma once
 #include "Cell2D.h"
 
 namespace Game{
-    enum MapType2D{
-        DECART,
-        CYCLED
-    };
-
     class Map2D{
-        int size_x, size_y;
+        int lines, cols;
         Cell2D** map;
 
     public:
-        Map2D(int size_x, int size_y);
+        Map2D();
         ~Map2D();
-        void init(MapType2D type);
+        void init(MapType2D type, int lines, int cols);
+        Cell2D* get_cell(int line, int col) const;
+        int line_count();
+        int cols_count();
     };
 }

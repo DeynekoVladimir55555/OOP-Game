@@ -1,6 +1,10 @@
+#pragma once
+#include "../../../Constants.h"
+
 namespace Game{
     class Cell2D{
         int x, y;
+        CellStatus status;
         Cell2D* up_cell;
         Cell2D* right_cell;
         Cell2D* down_cell;
@@ -8,8 +12,13 @@ namespace Game{
 
     public:
         Cell2D():Cell2D(0, 0){}
-        explicit Cell2D(int x, int y):x(x),y(y),up_cell(nullptr),right_cell(nullptr),down_cell(nullptr),left_cell(nullptr){}
+        explicit Cell2D(int x, int y):x(x),y(y),up_cell(nullptr),
+        right_cell(nullptr),down_cell(nullptr),left_cell(nullptr),status(FREE){}
         ~Cell2D(){};
+
         void set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left);
+        Cell2D* get_sibling(ActionDirection direction);
+        void set_status(CellStatus new_stat);
+        CellStatus get_status();
     };
 }

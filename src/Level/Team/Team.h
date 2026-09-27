@@ -12,6 +12,6 @@ namespace Game{
 
         void init(Utils::Logger* logger);
         void add_player(Player* player);
-        bool turn();
+        bool make_turn();
     };
 }

@@ -10,6 +10,7 @@ namespace Game{
         Bot();
         ~Bot();
 
-        void init(int team_id, Utils::Logger* lg) override;
+        void init(int team_id, Utils::Logger* lg, Cell2D* cell) override;
+        bool make_turn() override;
     };
 }

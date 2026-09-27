@@ -10,7 +10,7 @@ namespace Game{
         
     }
 
-    void Player::init(int team_id, Utils::Logger* lg){
+    void Player::init(int team_id, Utils::Logger* lg, Cell2D* cell){
         this->team_id = team_id;
         this->logger = lg;
         

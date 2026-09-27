@@ -1,24 +1,27 @@
 #include "Map2D.h"
 
 namespace Game{
-    Map2D::Map2D(int size_x, int size_y)
-    :size_x(size_x),size_y(size_y){
-        map = new Cell2D*[size_y];
-        for (int i = 0; i < size_x; i++){
-            map[i] = new Cell2D[size_x];
-        }
+    Map2D::Map2D(){
+
     }
 
     Map2D::~Map2D(){
-        for (int i = 0; i < size_y; i++){
+        for (int i = 0; i < lines; i++){
             delete[] map[i];
         }
         delete[] map;
     }
 
-    void Map2D::init(MapType2D type){
-        for (int i = 0; i < size_y; i++){
-            for (int j = 0; j < size_x; j++){
+    void Map2D::init(MapType2D type, int lines, int cols){
+        this->lines = lines;
+        this->cols = cols;
+        map = new Cell2D*[lines];
+        for (int i = 0; i < lines; i++){
+            map[i] = new Cell2D[cols];
+        }
+
+        for (int i = 0; i < lines; i++){
+            for (int j = 0; j < cols; j++){
                 Cell2D* up = nullptr;
                 Cell2D* right = nullptr;
                 Cell2D* down = nullptr;
@@ -26,21 +29,33 @@ namespace Game{
                 switch (type) {
                     case DECART:{
                         if (i != 0){ up = &map[i-1][j]; }
-                        if (i != size_y - 1){down = &map[i][j-1]; }
-                        if (j != 0){ left = &map[i-1][j]; }
-                        if (j != size_x - 1){right = &map[i][j+1]; }
+                        if (i != lines - 1){ down = &map[i+1][j]; }
+                        if (j != 0){ left = &map[i][j-1]; }
+                        if (j != cols - 1){ right = &map[i][j+1]; }
                         break;
                     }
                     case CYCLED:{
-                        up = &map[(i - 1) % size_y][j];
-                        down = &map[(i + 1) % size_y][j];
-                        left = &map[i][(j - 1) % size_x];
-                        right = &map[i][(j + 1) % size_x];
+                        up = &map[(i - 1) % lines][j];
+                        down = &map[(i + 1) % lines][j];
+                        left = &map[i][(j - 1) % cols];
+                        right = &map[i][(j + 1) % cols];
                         break;
                     }
                 }
                 map[i][j].set_siblings(up, right, down, left);
             }
         }
+    }
+
+    Cell2D* Map2D::get_cell(int line, int col) const{
+        return &map[line][col];
+    }
+
+    int Map2D::line_count(){
+        return lines;
+    }
+
+    int Map2D::cols_count(){
+        return cols;
     }
 }

@@ -7,4 +7,28 @@ namespace Game{
         down_cell = down;
         left_cell = left;
     }
+
+    Cell2D* Cell2D::get_sibling(ActionDirection direction){
+        switch (direction){
+            case UP:
+                return up_cell;
+            break;
+            case DOWN:
+                return down_cell;
+            break;
+            case LEFT:
+                return left_cell;
+            break;
+            case RIGHT:
+                return right_cell;
+            break;
+        }
+    }
+
+    void Cell2D::set_status(CellStatus new_stat){
+        status = new_stat;
+    }
+    CellStatus Cell2D::get_status(){
+        return status;
+    }
 }

@@ -22,4 +22,5 @@ target_include_directories(MyProject PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Level/Team
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Loggers
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Units
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Visualisation
 )

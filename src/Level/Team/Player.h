@@ -1,5 +1,6 @@
 #pragma once
 #include "../../Loggers/Logger.h"
+#include "../Map/Cell2D.h"
 
 namespace Game{
     class Player{
@@ -10,7 +11,7 @@ namespace Game{
         Player();
         virtual ~Player();
 
-        virtual void init(int team_id, Utils::Logger* lg);
-        virtual bool turn() = 0;
+        virtual void init(int team_id, Utils::Logger* lg, Cell2D* cell);
+        virtual bool make_turn() = 0;
     };
 }

@@ -13,7 +13,11 @@ namespace Game{
         teammates.push_back(player);
     }
     
-    bool Team::turn(){
-        
+    bool Team::make_turn(){
+        bool turn = false;
+        for (int i = 0; i < teammates.size(); i++){
+            turn |= teammates[i]->make_turn();
+        }
+        return turn;
     }
 }

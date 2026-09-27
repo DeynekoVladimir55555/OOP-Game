@@ -1,0 +1,17 @@
+#pragma once
+#include "../Level/Map/Map2D.h"
+
+
+namespace Utils{
+    class Renderer{
+        char cell_corner, cell_horisontal, cell_vertical;
+
+        public:
+            Renderer();
+            ~Renderer();
+
+            void render_map(Game::Map2D* map);
+            void render_cell_horisontal_line(Game::Cell2D* cell);
+            void render_cell_middle_line(Game::Cell2D* cell);
+    };
+}

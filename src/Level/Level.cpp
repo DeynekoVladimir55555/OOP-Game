@@ -5,8 +5,10 @@ namespace Game{
 
     Level::~Level(){}
 
-    void Level::init(Utils::Logger* lg){
+    void Level::init(Utils::Logger* lg, Utils::Renderer* rd){
+        Level::set_map(nullptr);
         logger = lg;
+        renderer = rd;
 
         Team* team1 = new Team();
         Team* team2 = new Team();
@@ -14,20 +16,20 @@ namespace Game{
         team2->init(logger);
 
         Human* human = new Human();
-        human->init(0, logger);
+        human->init(0, logger, map->get_cell(0, 0));
         team1->add_player(human);
 
         Bot* bot = new Bot();
-        bot->init(0, logger);
-        team1->add_player(bot);
-
+        bot->init(0, logger, map->get_cell(2, 2));
+        team2->add_player(bot);
+/*
         bot = new Bot();
         bot->init(0, logger);
         team2->add_player(bot);
 
         bot = new Bot();
         bot->init(0, logger);
-        team2->add_player(bot);
+        team2->add_player(bot);*/
 
         teams.push_back(team1);
         teams.push_back(team2);
@@ -37,9 +39,25 @@ namespace Game{
         int losers;
         do {
             losers = 0;
-            
+            for (int i = 0; i < teams.size(); i++){
+                render();
+                losers += teams[i]->make_turn() ? 0 : 1;
+            }
         }
-        while (teams.size() - losers <= 1);
+        while (teams.size() - losers > 1);
+        return;
+    }
 
+    void Level::set_map(Map2D* map){
+        if (map){
+            this->map = map;
+            return;
+        }
+        this->map = new Map2D();
+        this->map->init(DECART, 5, 5);
+    }
+
+    void Level::render(){
+        renderer->render_map(map);
     }
 }

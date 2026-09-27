@@ -1,10 +1,12 @@
 #include "Robot.h"
+#include "iostream"
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
         attack(0),exp(0),level_up_exp(0),level(0){}
 
-    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack){
+    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell){
+        this->cell = cell;
         this->team_id = team_id;
         set_max_hp(max_hp);
         set_max_energy(max_energy);
@@ -53,5 +55,29 @@ namespace Game{
         exp -= level_up_exp;
 
         level_up_exp += level * 100;
+    }
+
+    bool Robot::move(ActionDirection direction){
+        Cell2D* destination = cell->get_sibling(direction);
+        if (!destination){
+            std::cout << "End of map.";
+            return false;
+        }
+
+        switch (destination->get_status()){
+            case FREE:
+                cell->set_status(FREE);
+                cell = destination;
+                cell->set_status(OCCUPATED);
+                return true;
+            break;
+            case BLOCKED:
+                std::cout << "Blocked\n";
+            break;
+            case OCCUPATED:
+                std::cout << "Enemy detected\n";
+            break;
+        }
+        return false;
     }
 }

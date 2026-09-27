@@ -5,11 +5,13 @@
 namespace Game{
     class Human : public Player{
         Robot* unit;
+        bool is_dead;
 
         public:
             Human();
             ~Human();
 
-            void init(int team_id, Utils::Logger* lg) override;
+            void init(int team_id, Utils::Logger* lg, Cell2D* cell) override;
+            bool make_turn() override;
     };
 }
