@@ -1,0 +1,15 @@
+#pragma once
+#include "Player.h"
+#include "../../Units/Robot.h"
+
+namespace Game{
+    class Human : public Player{
+        Robot* unit;
+
+        public:
+            Human();
+            ~Human();
+
+            void init(int team_id, Utils::Logger* lg) override;
+    };
+}

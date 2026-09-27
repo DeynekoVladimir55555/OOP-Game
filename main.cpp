@@ -1,6 +1,18 @@
-#include "robot.h"
+#include "src/Level/Level.h"
+#include "src/Loggers/Logger.h"
+#include "src/Loggers/FileLogger.h"
+
+using namespace Game;
+using namespace Utils;
+
 
 int main(){
-    Robot robot(1, 1, 1, 1, 1, 1, 1, 1);
+    Utils::Logger* logger = new Utils::FileLogger();
+    
+    Level* level = new Level();
+    level->init(logger);
+
+    
+
     return 0;
 }

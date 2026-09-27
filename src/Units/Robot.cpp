@@ -1,0 +1,57 @@
+#include "Robot.h"
+
+namespace Game{
+    Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
+        attack(0),exp(0),level_up_exp(0),level(0){}
+
+    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack){
+        this->team_id = team_id;
+        set_max_hp(max_hp);
+        set_max_energy(max_energy);
+        this->attack = attack;
+
+        hp = max_hp;
+        energy = max_energy;
+        level_up();
+    }
+
+    void Robot::set_hp(size_t hp){
+        if (hp < max_hp){
+            this->hp = hp;
+        }
+        else{
+            this->hp = max_hp;
+        }
+    }
+
+    void Robot::set_max_hp(size_t max_hp){
+        this->max_hp = max_hp;
+    }
+
+    void Robot::set_energy(size_t energy){
+        if (energy < max_energy){
+            this->energy = energy;
+        }
+        else{
+            this->energy = max_energy;
+        }
+    }
+
+    void Robot::set_max_energy(size_t max_energy){
+        this->max_energy = max_energy;
+    }
+
+    void Robot::increase_exp(size_t exp){
+        this->exp += exp;
+        if (this->exp >= level_up_exp){
+            level_up();
+        }
+    }
+
+    void Robot::level_up(){
+        level++;
+        exp -= level_up_exp;
+
+        level_up_exp += level * 100;
+    }
+}
