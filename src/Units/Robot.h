@@ -6,6 +6,7 @@ namespace Game{
     class Cell2D;
 
     class Robot{
+        bool is_dead;
         size_t hp, max_hp;
         size_t energy, max_energy;
         size_t attack;
@@ -19,11 +20,16 @@ namespace Game{
         Robot();
 
         void init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell);
+        int team();
+        bool same_team(Robot* other);
         void set_hp(size_t hp);
         void set_max_hp(size_t max_hp);
         void set_energy(size_t energy);
         void set_max_energy(size_t max_energy);
         void increase_exp(size_t hp);
+        void hitted(size_t value);
+        Cell2D* get_cell();
         bool move(ActionDirection direction);
+        bool act(Cell2D* cell);
     };
 }

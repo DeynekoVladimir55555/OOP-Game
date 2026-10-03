@@ -29,7 +29,17 @@ namespace Game{
     void Cell2D::set_status(CellStatus new_stat){
         status = new_stat;
     }
+
     CellStatus Cell2D::get_status(){
         return status;
+    }
+
+    void Cell2D::set_unit(Robot* unit){
+        this->unit = unit;
+        status = !unit ? FREE: OCCUPATED;
+    }
+
+    Robot* Cell2D::get_unit(){
+        return unit;
     }
 }

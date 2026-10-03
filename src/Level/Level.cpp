@@ -16,11 +16,15 @@ namespace Game{
         team2->init(logger);
 
         Human* human = new Human();
-        human->init(0, logger, map->get_cell(0, 0));
+        human->init(0, logger, map->get_cell(2, 1));
         team1->add_player(human);
 
         Bot* bot = new Bot();
-        bot->init(0, logger, map->get_cell(2, 2));
+        Cell2D** cells = new Cell2D*[2];
+        for (int i = 0; i < 2; i++){
+            cells[i] = map->get_cell(i, i + 1);
+        }
+        bot->init(1, logger, cells, 2);
         team2->add_player(bot);
 /*
         bot = new Bot();

@@ -23,4 +23,9 @@ namespace Game{
         DECART,
         CYCLED
     };
+
+    enum PlayerType{
+        HUMAN,
+        AI
+    };
 }

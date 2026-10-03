@@ -12,6 +12,8 @@ namespace Game{
             ~Human();
 
             void init(int team_id, Utils::Logger* lg, Cell2D* cell) override;
+
+            PlayerType get_player_type() override;
             bool make_turn() override;
     };
 }

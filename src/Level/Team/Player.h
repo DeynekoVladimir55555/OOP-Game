@@ -5,6 +5,7 @@
 namespace Game{
     class Player{
         int team_id;
+        PlayerType type;
         Utils::Logger* logger;
 
     public:
@@ -12,6 +13,9 @@ namespace Game{
         virtual ~Player();
 
         virtual void init(int team_id, Utils::Logger* lg, Cell2D* cell);
+        virtual void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count);
+        
+        virtual PlayerType get_player_type() = 0;
         virtual bool make_turn() = 0;
     };
 }

@@ -2,8 +2,11 @@
 #include "../../../Constants.h"
 
 namespace Game{
+    class Robot;
+
     class Cell2D{
         int x, y;
+        Robot* unit;
         CellStatus status;
         Cell2D* up_cell;
         Cell2D* right_cell;
@@ -20,5 +23,7 @@ namespace Game{
         Cell2D* get_sibling(ActionDirection direction);
         void set_status(CellStatus new_stat);
         CellStatus get_status();
+        void set_unit(Robot* unit);
+        Robot* get_unit();
     };
 }
