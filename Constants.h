@@ -28,4 +28,9 @@ namespace Game{
         HUMAN,
         AI
     };
+
+    enum UnitType{
+        ROBOT,
+        FACTORY
+    };
 }

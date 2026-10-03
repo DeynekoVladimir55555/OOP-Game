@@ -13,13 +13,14 @@ namespace Game{
         size_t exp, level_up_exp, level;
         int team_id;
         Cell2D* cell;
+        PlayerType type;
 
         void level_up();
 
     public:
         Robot();
 
-        void init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell);
+        void init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type);
         int team();
         bool same_team(Robot* other);
         void set_hp(size_t hp);
@@ -31,5 +32,6 @@ namespace Game{
         Cell2D* get_cell();
         bool move(ActionDirection direction);
         bool act(Cell2D* cell);
+        PlayerType get_type();
     };
 }

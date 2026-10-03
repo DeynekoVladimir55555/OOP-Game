@@ -32,10 +32,28 @@ namespace Utils{
                 std::cout << "   " << cell_vertical;
             break;
             case Game::OCCUPATED:
-                std::cout << " r " << cell_vertical;
+                render_unit(Game::ROBOT, cell->get_unit()->get_type());
             break;
             case Game::BLOCKED:
                 std::cout << " x " << cell_vertical;
+            break;
+        }
+    }
+
+    void Renderer::render_unit(Game::UnitType unit_type, Game::PlayerType player_type){
+        switch (unit_type){
+            case Game::ROBOT:
+                switch (player_type){
+                    case Game::HUMAN:
+                        std::cout << " R " << cell_vertical;
+                    break;
+                    case Game::AI:
+                        std::cout << " r " << cell_vertical;
+                    break;
+                }
+            break;
+            case Game::FACTORY:
+
             break;
         }
     }

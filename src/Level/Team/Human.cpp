@@ -16,7 +16,7 @@ namespace Game{
         is_dead = false;
         
         unit = new Robot();
-        unit->init(team_id, 10, 10, 2, cell);
+        unit->init(team_id, 10, 10, 2, cell, HUMAN);
         cell->set_status(OCCUPATED);
     }
 

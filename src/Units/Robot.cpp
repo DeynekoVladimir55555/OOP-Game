@@ -6,7 +6,8 @@ namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
         attack(0),exp(0),level_up_exp(0),level(0),is_dead(false){}
 
-    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell){
+    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type){
+        this->type = type;
         cell->set_unit(this);
         this->cell = cell;
         this->team_id = team_id;
@@ -122,5 +123,9 @@ namespace Game{
 
     bool Robot::same_team(Robot* other){
         return other->team() == team_id;
+    }
+
+    PlayerType Robot::get_type(){
+        return type;
     }
 }
