@@ -1,4 +1,5 @@
-#pragma once
+#ifndef PLAYER_H
+#define PLAYER_H
 #include "../../Loggers/Logger.h"
 #include "../Map/Cell2D.h"
 
@@ -19,3 +20,4 @@ namespace Game{
         virtual bool make_turn() = 0;
     };
 }
+#endif

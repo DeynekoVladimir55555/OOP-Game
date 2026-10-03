@@ -1,4 +1,5 @@
-#pragma once
+#ifndef TEAM_H
+#define TEAM_H
 #include <vector>
 #include "Player.h"
 #include "../../Loggers/Logger.h"
@@ -15,3 +16,4 @@ namespace Game{
         bool make_turn();
     };
 }
+#endif

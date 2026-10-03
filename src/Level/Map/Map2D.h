@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAP2D_H
+#define MAP2D_H
 #include "Cell2D.h"
 
 namespace Game{
@@ -15,3 +16,4 @@ namespace Game{
         int cols_count();
     };
 }
+#endif

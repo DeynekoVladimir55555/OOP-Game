@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CONSTANTS_H
+#define CONSTANTS_H
 
 namespace Game{
     enum ActionDirection{
@@ -34,3 +35,4 @@ namespace Game{
         FACTORY
     };
 }
+#endif

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef LOGGER_H
+#define LOGGER_H
 #include <string>
 
 namespace Utils{
@@ -10,3 +11,4 @@ namespace Utils{
             virtual void write_line(std::string text) = 0;
     };
 }
+#endif

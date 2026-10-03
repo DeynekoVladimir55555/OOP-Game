@@ -1,4 +1,5 @@
-#pragma once
+#ifndef ROBOT_H
+#define ROBOT_H
 #include <cstddef>
 #include "../../Constants.h"
 
@@ -35,3 +36,4 @@ namespace Game{
         PlayerType get_type();
     };
 }
+#endif

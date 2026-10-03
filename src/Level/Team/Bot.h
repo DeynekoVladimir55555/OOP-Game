@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BOT_H
+#define BOT_H
 #include "Player.h"
 #include "../../Units/Robot.h"
 
@@ -21,3 +22,4 @@ namespace Game{
         bool make_turn() override;
     };
 }
+#endif

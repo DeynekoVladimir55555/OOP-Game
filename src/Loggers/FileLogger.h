@@ -1,3 +1,5 @@
+#ifndef FILE_LOGGER_H
+#define FILE_LOGGER_H
 #include <string>
 #include "Logger.h"
 
@@ -11,3 +13,4 @@ namespace Utils{
             void write_line(std::string text) override;
     };
 }
+#endif

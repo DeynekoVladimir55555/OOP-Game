@@ -1,4 +1,5 @@
-#pragma once
+#ifndef RENDER_MAP_H
+#define RENDER_MAP_H
 #include "../Level/Map/Map2D.h"
 
 
@@ -16,3 +17,4 @@ namespace Utils{
             void render_unit(Game::UnitType unit_type, Game::PlayerType player_type);
     };
 }
+#endif

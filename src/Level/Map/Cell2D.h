@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CELL2D_H
+#define CELL2D_H
 #include "../../../Constants.h"
 
 namespace Game{
@@ -27,3 +28,4 @@ namespace Game{
         Robot* get_unit();
     };
 }
+#endif
