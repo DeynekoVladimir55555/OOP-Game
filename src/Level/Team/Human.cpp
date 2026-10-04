@@ -20,13 +20,14 @@ namespace Game{
         unit = new Robot();
         unit->init(team_id, 10, 10, 2, cell, HUMAN, 5);
         cell->set_status(OCCUPATED);
+
+        fog();
     }
 
     bool Human::make_turn(){
         if (is_dead){
             return false;
         }
-        fog();
 
         std::string command;
         std::cout << "Enter command\n";
@@ -59,7 +60,8 @@ namespace Game{
             std::cout << " Unable to run command. Try other\n";
             action = make_turn();
         }
-        
+
+        fog();
         return action;
     }
 

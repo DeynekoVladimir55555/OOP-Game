@@ -43,14 +43,13 @@ namespace Game{
     }
 
     void Level::start(){
-        render();
         int losers;
         do {
+            render();
+            map->reset_visibility();
             losers = 0;
             for (int i = 0; i < teams.size(); i++){
-                map->reset_visibility();
                 losers += teams[i]->make_turn() ? 0 : 1;
-                render();
             }
         }
         while (teams.size() - losers > 1);
