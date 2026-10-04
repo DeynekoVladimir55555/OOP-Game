@@ -96,4 +96,8 @@ namespace Game{
     PlayerType Bot::get_player_type(){
         return AI;
     }
+
+    void Bot::add_unit(Robot* robot){
+        this->units.push_back(robot);
+    }
 }

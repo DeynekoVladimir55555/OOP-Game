@@ -18,7 +18,8 @@ namespace Game{
     enum CellStatus{
         FREE,
         BLOCKED,
-        OCCUPATED
+        OCCUPATED,
+        BUILDING
     };
     
     enum MapType2D{

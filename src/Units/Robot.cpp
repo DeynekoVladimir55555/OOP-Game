@@ -4,12 +4,31 @@
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
-        attack(0),exp(0),level_up_exp(0),level(0),is_dead(false){}
+        attack(0),exp(0),level_up_exp(0),level(0),is_dead(false){
+
+        }
+
+    Robot::Robot(Robot* robot){
+        this->is_dead = robot->is_dead;
+        this->team_id = robot->team_id;
+        this->hp = robot->hp;
+        this->max_hp = robot->max_hp;
+        this->energy = robot->energy;
+        this->max_energy = robot->max_energy;
+        this->attack = robot->attack;
+        this->exp = robot->exp;
+        this->level_up_exp = robot->level_up_exp;
+        this->level = robot->level;
+        this->speed = robot->speed;
+        this->type = robot->type;
+    }
 
     void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type, size_t speed){
         this->speed = speed;
         this->type = type;
-        cell->set_unit(this);
+        if (cell){
+            cell->set_unit(this);
+        }
         this->cell = cell;
         this->team_id = team_id;
         set_max_hp(max_hp);
@@ -105,6 +124,9 @@ namespace Game{
             case OCCUPATED:
                 std::cout << "Robot detected\n";
             break;
+            case BUILDING:
+                std::cout << "Building detected\n";
+            break;
         }
         return false;
     }
@@ -163,5 +185,15 @@ namespace Game{
 
     size_t Robot::get_attack(){
         return attack;
+    }
+
+    void Robot::set_cell(Cell2D* cell){
+        this->cell = cell;
+        cell->set_status(OCCUPATED);
+        cell->set_unit(this);
+    }
+
+    void Robot::set_team(int team_id){
+        this->team_id = team_id;
     }
 }

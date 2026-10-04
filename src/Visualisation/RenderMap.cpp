@@ -41,6 +41,9 @@ namespace Utils{
             case Game::BLOCKED:
                 std::cout << " x " << cell_vertical;
             break;
+            case Game::BUILDING:
+                std::cout << " f " << cell_vertical;
+            break;
         }
     }
 

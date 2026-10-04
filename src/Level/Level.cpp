@@ -16,7 +16,7 @@ namespace Game{
         team2->init(logger);
 
         Human* human = new Human();
-        human->init(0, 2, logger, map->get_cell(2, 1));
+        human->init(0, 5, logger, map->get_cell(2, 1));
         team1->add_player(human);
 
         Bot* bot = new Bot();
@@ -26,6 +26,12 @@ namespace Game{
         }
         bot->init(1, logger, cells, 2);
         team2->add_player(bot);
+
+        Factory* factory = new Factory();
+        Robot* unit = new Robot();
+        unit->init(2, 10, 10, 2, nullptr, AI, 2);
+        factory->init(map->get_cell(3, 3), unit, 2, 1);
+        team2->add_factory(factory);
 
         map->get_cell(0, 0)->set_status(BLOCKED);
         map->get_cell(2, 2)->set_status(BLOCKED);

@@ -23,6 +23,7 @@ namespace Game{
 
         PlayerType get_player_type() override;
         bool make_turn() override;
+        void add_unit(Robot* robot);
     };
 }
 #endif

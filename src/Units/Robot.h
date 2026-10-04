@@ -20,6 +20,7 @@ namespace Game{
 
     public:
         Robot();
+        Robot(Robot* robot);
 
         void init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type, size_t speed);
         int team();
@@ -36,6 +37,8 @@ namespace Game{
         PlayerType get_type();
         bool heal(size_t value);
         size_t get_attack();
+        void set_cell(Cell2D* cell);
+        void set_team(int team_id);
     };
 }
 #endif

@@ -112,36 +112,3 @@ namespace Game{
         }
     }
 }
-
-/*
-int count_x = radius * 2 + 1, count_y = radius * 2 + 1;
-        Cell2D* start = unit_pos;
-        for (int i = 0; i < radius; i++){
-            if (!start->get_sibling(UP)){
-                count_y--;
-            } else {
-                start = start->get_sibling(UP);
-            }
-            if (!start->get_sibling(LEFT)){
-                count_x--;
-            } else {
-                start = start->get_sibling(LEFT);
-            }
-        }
-        
-        for (int i = 0; i < count_y; i++){
-            Cell2D* curr = start;
-            for (int j = 0; j < count_x; j++){
-                if (curr->get_status() == OCCUPATED && curr != unit_pos){
-                    bool same_team = curr->get_unit()->same_team(unit_pos->get_unit());
-                    if ((friendly && same_team) || (!friendly && !same_team)){
-                        return curr->get_unit();
-                    }
-                }
-                curr = curr->get_sibling(RIGHT);
-            }
-            start = start->get_sibling(DOWN);
-        }
-        return nullptr;
-    }
-*/
