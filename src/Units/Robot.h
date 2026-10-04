@@ -1,6 +1,5 @@
 #ifndef ROBOT_H
 #define ROBOT_H
-#include <cstddef>
 #include "../../Constants.h"
 
 namespace Game{
@@ -12,6 +11,7 @@ namespace Game{
         size_t energy, max_energy;
         size_t attack;
         size_t exp, level_up_exp, level;
+        size_t speed;
         int team_id;
         Cell2D* cell;
         PlayerType type;
@@ -21,7 +21,7 @@ namespace Game{
     public:
         Robot();
 
-        void init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type);
+        void init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type, size_t speed);
         int team();
         bool same_team(Robot* other);
         void set_hp(size_t hp);
@@ -31,9 +31,11 @@ namespace Game{
         void increase_exp(size_t hp);
         void hitted(size_t value);
         Cell2D* get_cell();
-        bool move(ActionDirection direction);
+        bool move(ActionDirection direction, size_t speed = 0);
         bool act(Cell2D* cell);
         PlayerType get_type();
+        bool heal(size_t value);
+        size_t get_attack();
     };
 }
 #endif

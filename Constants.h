@@ -1,5 +1,6 @@
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
+#include <cstddef>
 
 namespace Game{
     enum ActionDirection{
@@ -33,6 +34,12 @@ namespace Game{
     enum UnitType{
         ROBOT,
         FACTORY
+    };
+
+    enum VisibleStatus{
+        VISIBLE,
+        PARTICULLARY,
+        INVISIBLE
     };
 }
 #endif

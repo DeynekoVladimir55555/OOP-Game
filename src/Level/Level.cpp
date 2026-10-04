@@ -16,7 +16,7 @@ namespace Game{
         team2->init(logger);
 
         Human* human = new Human();
-        human->init(0, logger, map->get_cell(2, 1));
+        human->init(0, 2, logger, map->get_cell(2, 1));
         team1->add_player(human);
 
         Bot* bot = new Bot();
@@ -26,6 +26,9 @@ namespace Game{
         }
         bot->init(1, logger, cells, 2);
         team2->add_player(bot);
+
+        map->get_cell(0, 0)->set_status(BLOCKED);
+        map->get_cell(2, 2)->set_status(BLOCKED);
 /*
         bot = new Bot();
         bot->init(0, logger);
@@ -40,12 +43,14 @@ namespace Game{
     }
 
     void Level::start(){
+        render();
         int losers;
         do {
             losers = 0;
             for (int i = 0; i < teams.size(); i++){
-                render();
+                map->reset_visibility();
                 losers += teams[i]->make_turn() ? 0 : 1;
+                render();
             }
         }
         while (teams.size() - losers > 1);

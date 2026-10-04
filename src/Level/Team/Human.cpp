@@ -11,12 +11,14 @@ namespace Game{
         delete unit;
     }
 
-    void Human::init(int team_id, Utils::Logger* lg, Cell2D* cell){
-        Player::init(team_id, lg, cell);
+    void Human::init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell){
+        cell->set_visibility(VISIBLE);
+        Player::init(team_id, visible_distance, lg, cell);
+        this->visible_distance = visible_distance;
         is_dead = false;
         
         unit = new Robot();
-        unit->init(team_id, 10, 10, 2, cell, HUMAN);
+        unit->init(team_id, 10, 10, 2, cell, HUMAN, 5);
         cell->set_status(OCCUPATED);
     }
 
@@ -24,6 +26,7 @@ namespace Game{
         if (is_dead){
             return false;
         }
+        fog();
 
         std::string command;
         std::cout << "Enter command\n";
@@ -63,4 +66,80 @@ namespace Game{
     PlayerType Human::get_player_type(){
         return HUMAN;
     }
+
+    void Human::fog(){
+        Cell2D* start = this->unit->get_cell();
+        int count_x = this->visible_distance * 2 + 1, count_y = this->visible_distance * 2 + 1;
+        for (int i = 0; i < visible_distance; i++){
+            if (!start->get_sibling(DOWN)){
+                count_y--;
+            } else {
+                start = start->get_sibling(DOWN);
+            }
+            if (!start->get_sibling(RIGHT)){
+                count_x--;
+            } else {
+                start = start->get_sibling(RIGHT);
+            }
+        }
+        start = this->unit->get_cell();
+        for (int i = 0; i < visible_distance; i++){
+            if (!start->get_sibling(UP)){
+                count_y--;
+            } else {
+                start = start->get_sibling(UP);
+            }
+            if (!start->get_sibling(LEFT)){
+                count_x--;
+            } else {
+                start = start->get_sibling(LEFT);
+            }
+        }
+        for (int i = 0; i < count_y; i++){
+            Cell2D* curr = start;
+            for (int j = 0; j < count_x; j++){
+                if (curr->get_status() == BLOCKED){
+                    curr->set_visibility(PARTICULLARY);
+                }
+                else{
+                    curr->set_visibility(VISIBLE);
+                }
+                curr = curr->get_sibling(RIGHT);
+            }
+            start = start->get_sibling(DOWN);
+        }
+    }
 }
+
+/*
+int count_x = radius * 2 + 1, count_y = radius * 2 + 1;
+        Cell2D* start = unit_pos;
+        for (int i = 0; i < radius; i++){
+            if (!start->get_sibling(UP)){
+                count_y--;
+            } else {
+                start = start->get_sibling(UP);
+            }
+            if (!start->get_sibling(LEFT)){
+                count_x--;
+            } else {
+                start = start->get_sibling(LEFT);
+            }
+        }
+        
+        for (int i = 0; i < count_y; i++){
+            Cell2D* curr = start;
+            for (int j = 0; j < count_x; j++){
+                if (curr->get_status() == OCCUPATED && curr != unit_pos){
+                    bool same_team = curr->get_unit()->same_team(unit_pos->get_unit());
+                    if ((friendly && same_team) || (!friendly && !same_team)){
+                        return curr->get_unit();
+                    }
+                }
+                curr = curr->get_sibling(RIGHT);
+            }
+            start = start->get_sibling(DOWN);
+        }
+        return nullptr;
+    }
+*/

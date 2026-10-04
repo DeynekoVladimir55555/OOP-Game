@@ -42,4 +42,16 @@ namespace Game{
     Robot* Cell2D::get_unit(){
         return unit;
     }
+
+    size_t Cell2D::get_passability(){
+        return this->passability;
+    }
+
+    void Cell2D::set_visibility(VisibleStatus status){
+        this->visibility = status;
+    }
+
+    VisibleStatus Cell2D::get_visibility(){
+        return this->visibility;
+    }
 }

@@ -27,6 +27,10 @@ namespace Utils{
     }
 
     void Renderer::render_cell_middle_line(Game::Cell2D* cell){
+        if (cell->get_visibility() == Game::INVISIBLE){
+            std::cout << " ? " << cell_vertical;
+            return;
+        }
         switch (cell->get_status()){
             case Game::FREE:
                 std::cout << "   " << cell_vertical;

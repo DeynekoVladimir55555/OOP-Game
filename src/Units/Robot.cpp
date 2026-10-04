@@ -6,7 +6,8 @@ namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
         attack(0),exp(0),level_up_exp(0),level(0),is_dead(false){}
 
-    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type){
+    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type, size_t speed){
+        this->speed = speed;
         this->type = type;
         cell->set_unit(this);
         this->cell = cell;
@@ -62,14 +63,28 @@ namespace Game{
         exp -= level_up_exp;
 
         level_up_exp += level * 100;
+        max_hp += 20;
+        hp = max_hp;
+        max_energy += 20;
+        energy = max_energy;
+        attack += 5;
+        
+        
     }
 
-    bool Robot::move(ActionDirection direction){
+    bool Robot::move(ActionDirection direction, size_t speed){
         if (is_dead){
             return false;
         }
+        size_t curr_speed;
+        if (speed){
+            curr_speed = speed;
+        }
+        else {
+            curr_speed = this->speed;
+        }
         Cell2D* destination = cell->get_sibling(direction);
-        if (!destination){
+        if (!destination || destination->get_passability() > curr_speed){
             //std::cout << "End of map.";
             return false;
         }
@@ -81,13 +96,14 @@ namespace Game{
                 cell->set_unit(nullptr);
                 cell = destination;
                 cell->set_status(OCCUPATED);
+                move(direction, curr_speed - destination->get_passability());
                 return true;
             break;
             case BLOCKED:
                 std::cout << "Blocked\n";
             break;
             case OCCUPATED:
-                std::cout << "Enemy detected\n";
+                std::cout << "Robot detected\n";
             break;
         }
         return false;
@@ -103,7 +119,12 @@ namespace Game{
             return false;
         }
 
-        target->hitted(attack);
+        if (same_team(target)){
+            return target->heal(attack);
+        }
+        else{
+            target->hitted(attack);
+        }
         return true;
     }
 
@@ -115,7 +136,8 @@ namespace Game{
         if (hp > value){
             set_hp(hp - value);
             std::cout << "Hitted, hp " << hp << '\n';
-        } else {
+        }
+        else {
             cell->set_status(FREE);
             is_dead = true;
         }
@@ -127,5 +149,19 @@ namespace Game{
 
     PlayerType Robot::get_type(){
         return type;
+    }
+
+    bool Robot::heal(size_t value){
+        if (hp + value > max_hp){
+            return false;
+        }
+        else {
+            set_hp(hp + value);
+            return true;
+        }
+    }
+
+    size_t Robot::get_attack(){
+        return attack;
     }
 }

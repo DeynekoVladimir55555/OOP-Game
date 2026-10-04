@@ -14,6 +14,7 @@ namespace Game{
         Cell2D* get_cell(int line, int col) const;
         int line_count();
         int cols_count();
+        void reset_visibility();
     };
 }
 #endif

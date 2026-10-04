@@ -6,6 +6,7 @@
 namespace Game{
     class Player{
         int team_id;
+        int visible_distance;
         PlayerType type;
         Utils::Logger* logger;
 
@@ -13,8 +14,8 @@ namespace Game{
         Player();
         virtual ~Player();
 
-        virtual void init(int team_id, Utils::Logger* lg, Cell2D* cell);
-        virtual void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count);
+        virtual void init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell);// human
+        virtual void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count);// bot
         
         virtual PlayerType get_player_type() = 0;
         virtual bool make_turn() = 0;
