@@ -2,15 +2,16 @@
 #define BOT_H
 #include "Player.h"
 #include "../../Units/Robot.h"
-#include <random>
+#include "../Map/Radar2D.h"
+#include "../../Randomizer.h"
 
 namespace Game{
     class Bot : public Player {
         std::vector<Robot*> units;
-        std::mt19937 gen;
-        std::vector<ActionDirection> directions;
+        
+        Radar2D radar;
+        Randomizer rand;
 
-        Robot* radar(bool friendly, Cell2D* unit_pos);
         bool move(Robot* unit);
         bool attack(Robot* unit, Robot* target);
         bool heal(Robot* unit, Robot* target);

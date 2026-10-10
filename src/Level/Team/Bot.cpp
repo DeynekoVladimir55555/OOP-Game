@@ -6,7 +6,8 @@
 
 namespace Game{
     Bot::Bot(){
-
+        this->radar = Radar2D();
+        this->rand = Randomizer();
     }
 
     Bot::~Bot(){
@@ -17,8 +18,6 @@ namespace Game{
 
     void Bot::init(int team_id, Utils::Logger* lg, Cell2D** cells, int count){
         Player::init(team_id, lg, nullptr, AI);
-        this->gen.seed(std::random_device{}());
-        directions.insert(directions.end(), {UP, DOWN, RIGHT, LEFT});
 
         for (int i = 0; i < count; i++){
             Robot* unit = new Robot();
@@ -32,34 +31,51 @@ namespace Game{
     bool Bot::make_turn(){
         bool action = false;
         for (int i = 0; i < units.size(); i++){
-            Robot* target =  radar(false, units[i]->get_cell());
+            std::vector<Cell2D*> cells = {units[i]->get_cell()};
+            std::vector<Cell2D*> targets = radar.targets(cells, OCCUPATED);
 
-            if (target){
-                action |= attack(units[i], target);
-                continue;
+            std::vector<Robot*> enemies;
+            std::vector<Robot*> friends;
+            for (Cell2D* target : targets){
+                Robot* unit = target->get_unit();
+                if (unit->same_team(units[i])){
+                    friends.push_back(unit);
+                }
+                else{
+                    enemies.push_back(unit);
+                }
             }
 
-            target =  radar(true, units[i]->get_cell());
-            
-            if (target){
-                action |= heal(units[i], target);
-                continue;
+            if (enemies.size()){
+                size_t index = rand.get_index(0, enemies.size() - 1);
+                action |= attack(units[i], enemies[index]);
             }
-
-            action |= move(units[i]);
+            else if (friends.size()){
+                size_t index = rand.get_index(0, friends.size() - 1);
+                action |= heal(units[i], friends[index]);
+            }
+            else{
+                action |= move(units[i]);
+            }
         }
         return action;
     }
 
     bool Bot::move(Robot* unit){
-        std::shuffle(directions.begin(), directions.end(), this->gen);
+        std::vector<Cell2D*> cells = {unit->get_cell()};
+        std::vector<Cell2D*> targets = radar.targets(cells, FREE);
 
-        for (ActionDirection elem : directions){
-            if (unit->move(elem)){
+        if (!targets.size()){
+            return false;
+        }
+
+        size_t index = rand.get_index(0, targets.size() - 1);
+        ActionDirection direction = unit->get_cell()->get_direction(targets[index]);
+
+        if (unit->move(direction)){
                 std::cout << "Bot moved\n";
             return true;
             }
-        }
         return false;
     }
 
@@ -78,19 +94,6 @@ namespace Game{
             return move(unit);
         }
         return false;
-    }
-
-    Robot* Bot::radar(bool friendly, Cell2D* unit_pos){
-        for (ActionDirection elem : directions){
-            Cell2D* pos = unit_pos->get_sibling(elem);
-            if (pos && pos->get_status() == OCCUPATED){
-                Robot* unit = pos->get_unit();
-                if (unit_pos->get_unit()->same_team(unit) == friendly){
-                    return unit;
-                }
-            }
-        }
-        return nullptr;
     }
 
     PlayerType Bot::get_player_type(){

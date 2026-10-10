@@ -37,21 +37,29 @@ namespace Game{
 
         if (command == "move up"){
             action |= unit->move(UP);
-        } else if (command == "move down"){
+        }
+        else if (command == "move down"){
             action |= unit->move(DOWN);
-        } else if (command == "move right"){
+        }
+        else if (command == "move right"){
             action |= unit->move(RIGHT);
-        } else if (command == "move left"){
+        }
+        else if (command == "move left"){
             action |= unit->move(LEFT);
-        } else if (command == "act up"){
+        }
+        else if (command == "act up"){
             action |= unit->act(unit->get_cell()->get_sibling(UP));
-        } else if (command == "act down"){
+        }
+        else if (command == "act down"){
             action |= unit->act(unit->get_cell()->get_sibling(DOWN));
-        } else if (command == "act left"){
+        }
+        else if (command == "act left"){
             action |= unit->act(unit->get_cell()->get_sibling(LEFT));
-        } else if (command == "act right"){
+        }
+        else if (command == "act right"){
             action |= unit->act(unit->get_cell()->get_sibling(RIGHT));
-        } else {
+        } 
+        else {
             std::cout << "Unknown command '" << command << "'. Type 'help' to see commands\n";
             action = make_turn();
         }

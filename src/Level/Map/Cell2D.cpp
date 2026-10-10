@@ -44,6 +44,22 @@ namespace Game{
         return nullptr;
     }
 
+    ActionDirection Cell2D::get_direction(Cell2D* cell){
+        if (cell == this->up_cell){
+            return UP;
+        }
+        else if (cell == this->down_cell){
+            return DOWN;
+        }
+        else if (cell == this->right_cell){
+            return RIGHT;
+        }
+        else if (cell == this->left_cell){
+            return LEFT;
+        }
+        return NONE;
+    }
+
     void Cell2D::set_status(CellStatus new_stat){
         status = new_stat;
     }

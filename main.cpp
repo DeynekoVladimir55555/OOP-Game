@@ -15,9 +15,5 @@ int main(){
     level->init(logger, render);
     level->start();
     //level->render();
-
-    
-    
-
     return 0;
 }

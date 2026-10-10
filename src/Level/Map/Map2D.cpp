@@ -22,6 +22,8 @@ namespace Game{
 
         for (int i = 0; i < lines; i++){
             for (int j = 0; j < cols; j++){
+                map[i][j].init();
+                
                 Cell2D* up = nullptr;
                 Cell2D* right = nullptr;
                 Cell2D* down = nullptr;

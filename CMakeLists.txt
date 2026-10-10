@@ -5,13 +5,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # 1. Рекурсивно собираем все файлы .cpp из папки src и корня
-file(GLOB_RECURSE SRC_FILES 
-    "src/*.cpp"
-    "main.cpp"
-)
+file(GLOB ROOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
+file(GLOB_RECURSE SRC_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
-# 2. Создаем исполняемый файл
-add_executable(MyProject ${SRC_FILES})
+# 2. Создаем исполняемый файл (теперь включая main.cpp)
+add_executable(MyProject ${ROOT_SRC} ${SRC_FILES})
 
 # 3. Указываем пути к заголовочным файлам, чтобы работал #include
 target_include_directories(MyProject PRIVATE 

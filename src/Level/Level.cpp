@@ -35,14 +35,6 @@ namespace Game{
 
         map->get_cell(0, 0)->set_status(BLOCKED);
         map->get_cell(2, 2)->set_status(BLOCKED);
-/*
-        bot = new Bot();
-        bot->init(0, logger);
-        team2->add_player(bot);
-
-        bot = new Bot();
-        bot->init(0, logger);
-        team2->add_player(bot);*/
 
         teams.push_back(team1);
         teams.push_back(team2);

@@ -22,6 +22,7 @@ namespace Game{
 
         void set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left);
         Cell2D* get_sibling(ActionDirection direction);
+        ActionDirection get_direction(Cell2D* cell);
         void set_status(CellStatus new_stat);
         CellStatus get_status();
         void set_unit(Robot* unit);

@@ -1,9 +1,11 @@
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
 #include <cstddef>
+#include <vector>
 
 namespace Game{
     enum ActionDirection{
+        NONE,
         UP,
         DOWN,
         LEFT,
@@ -41,6 +43,13 @@ namespace Game{
         VISIBLE,
         PARTICULLARY,
         INVISIBLE
+    };
+
+    inline const std::vector<ActionDirection> DIRECTIONS_2D = {
+        UP,
+        DOWN,
+        LEFT,
+        RIGHT
     };
 }
 #endif
