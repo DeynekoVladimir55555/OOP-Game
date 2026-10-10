@@ -30,7 +30,7 @@ namespace Game{
         Factory* factory = new Factory();
         Robot* unit = new Robot();
         unit->init(2, 10, 10, 2, nullptr, AI, 2);
-        factory->init(map->get_cell(3, 3), unit, 2, 1);
+        factory->init(map->get_cell(3, 3), unit, 1, 1);
         team2->add_factory(factory);
 
         map->get_cell(0, 0)->set_status(BLOCKED);

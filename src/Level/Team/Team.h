@@ -11,7 +11,7 @@ namespace Game{
         Utils::Logger* logger;
         std::vector<Player*> teammates;
         std::vector<Factory*> factories;
-        Bot* main_bot;
+        
     public:
         Team();
 

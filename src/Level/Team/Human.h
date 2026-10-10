@@ -17,6 +17,7 @@ namespace Game{
 
             PlayerType get_player_type() override;
             bool make_turn() override;
+            bool make_factory_turn(const std::vector<Factory*>& factories) override;
             void fog();
     };
 }

@@ -48,17 +48,27 @@ namespace Game{
 
             if (enemies.size()){
                 size_t index = rand.get_index(0, enemies.size() - 1);
-                action |= attack(units[i], enemies[index]);
+                action |= attack(units[i], enemies.at(index));
             }
             else if (friends.size()){
                 size_t index = rand.get_index(0, friends.size() - 1);
-                action |= heal(units[i], friends[index]);
+                action |= heal(units[i], friends.at(index));
             }
             else{
                 action |= move(units[i]);
             }
         }
         return action;
+    }
+
+    bool Bot::make_factory_turn(const std::vector<Factory*>& factories){
+        for (Factory* factory : factories){
+            Robot* unit = factory->spawn();
+            if (unit){
+                add_unit(unit);
+            }
+        }
+        return false;
     }
 
     bool Bot::move(Robot* unit){
@@ -70,7 +80,7 @@ namespace Game{
         }
 
         size_t index = rand.get_index(0, targets.size() - 1);
-        ActionDirection direction = unit->get_cell()->get_direction(targets[index]);
+        ActionDirection direction = unit->get_cell()->get_direction(targets.at(index));
 
         if (unit->move(direction)){
                 std::cout << "Bot moved\n";

@@ -1,6 +1,7 @@
 #ifndef BOT_H
 #define BOT_H
 #include "Player.h"
+#include "Factory.h"
 #include "../../Units/Robot.h"
 #include "../Map/Radar2D.h"
 #include "../../Randomizer.h"
@@ -24,6 +25,7 @@ namespace Game{
 
         PlayerType get_player_type() override;
         bool make_turn() override;
+        bool make_factory_turn(const std::vector<Factory*>& factories) override;
         void add_unit(Robot* robot);
     };
 }

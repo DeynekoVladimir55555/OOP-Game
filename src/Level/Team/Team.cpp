@@ -3,7 +3,6 @@
 
 namespace Game{
     Team::Team(){
-        this->main_bot = nullptr;
     }
 
     void Team::init(Utils::Logger* lg){
@@ -12,9 +11,6 @@ namespace Game{
 
     void Team::add_player(Player* player){
         this->teammates.push_back(player);
-        if (!this->main_bot && player->get_player_type() == AI){
-            this->main_bot = (Bot*)player;
-        }
     }
     
     bool Team::make_turn(){
@@ -23,8 +19,8 @@ namespace Game{
             turn |= elem->make_turn();
         }
         if (turn){
-            for (Factory* elem : this->factories){
-                elem->make_turn(main_bot);
+            for (Player* player : teammates){
+                player->make_factory_turn(factories);
             }
         }
         return turn;

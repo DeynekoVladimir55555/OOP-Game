@@ -73,6 +73,10 @@ namespace Game{
         return action;
     }
 
+    bool Human::make_factory_turn(const std::vector<Factory*>& factories){
+        return false;
+    }
+
     PlayerType Human::get_player_type(){
         return HUMAN;
     }
