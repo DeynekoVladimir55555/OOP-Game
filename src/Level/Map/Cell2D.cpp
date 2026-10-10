@@ -1,6 +1,24 @@
 #include "Cell2D.h"
 
 namespace Game{
+    Cell2D::Cell2D(){
+
+    }
+
+    Cell2D::~Cell2D(){
+
+    }
+
+    void Cell2D::init(){
+        this->up_cell = nullptr;
+        this->right_cell = nullptr;
+        this->down_cell = nullptr;
+        this->left_cell = nullptr;
+        this->status = FREE;
+        this->passability = 2;
+        this->visibility = INVISIBLE;
+    }
+
     void Cell2D::set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left){
         up_cell = up;
         right_cell = right;

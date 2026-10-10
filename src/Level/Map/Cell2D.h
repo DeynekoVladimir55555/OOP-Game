@@ -6,7 +6,6 @@ namespace Game{
     class Robot;
 
     class Cell2D{
-        int x, y;
         Robot* unit;
         CellStatus status;
         Cell2D* up_cell;
@@ -17,11 +16,9 @@ namespace Game{
         VisibleStatus visibility;
 
     public:
-        Cell2D():Cell2D(0, 0){}
-        explicit Cell2D(int x, int y):x(x),y(y),up_cell(nullptr),
-        right_cell(nullptr),down_cell(nullptr),left_cell(nullptr),
-        status(FREE),passability(2),visibility(INVISIBLE){}
-        ~Cell2D(){};
+        Cell2D();
+        void init();
+        ~Cell2D();
 
         void set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left);
         Cell2D* get_sibling(ActionDirection direction);
