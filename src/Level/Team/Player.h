@@ -8,19 +8,21 @@
 
 namespace Game{
     class Player{
+    protected:
         int team_id;
         int visible_distance;
         PlayerType type;
         Utils::Logger* logger;
 
+        void init(int team_id, int visible_distance, Utils::Logger* lg, PlayerType type);
+
     public:
         Player();
         virtual ~Player();
-
-        virtual void init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell);// human
-        virtual void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count);// bot
         
         virtual PlayerType get_player_type() = 0;
+        int get_visible_distance() const;
+        virtual std::vector<Robot*> get_units() const = 0;
         
         virtual bool make_turn() = 0;
         virtual bool make_factory_turn(const std::vector<Factory*>& factories) = 0;

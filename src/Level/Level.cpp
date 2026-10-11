@@ -12,11 +12,11 @@ namespace Game{
 
         Team* team1 = new Team();
         Team* team2 = new Team();
-        team1->init(logger);
-        team2->init(logger);
+        team1->init(logger, this->map);
+        team2->init(logger, this->map);
 
         Human* human = new Human();
-        human->init(0, 5, logger, map->get_cell(2, 1));
+        human->init(0, 1, logger, map->get_cell(2, 1));
         team1->add_player(human);
 
         Bot* bot = new Bot();
@@ -30,7 +30,7 @@ namespace Game{
         Factory* factory = new Factory();
         Robot* unit = new Robot();
         unit->init(2, 10, 10, 2, nullptr, AI, 2);
-        factory->init(map->get_cell(3, 3), unit, 1, 1);
+        factory->init(map->get_cell(3, 3), unit, 3, 1);
         team2->add_factory(factory);
 
         map->get_cell(0, 0)->set_status(BLOCKED);
@@ -41,6 +41,9 @@ namespace Game{
     }
 
     void Level::start(){
+        for (Team* team : this->teams){
+            team->start();
+        }
         int losers;
         do {
             render();
@@ -60,7 +63,7 @@ namespace Game{
             return;
         }
         this->map = new Map2D();
-        this->map->init(DECART, 5, 5);
+        this->map->init(DECART, MapSize2D{5, 5});
     }
 
     void Level::render(){

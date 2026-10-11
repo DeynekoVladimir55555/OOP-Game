@@ -9,7 +9,8 @@ namespace Game{
 
     }
 
-    void Cell2D::init(){
+    void Cell2D::init(int x, int y){
+        this->pos = Position2D{x, y};
         this->up_cell = nullptr;
         this->right_cell = nullptr;
         this->down_cell = nullptr;
@@ -87,5 +88,9 @@ namespace Game{
 
     VisibleStatus Cell2D::get_visibility(){
         return this->visibility;
+    }
+
+    Position2D Cell2D::get_position(){
+        return this->pos;
     }
 }

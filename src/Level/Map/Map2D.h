@@ -4,16 +4,15 @@
 
 namespace Game{
     class Map2D{
-        int lines, cols;
+        MapSize2D size;
         Cell2D** map;
 
     public:
         Map2D();
         ~Map2D();
-        void init(MapType2D type, int lines, int cols);
+        void init(MapType2D type, MapSize2D size);
         Cell2D* get_cell(int line, int col) const;
-        int line_count();
-        int cols_count();
+        MapSize2D get_size() const;
         void reset_visibility();
     };
 }

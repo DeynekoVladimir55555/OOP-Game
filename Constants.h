@@ -4,6 +4,16 @@
 #include <vector>
 
 namespace Game{
+    struct Position2D{
+        int x;
+        int y;
+    };
+
+    struct MapSize2D{
+        int lines;
+        int cols;
+    };
+
     enum ActionDirection{
         NONE,
         UP,
@@ -51,5 +61,6 @@ namespace Game{
         LEFT,
         RIGHT
     };
+    inline const size_t MIN_MAP_SIZE = 5, MAX_MAP_SIZE = 15;
 }
 #endif

@@ -27,6 +27,7 @@ namespace Game{
         bool make_turn() override;
         bool make_factory_turn(const std::vector<Factory*>& factories) override;
         void add_unit(Robot* robot);
+        std::vector<Robot*> get_units() const override;
     };
 }
 #endif

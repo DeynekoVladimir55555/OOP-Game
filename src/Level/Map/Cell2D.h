@@ -6,6 +6,7 @@ namespace Game{
     class Robot;
 
     class Cell2D{
+        Position2D pos;
         Robot* unit;
         CellStatus status;
         Cell2D* up_cell;
@@ -17,7 +18,7 @@ namespace Game{
 
     public:
         Cell2D();
-        void init();
+        void init(int x, int y);
         ~Cell2D();
 
         void set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left);
@@ -30,6 +31,7 @@ namespace Game{
         size_t get_passability();
         void set_visibility(VisibleStatus status);
         VisibleStatus get_visibility();
+        Position2D get_position();
     };
 }
 #endif

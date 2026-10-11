@@ -13,12 +13,12 @@ namespace Game{
             Human();
             ~Human();
 
-            void init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell) override;
+            void init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell);
 
             PlayerType get_player_type() override;
             bool make_turn() override;
             bool make_factory_turn(const std::vector<Factory*>& factories) override;
-            void fog();
+            std::vector<Robot*> get_units() const override;
     };
 }
 #endif

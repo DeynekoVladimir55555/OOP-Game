@@ -17,7 +17,7 @@ namespace Game{
     }
 
     void Bot::init(int team_id, Utils::Logger* lg, Cell2D** cells, int count){
-        Player::init(team_id, lg, nullptr, AI);
+        Player::init(team_id, 0, lg, AI);
 
         for (int i = 0; i < count; i++){
             Robot* unit = new Robot();
@@ -112,5 +112,9 @@ namespace Game{
 
     void Bot::add_unit(Robot* robot){
         this->units.push_back(robot);
+    }
+
+    std::vector<Robot*> Bot::get_units() const{
+        return this->units;
     }
 }

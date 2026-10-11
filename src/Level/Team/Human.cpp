@@ -1,6 +1,7 @@
+#include <string>
+#include <algorithm>
 #include "Human.h"
 #include "iostream"
-#include <string>
 
 namespace Game{
     Human::Human(){
@@ -13,15 +14,13 @@ namespace Game{
 
     void Human::init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell){
         cell->set_visibility(VISIBLE);
-        Player::init(team_id, visible_distance, lg, cell);
+        Player::init(team_id, visible_distance, lg, HUMAN);
         this->visible_distance = visible_distance;
         is_dead = false;
         
         unit = new Robot();
         unit->init(team_id, 10, 10, 2, cell, HUMAN, 5);
         cell->set_status(OCCUPATED);
-
-        fog();
     }
 
     bool Human::make_turn(){
@@ -68,8 +67,6 @@ namespace Game{
             std::cout << " Unable to run command. Try other\n";
             action = make_turn();
         }
-
-        fog();
         return action;
     }
 
@@ -81,7 +78,18 @@ namespace Game{
         return HUMAN;
     }
 
+    std::vector<Robot*> Human::get_units() const{
+        return std::vector<Robot*>{this->unit};
+    }
+/*
     void Human::fog(){
+        Position start = this->unit->get_cell()->get_position();
+        int start_x = std::max(start.x - this->visible_distance, 0);
+        int start_y = std::max(start.y - this->visible_distance, 0);
+        int end_x = 0, end_y = 0;
+
+
+
         Cell2D* start = this->unit->get_cell();
         int count_x = this->visible_distance * 2 + 1, count_y = this->visible_distance * 2 + 1;
         for (int i = 0; i < visible_distance; i++){
@@ -122,5 +130,5 @@ namespace Game{
             }
             start = start->get_sibling(DOWN);
         }
-    }
+    }*/
 }
