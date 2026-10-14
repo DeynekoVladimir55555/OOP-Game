@@ -21,17 +21,18 @@ namespace Game{
         void init(int x, int y);
         ~Cell2D();
 
-        void set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left);
-        Cell2D* get_sibling(ActionDirection direction);
-        ActionDirection get_direction(Cell2D* cell);
-        void set_status(CellStatus new_stat);
         CellStatus get_status();
-        void set_unit(Robot* unit);
         Robot* get_unit();
         size_t get_passability();
-        void set_visibility(VisibleStatus status);
         VisibleStatus get_visibility();
         Position2D get_position();
+        ActionDirection get_direction(Cell2D* cell);
+        Cell2D* get_sibling(ActionDirection direction);
+
+        void set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left);
+        void set_status(CellStatus new_stat);
+        void set_unit(Robot* unit);
+        void set_visibility(VisibleStatus status);
     };
 }
 #endif

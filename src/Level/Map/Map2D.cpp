@@ -22,9 +22,14 @@ namespace Game{
             map[i] = new Cell2D[size.cols];
         }
 
+        for (int i = 0; i < this->size.lines; i++){
+            for (int j = 0; j < this->size.cols; j++){
+                this->map[i][j].init(j, i);
+            }
+        }
+
         for (int i = 0; i < size.lines; i++){
             for (int j = 0; j < size.cols; j++){
-                map[i][j].init(j, i);
                 
                 Cell2D* up = nullptr;
                 Cell2D* right = nullptr;
@@ -39,9 +44,9 @@ namespace Game{
                         break;
                     }
                     case CYCLED:{
-                        up = &map[(i - 1) % size.lines][j];
+                        up = &map[(i - 1 + size.lines) % size.lines][j];
                         down = &map[(i + 1) % size.lines][j];
-                        left = &map[i][(j - 1) % size.cols];
+                        left = &map[i][(j - 1 + size.cols) % size.cols];
                         right = &map[i][(j + 1) % size.cols];
                         break;
                     }

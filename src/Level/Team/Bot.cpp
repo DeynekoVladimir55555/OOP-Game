@@ -21,7 +21,7 @@ namespace Game{
 
         for (int i = 0; i < count; i++){
             Robot* unit = new Robot();
-            unit->init(team_id, i + 10, i + 2, i + 1, cells[i], AI, 5);
+            unit->init(team_id, 1, i + 2, 20, cells[i], AI, 5);
             cells[i]->set_unit(unit);
             cells[i]->set_status(OCCUPATED);
             units.push_back(unit);

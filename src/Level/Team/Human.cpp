@@ -15,7 +15,6 @@ namespace Game{
     void Human::init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell){
         cell->set_visibility(VISIBLE);
         Player::init(team_id, visible_distance, lg, HUMAN);
-        this->visible_distance = visible_distance;
         is_dead = false;
         
         unit = new Robot();
@@ -24,7 +23,7 @@ namespace Game{
     }
 
     bool Human::make_turn(){
-        if (is_dead){
+        if (is_dead || unit->is_dead()){
             return false;
         }
 

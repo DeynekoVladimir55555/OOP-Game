@@ -22,11 +22,11 @@ namespace Game{
         ~Bot();
 
         void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count);
+        void add_unit(Robot* robot);
 
         PlayerType get_player_type() override;
         bool make_turn() override;
         bool make_factory_turn(const std::vector<Factory*>& factories) override;
-        void add_unit(Robot* robot);
         std::vector<Robot*> get_units() const override;
     };
 }

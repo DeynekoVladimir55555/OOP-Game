@@ -7,7 +7,6 @@ namespace Game{
     class Human : public Player{
         Robot* unit;
         bool is_dead;
-        int visible_distance;
 
         public:
             Human();

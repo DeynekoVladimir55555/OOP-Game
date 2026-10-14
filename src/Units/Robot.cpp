@@ -4,12 +4,11 @@
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
-        attack(0),exp(0),level_up_exp(0),level(0),is_dead(false){
+        attack(0),exp(0),level_up_exp(0),level(0){
 
         }
 
     Robot::Robot(Robot* robot){
-        this->is_dead = robot->is_dead;
         this->team_id = robot->team_id;
         this->hp = robot->hp;
         this->max_hp = robot->max_hp;
@@ -37,10 +36,10 @@ namespace Game{
 
         hp = max_hp;
         energy = max_energy;
-        level_up();
+        //level_up();
     }
 
-    int Robot::team(){
+    int Robot::team() const{
         return team_id;
     }
 
@@ -92,7 +91,7 @@ namespace Game{
     }
 
     bool Robot::move(ActionDirection direction, size_t speed){
-        if (is_dead){
+        if (is_dead()){
             return false;
         }
         size_t curr_speed;
@@ -131,8 +130,8 @@ namespace Game{
         return false;
     }
 
-    bool Robot::act(Cell2D* cell){
-        if (is_dead){
+    bool Robot::act(Cell2D* cell) const{
+        if (is_dead()){
             return false;
         }
         Robot* target = cell->get_unit();
@@ -150,7 +149,7 @@ namespace Game{
         return true;
     }
 
-    Cell2D* Robot::get_cell(){
+    Cell2D* Robot::get_cell() const{
         return cell;
     }
 
@@ -160,16 +159,16 @@ namespace Game{
             std::cout << "Hitted, hp " << hp << '\n';
         }
         else {
+            set_hp(0);
             cell->set_status(FREE);
-            is_dead = true;
         }
     }
 
-    bool Robot::same_team(Robot* other){
+    bool Robot::same_team(Robot* other) const{
         return other->team() == team_id;
     }
 
-    PlayerType Robot::get_type(){
+    PlayerType Robot::get_type() const{
         return type;
     }
 
@@ -183,7 +182,7 @@ namespace Game{
         }
     }
 
-    size_t Robot::get_attack(){
+    size_t Robot::get_attack() const{
         return attack;
     }
 
@@ -195,5 +194,9 @@ namespace Game{
 
     void Robot::set_team(int team_id){
         this->team_id = team_id;
+    }
+
+    bool Robot::is_dead() const{
+        return hp > 0 ? 0 : 1;
     }
 }

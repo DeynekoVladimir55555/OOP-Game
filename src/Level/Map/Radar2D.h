@@ -5,7 +5,6 @@
 
 namespace Game{
     class Radar2D{
-        bool check(Cell2D* cell, int team);
     public:
         Radar2D();
         ~Radar2D();

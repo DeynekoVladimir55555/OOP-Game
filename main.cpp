@@ -1,3 +1,4 @@
+#include <iostream>
 #include "src/Level/Level.h"
 #include "src/Loggers/Logger.h"
 #include "src/Loggers/FileLogger.h"
@@ -15,5 +16,6 @@ int main(){
     level->init(logger, render);
     level->start();
     //level->render();
+    std::cout << "Game Ended\n";
     return 0;
 }
