@@ -1,0 +1,96 @@
+#include "Cell2D.h"
+
+namespace Game{
+    Cell2D::Cell2D(){
+
+    }
+
+    Cell2D::~Cell2D(){
+
+    }
+
+    void Cell2D::init(int x, int y){
+        this->pos = Position2D{x, y};
+        this->up_cell = nullptr;
+        this->right_cell = nullptr;
+        this->down_cell = nullptr;
+        this->left_cell = nullptr;
+        this->status = FREE;
+        this->passability = 2;
+        this->visibility = INVISIBLE;
+    }
+
+    void Cell2D::set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left){
+        up_cell = up;
+        right_cell = right;
+        down_cell = down;
+        left_cell = left;
+    }
+
+    Cell2D* Cell2D::get_sibling(ActionDirection direction){
+        switch (direction){
+            case UP:
+                return up_cell;
+            break;
+            case DOWN:
+                return down_cell;
+            break;
+            case LEFT:
+                return left_cell;
+            break;
+            case RIGHT:
+                return right_cell;
+            break;
+        }
+        return nullptr;
+    }
+
+    ActionDirection Cell2D::get_direction(Cell2D* cell){
+        if (cell == this->up_cell){
+            return UP;
+        }
+        else if (cell == this->down_cell){
+            return DOWN;
+        }
+        else if (cell == this->right_cell){
+            return RIGHT;
+        }
+        else if (cell == this->left_cell){
+            return LEFT;
+        }
+        return NONE;
+    }
+
+    void Cell2D::set_status(CellStatus new_stat){
+        status = new_stat;
+    }
+
+    CellStatus Cell2D::get_status(){
+        return status;
+    }
+
+    void Cell2D::set_unit(Robot* unit){
+        this->unit = unit;
+        status = !unit ? FREE: OCCUPATED;
+    }
+
+    Robot* Cell2D::get_unit(){
+        return unit;
+    }
+
+    size_t Cell2D::get_passability(){
+        return this->passability;
+    }
+
+    void Cell2D::set_visibility(VisibleStatus status){
+        this->visibility = status;
+    }
+
+    VisibleStatus Cell2D::get_visibility(){
+        return this->visibility;
+    }
+
+    Position2D Cell2D::get_position(){
+        return this->pos;
+    }
+}

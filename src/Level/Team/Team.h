@@ -1,0 +1,27 @@
+#ifndef TEAM_H
+#define TEAM_H
+#include <vector>
+#include "Player.h"
+#include "Bot.h"
+#include "../../Loggers/Logger.h"
+#include "Factory.h"
+#include "../FogManager.h"
+
+namespace Game{
+    class Team{
+        Utils::Logger* logger;
+        FogManager* fog;
+        std::vector<Player*> teammates;
+        std::vector<Factory*> factories;
+        
+    public:
+        Team();
+
+        void init(Utils::Logger* lg, Map2D* map);
+        void add_player(Player* player);
+        bool make_turn();
+        void add_factory(Factory* factory);
+        void start();
+    };
+}
+#endif

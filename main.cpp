@@ -1,0 +1,21 @@
+#include <iostream>
+#include "src/Level/Level.h"
+#include "src/Loggers/Logger.h"
+#include "src/Loggers/FileLogger.h"
+#include "src/Visualisation/RenderMap.h"
+
+using namespace Game;
+using namespace Utils;
+
+
+int main(){
+    Utils::Logger* logger = new Utils::FileLogger();
+    Renderer* render = new Renderer();
+    
+    Level* level = new Level();
+    level->init(logger, render);
+    level->start();
+    //level->render();
+    std::cout << "Game Ended\n";
+    return 0;
+}
