@@ -11,13 +11,13 @@ namespace Game{
         int turn_count, active_turn, team_id;
         std::vector<Cell2D*> cells;
         Robot* unit_prototype;
-        Radar2D radar;
+        Radar2D* radar;
         Randomizer rand;
 
         bool spawn_time();
 
         public:
-            Factory();
+            Factory(Radar2D* radar);
             ~Factory();
 
             void init(Cell2D* cell, Robot* unit_prototype, int turn, int team_id);

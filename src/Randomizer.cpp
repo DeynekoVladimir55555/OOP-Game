@@ -10,7 +10,8 @@ namespace Game{
     }
 
     size_t Randomizer::get_index(int start, int end){        
-        auto distrib = std::uniform_int_distribution<size_t> (start, end);
+        auto distrib = std::uniform_int_distribution<size_t>(start, end);
         return distrib(gen);
     }
+    
 }

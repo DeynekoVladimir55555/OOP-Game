@@ -24,8 +24,8 @@ namespace Game{
         CellStatus get_status();
         Robot* get_unit();
         size_t get_passability();
-        VisibleStatus get_visibility();
-        Position2D get_position();
+        VisibleStatus get_visibility() const;
+        Position2D get_position() const;
         ActionDirection get_direction(Cell2D* cell);
         Cell2D* get_sibling(ActionDirection direction);
 

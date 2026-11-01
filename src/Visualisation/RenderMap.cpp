@@ -67,8 +67,12 @@ namespace Utils{
 
     void Renderer::render_map(Game::Map2D* map){
         Game::MapSize2D size = map->get_size();
+        std::cout << "    ";
+        for (int i = 0; i < size.cols; i++){
+            std::cout << i + 1 << "   ";
+        }
 
-        std::cout << cell_corner;
+        std::cout << "\n" << "  " << cell_corner;
         for (int i = 0; i < size.cols; i++){
             render_cell_horisontal_line(map->get_cell(0, i));
         }
@@ -77,9 +81,9 @@ namespace Utils{
         for (int i = 0; i < size.lines; i++){
             for (int j = 0; j < 2; j++){
                 if (j == 0){
-                    std::cout << cell_vertical;
+                    std::cout << i + 1 << ' ' <<  cell_vertical;
                 } else {
-                    std::cout << cell_corner;
+                    std::cout << "  " << cell_corner;
                 }
                 
                 for (int k = 0; k < size.cols; k++){

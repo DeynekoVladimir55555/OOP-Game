@@ -1,18 +1,29 @@
 #ifndef HUMAN_H
 #define HUMAN_H
 #include "Player.h"
+#include "InputSystem.h"
 #include "../../Units/Robot.h"
 
 namespace Game{
     class Human : public Player{
         Robot* unit;
+        Radar2D* radar;
         bool is_dead;
+        InputSystem input;
+        std::vector<CommandId> abils;
+        std::vector<int> lvls;
 
+        void add_abil();
+        void heal();
+        void teleport();
+        void round_hit();
+        void far_hit();
+        int abil_index(CommandId abil);
         public:
             Human();
             ~Human();
 
-            void init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell);
+            void init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell, Radar2D* radar);
 
             PlayerType get_player_type() override;
             bool make_turn() override;

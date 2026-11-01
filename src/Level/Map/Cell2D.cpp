@@ -86,11 +86,11 @@ namespace Game{
         this->visibility = status;
     }
 
-    VisibleStatus Cell2D::get_visibility(){
+    VisibleStatus Cell2D::get_visibility() const{
         return this->visibility;
     }
 
-    Position2D Cell2D::get_position(){
+    Position2D Cell2D::get_position() const{
         return this->pos;
     }
 }

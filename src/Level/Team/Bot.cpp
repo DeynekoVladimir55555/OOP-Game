@@ -2,11 +2,13 @@
 #include <iostream>
 #include <random>
 #include <algorithm>
+//#include <iostream>
 #include "Bot.h"
+#include "../../Units/HealAbility.h"
+#include "../../Units/TeleportAbility.h"
 
 namespace Game{
     Bot::Bot(){
-        this->radar = Radar2D();
         this->rand = Randomizer();
     }
 
@@ -16,12 +18,22 @@ namespace Game{
         }
     }
 
-    void Bot::init(int team_id, Utils::Logger* lg, Cell2D** cells, int count){
+    void Bot::init(int team_id, Utils::Logger* lg, Cell2D** cells, int count, Radar2D* radar){
+        this->radar = radar;
         Player::init(team_id, 0, lg, AI);
 
         for (int i = 0; i < count; i++){
             Robot* unit = new Robot();
-            unit->init(team_id, 1, i + 2, 20, cells[i], AI, 5);
+            std::vector<IAbility*> abils = std::vector<IAbility*>();
+            if (rand.get_index(0, 1)){
+                abils.push_back(new HealAbility);
+                //std::cout << "Heal\n";
+            }
+            else{
+                abils.push_back(new TeleportAbility);
+                //std::cout << "Tp\n";
+            }
+            unit->init(team_id, 5, i + 2, 0, cells[i], AI, 5, abils);
             cells[i]->set_unit(unit);
             cells[i]->set_status(OCCUPATED);
             units.push_back(unit);
@@ -29,10 +41,11 @@ namespace Game{
     }
 
     bool Bot::make_turn(){
+        use_ability();
         bool action = false;
         for (int i = 0; i < units.size(); i++){
             std::vector<Cell2D*> cells = {units[i]->get_cell()};
-            std::vector<Cell2D*> targets = radar.targets(cells, OCCUPATED);
+            std::vector<Cell2D*> targets = radar->targets(cells, OCCUPATED);
 
             std::vector<Robot*> enemies;
             std::vector<Robot*> friends;
@@ -73,7 +86,7 @@ namespace Game{
 
     bool Bot::move(Robot* unit){
         std::vector<Cell2D*> cells = {unit->get_cell()};
-        std::vector<Cell2D*> targets = radar.targets(cells, FREE);
+        std::vector<Cell2D*> targets = radar->targets(cells, FREE);
 
         if (!targets.size()){
             return false;
@@ -116,5 +129,19 @@ namespace Game{
 
     std::vector<Robot*> Bot::get_units() const{
         return this->units;
+    }
+
+    void Bot::use_ability(){
+        for (Robot* unit : units){
+            if (unit->hp_procent() < 0.5){
+                if (unit->apply_ability(0, unit)){
+                    continue;
+                }
+                std::vector<Cell2D*> targets = radar->far_targets(unit->get_cell(), 1, 5, FREE);
+                if (targets.size()){
+                    unit->apply_ability(0, targets.at(rand.get_index(0, targets.size() - 1)));
+                }
+            }
+        }
     }
 }

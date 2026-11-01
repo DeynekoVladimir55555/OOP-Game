@@ -1,4 +1,6 @@
 #include "Level.h"
+#include "../Units/IAbility.h"
+#include "Map/Radar2D.h"
 
 namespace Game{
     Level::Level():map(nullptr){}
@@ -7,6 +9,7 @@ namespace Game{
 
     void Level::init(Utils::Logger* lg, Utils::Renderer* rd){
         Level::set_map(nullptr);
+        Radar2D* radar = new Radar2D(map);
         logger = lg;
         renderer = rd;
 
@@ -16,7 +19,7 @@ namespace Game{
         team2->init(logger, this->map);
 
         Human* human = new Human();
-        human->init(0, 1, logger, map->get_cell(2, 1));
+        human->init(0, 5, logger, map->get_cell(2, 1), radar);
         team1->add_player(human);
 
         Bot* bot = new Bot();
@@ -24,12 +27,13 @@ namespace Game{
         for (int i = 0; i < 2; i++){
             cells[i] = map->get_cell(i, i + 1);
         }
-        bot->init(1, logger, cells, 2);
+        
+        bot->init(1, logger, cells, 2, radar);
         team2->add_player(bot);
-
-        Factory* factory = new Factory();
+        Factory* factory = new Factory(radar);
         Robot* unit = new Robot();
-        unit->init(2, 1, 10, 2, nullptr, AI, 2);
+        std::vector<IAbility*> abils = std::vector<IAbility*>();
+        unit->init(2, 1, 10, 2, nullptr, AI, 2, abils);
         factory->init(map->get_cell(3, 3), unit, 3, 1);
         team2->add_factory(factory);
 
@@ -63,7 +67,7 @@ namespace Game{
             return;
         }
         this->map = new Map2D();
-        this->map->init(DECART, MapSize2D{5, 5});
+        this->map->init(DECART, MapSize2D{5, 5}, true);
     }
 
     void Level::render(){

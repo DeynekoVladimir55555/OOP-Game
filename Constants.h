@@ -22,11 +22,6 @@ namespace Game{
         RIGHT
     };
 
-    enum Actions{
-        MOVE,
-        ATTACK
-    };
-
     enum CellStatus{
         FREE,
         BLOCKED,
@@ -61,6 +56,6 @@ namespace Game{
         LEFT,
         RIGHT
     };
-    inline const size_t MIN_MAP_SIZE = 5, MAX_MAP_SIZE = 15;
+    inline const size_t MIN_MAP_SIZE = 15, MAX_MAP_SIZE = 50;
 }
 #endif

@@ -1,6 +1,8 @@
 #ifndef ROBOT_H
 #define ROBOT_H
+#include <vector>
 #include "../../Constants.h"
+#include "IAbility.h"
 
 namespace Game{
     class Cell2D;
@@ -14,6 +16,7 @@ namespace Game{
         int team_id;
         Cell2D* cell;
         PlayerType type;
+        std::vector<IAbility*> abilities;
 
         void level_up();
 
@@ -21,9 +24,10 @@ namespace Game{
         Robot();
         Robot(Robot* robot);
 
-        void init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type, size_t speed);
+        void init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type, size_t speed, std::vector<IAbility*> abilities);
         int team() const;
         bool same_team(Robot* other) const;
+        double hp_procent() const;
         void set_hp(size_t hp);
         void set_max_hp(size_t max_hp);
         void set_energy(size_t energy);
@@ -34,11 +38,12 @@ namespace Game{
         bool move(ActionDirection direction, size_t speed = 0);
         bool act(Cell2D* cell) const;
         PlayerType get_type() const;
-        bool heal(size_t value);
+        bool heal(size_t value, bool force_heal = false);
         size_t get_attack() const;
         void set_cell(Cell2D* cell);
         void set_team(int team_id);
         bool is_dead() const;
+        bool apply_ability(int index, AbilityArg arg);
     };
 }
 #endif

@@ -22,7 +22,8 @@ namespace Game{
         this->type = robot->type;
     }
 
-    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type, size_t speed){
+    void Robot::init(int team_id, size_t max_hp, size_t max_energy, size_t attack, Cell2D* cell, PlayerType type, size_t speed, std::vector<IAbility*> abilities){
+        this->abilities = abilities;
         this->speed = speed;
         this->type = type;
         if (cell){
@@ -154,11 +155,13 @@ namespace Game{
     }
 
     void Robot::hitted(size_t value){
+        Position2D pos = cell->get_position();
         if (hp > value){
             set_hp(hp - value);
-            std::cout << "Hitted, hp " << hp << '\n';
+            std::cout << "Hitted, pos " << pos.x << ";" << pos.y << ", hp " << hp << '\n';
         }
         else {
+            std::cout << "Dead, pos "<< pos.x << ";" << pos.y << "\n";
             set_hp(0);
             cell->set_status(FREE);
         }
@@ -172,7 +175,11 @@ namespace Game{
         return type;
     }
 
-    bool Robot::heal(size_t value){
+    bool Robot::heal(size_t value, bool force_heal){
+        if (force_heal){
+            set_hp(std::min(max_hp, hp + value));
+            return true;
+        }
         if (hp + value > max_hp){
             return false;
         }
@@ -198,5 +205,16 @@ namespace Game{
 
     bool Robot::is_dead() const{
         return hp > 0 ? 0 : 1;
+    }
+
+    double Robot::hp_procent() const{
+        return (double)hp / (double)max_hp;
+    }
+
+    bool Robot::apply_ability(int index, AbilityArg arg){
+        if (index <= abilities.size()){
+            return abilities[index]->apply(this, arg);
+        }
+        return false;
     }
 }

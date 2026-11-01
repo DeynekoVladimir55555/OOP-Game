@@ -10,18 +10,19 @@ namespace Game{
     class Bot : public Player {
         std::vector<Robot*> units;
         
-        Radar2D radar;
+        Radar2D* radar;
         Randomizer rand;
 
         bool move(Robot* unit);
         bool attack(Robot* unit, Robot* target);
         bool heal(Robot* unit, Robot* target);
+        void use_ability();
 
     public:
         Bot();
         ~Bot();
 
-        void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count);
+        void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count, Radar2D* radar);
         void add_unit(Robot* robot);
 
         PlayerType get_player_type() override;

@@ -12,9 +12,11 @@ namespace Game{
         delete[] map;
     }
 
-    void Map2D::init(MapType2D type, MapSize2D size){
-        if (size.lines < MIN_MAP_SIZE || size.lines > MAX_MAP_SIZE || size.cols < MIN_MAP_SIZE || size.cols > MAX_MAP_SIZE){
-            return;
+    void Map2D::init(MapType2D type, MapSize2D size, bool force_create){
+        if (!force_create){
+            if (size.lines < MIN_MAP_SIZE || size.lines > MAX_MAP_SIZE || size.cols < MIN_MAP_SIZE || size.cols > MAX_MAP_SIZE){
+                return;
+            }
         }
         this->size = size;
         map = new Cell2D*[size.lines];
