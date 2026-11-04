@@ -25,7 +25,7 @@ namespace Game{
             return false;
         }
 
-        int damage = 1;//level * 2 + far_args->actor->get_attack();
+        int damage = level * 2 + far_args->actor->get_attack();
         target->hitted(damage);
         return true;
     }

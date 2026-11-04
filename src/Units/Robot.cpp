@@ -2,6 +2,7 @@
 #include "Robot.h"
 #include "../Level/Map/Cell2D.h"
 #include "BaseAbility.h"
+#include "IEffect.h"
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
@@ -125,9 +126,11 @@ namespace Game{
     }
 
     void Robot::hitted(size_t value){
+        IEffect* shield = find_effect("shield");
+        int damage = shield->stack(-value);
         Position2D pos = cell->get_position();
-        if (hp > value){
-            set_hp(hp - value);
+        if (hp > damage){
+            set_hp(hp - damage);
             std::cout << "Hitted, pos " << pos.x + 1 << ";" << pos.y + 1 << ", hp " << hp << '\n';
         }
         else {
@@ -146,17 +149,16 @@ namespace Game{
     }
 
     bool Robot::heal(size_t value, bool force_heal){
-        if (force_heal){
-            set_hp(hp + value);
-            return true;
+        int heal_hp = hp + value;
+        set_hp(heal_hp);
+        if (heal_hp > max_hp){
+            IEffect* shield = find_effect("shield");
+            if (shield){
+                shield->stack(heal_hp - max_hp);
+            }
         }
-        if (hp + value >= max_hp){
-            return false;
-        }
-        else {
-            set_hp(hp + value);
-            return true;
-        }
+
+        return true;
     }
 
     size_t Robot::get_attack() const{
@@ -214,5 +216,18 @@ namespace Game{
 
         set_energy(energy - value);
         return true;
+    }
+
+    void Robot::add_effect(IEffect* effect){
+        effects.push_back(effect);
+    }
+
+    IEffect* Robot::find_effect(std::string name){
+        for (IEffect* effect : effects){
+            if (effect->get_name() == name){
+                return effect;
+            }
+        }
+        return nullptr;
     }
 }

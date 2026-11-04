@@ -2,6 +2,7 @@
 #include "MoveAbility.h"
 #include "Robot.h"
 #include "Radar2D.h"
+#include "IEffect.h"
 #include "../Level/Map/Cell2D.h"
 #include "../../Constants.h"
 
@@ -25,6 +26,11 @@ namespace Game{
     }
 
     bool MoveAbility::move(Cell2D* pos, ActionDirection direction, int curr_speed){
+        if (!check_movability(pos->get_unit())){
+            std::cout << "Slow, could not move\n";
+            return false;
+        }
+        
         Cell2D* destination = pos->get_sibling(direction);
         if (!destination){
             std::cout << "End of map\n";
@@ -57,5 +63,18 @@ namespace Game{
             break;
         }
         return false;
+    }
+
+    bool MoveAbility::check_movability(Robot* unit){
+        IEffect* slowness = unit->find_effect("slow");
+        if (!slowness){
+            return true;
+        }
+
+        if (slowness->is_active()){
+            return false;
+        }
+
+        return true;
     }
 }

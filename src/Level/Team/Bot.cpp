@@ -9,6 +9,8 @@
 #include "HelpAbility.h"
 #include "../../Units/HealAbility.h"
 #include "../../Units/TeleportAbility.h"
+#include "SlownessEffect.h"
+#include "ShieldEffect.h"
 
 namespace Game{
     Bot::Bot(){
@@ -40,6 +42,10 @@ namespace Game{
             cells[i]->set_unit(unit);
             cells[i]->set_status(OCCUPATED);
             units.push_back(unit);
+
+            //TESTING
+            //unit->add_effect(new ShieldEffect);
+            //unit->heal(20);
         }
     }
 

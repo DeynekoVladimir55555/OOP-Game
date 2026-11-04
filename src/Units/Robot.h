@@ -8,6 +8,7 @@
 namespace Game{
     class Cell2D;
     class IAbility;
+    class IEffect;
 
     class Robot{
         size_t hp, max_hp;
@@ -19,6 +20,7 @@ namespace Game{
         Cell2D* cell;
         PlayerType type;
         std::vector<IAbility*> abilities;
+        std::vector<IEffect*> effects;
 
         void level_up();
 
@@ -48,9 +50,13 @@ namespace Game{
         const std::vector<IAbility*>& get_abilities() const;
         void add_ability(IAbility* abil);
         size_t get_speed() const;
+
         IAbility* find_ability(const std::string name) const;
         void regen_energy(size_t value);
         bool spend_energy(size_t value);
+
+        IEffect* find_effect(std::string name);
+        void add_effect(IEffect* effect);
     };
 }
 #endif
