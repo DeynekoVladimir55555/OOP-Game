@@ -1,5 +1,7 @@
 #include <iostream>
 #include "BaseAbility.h"
+#include "IEffect.h"
+#include "Robot.h"
 
 namespace Game{
     BaseAbility::BaseAbility(std::string name, int level, int max_level, size_t experience){
@@ -34,5 +36,15 @@ namespace Game{
 
     int BaseAbility::get_experience() const{
         return experience;
+    }
+
+    bool BaseAbility::check_apply(Robot* unit){
+        IEffect* overload = unit->find_effect("overload");
+        if (overload && overload->is_active()){
+            overload->stack(0);
+            return false;
+        }
+
+        return true;
     }
 }

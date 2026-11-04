@@ -16,6 +16,7 @@ namespace Game{
         }
 
         unit->add_effect(new ShieldEffect);
+        return true;
     }
 
     int ShieldEffect::stack(int stack_value){

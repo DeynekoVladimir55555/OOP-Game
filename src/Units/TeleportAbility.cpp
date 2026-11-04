@@ -12,6 +12,11 @@ namespace Game{
             return false;
         }
 
+        if (!check_apply(teleport_args->actor)){
+            std::cout << "Overload, could not apply ability";
+            return false;
+        }
+
         if (energy_cost){
             if (!(teleport_args->actor->spend_energy(40 - level * 2))){
                 return false;

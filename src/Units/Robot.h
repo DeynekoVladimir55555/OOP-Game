@@ -57,6 +57,7 @@ namespace Game{
 
         IEffect* find_effect(std::string name);
         void add_effect(IEffect* effect);
+        void update_effects();
     };
 }
 #endif

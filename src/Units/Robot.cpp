@@ -127,7 +127,13 @@ namespace Game{
 
     void Robot::hitted(size_t value){
         IEffect* shield = find_effect("shield");
-        int damage = shield->stack(-value);
+        int damage;
+        if (shield){
+            damage = shield->stack(-value);
+        }
+        else{
+            damage = value;
+        }
         Position2D pos = cell->get_position();
         if (hp > damage){
             set_hp(hp - damage);
@@ -229,5 +235,11 @@ namespace Game{
             }
         }
         return nullptr;
+    }
+
+    void Robot::update_effects(){
+        for (IEffect* effect : effects){
+            effect->update();
+        }
     }
 }

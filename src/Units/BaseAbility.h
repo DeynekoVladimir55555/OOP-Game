@@ -10,6 +10,8 @@ namespace Game{
         int level;
         int max_level;
         size_t experience;
+
+        bool check_apply(Robot* unit);
     public:
         BaseAbility(std::string name, int level, int max_level, size_t experience);
         virtual ~BaseAbility() = default;

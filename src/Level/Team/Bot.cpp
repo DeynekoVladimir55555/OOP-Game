@@ -11,6 +11,8 @@
 #include "../../Units/TeleportAbility.h"
 #include "SlownessEffect.h"
 #include "ShieldEffect.h"
+#include "OverloadEffect.h"
+#include "BurningEffect.h"
 
 namespace Game{
     Bot::Bot(){
@@ -44,7 +46,9 @@ namespace Game{
             units.push_back(unit);
 
             //TESTING
-            //unit->add_effect(new ShieldEffect);
+            //IEffect* effect = new BurningEffect();
+            //effect->apply(unit);
+            //unit->add_effect(effect);
             //unit->heal(20);
         }
     }
@@ -79,8 +83,16 @@ namespace Game{
                 }
             }
         }
+        end_turn();
         return action;
         
+    }
+
+    void Bot::end_turn(){
+        for (Robot* unit : units){
+            unit->update_effects();
+            unit->regen_energy(ENERGY_REGEN);
+        }
     }
 
     bool Bot::make_factory_turn(const std::vector<Factory*>& factories){

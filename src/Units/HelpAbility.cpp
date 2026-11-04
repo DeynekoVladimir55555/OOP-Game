@@ -40,8 +40,10 @@ namespace Game{
         for (Cell2D* pos : targets){
             Robot* unit = pos->get_unit();
             if (unit->same_team(actor)){
-                std::cout << "Healig teammate\n";
-                return unit->heal(actor->get_attack());
+                if (unit->hp_procent() <= 0.8){
+                    std::cout << "Healig teammate\n";
+                    return unit->heal(actor->get_attack());
+                }
             }
         }
         return false;

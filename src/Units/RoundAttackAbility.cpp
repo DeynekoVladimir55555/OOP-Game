@@ -1,4 +1,5 @@
 #include <vector>
+#include <iostream>
 #include "RoundAttackAbility.h"
 #include "../Level/Map/Cell2D.h"
 #include "Robot.h"
@@ -8,6 +9,11 @@ namespace Game{
     bool RoundAttackAbility::apply(const AbilityArgs& args, bool energy_cost){
         auto round_args = dynamic_cast<const RoundAttackArgs*>(&args);
         if (!round_args){
+            return false;
+        }
+
+        if (!check_apply(round_args->actor)){
+            std::cout << "Overload, could not apply ability";
             return false;
         }
 

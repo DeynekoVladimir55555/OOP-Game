@@ -9,6 +9,11 @@ namespace Game{
             return false;
         }
 
+        if (!check_apply(heal_args->actor)){
+            std::cout << "Overload, could not apply ability";
+            return false;
+        }
+
         if (energy_cost){
             if (!(heal_args->actor->spend_energy(10))){
                 return false;

@@ -1,3 +1,4 @@
+#include <iostream>
 #include "FarAttackAbility.h"
 #include "Robot.h"
 #include "Cell2D.h"
@@ -13,6 +14,12 @@ namespace Game{
             if (!(far_args->actor->spend_energy(30))){
                 return false;
             }
+        }
+
+        if (!check_apply(far_args->actor)){
+
+            std::cout << "Overload, could not apply ability";
+            return false;
         }
 
         Cell2D* pos = far_args->target;
