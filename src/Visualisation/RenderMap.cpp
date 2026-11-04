@@ -65,7 +65,7 @@ namespace Utils{
         }
     }
 
-    void Renderer::render_map(Game::Map2D* map){
+    void Renderer::render_map(){
         Game::MapSize2D size = map->get_size();
         std::cout << "    ";
         for (int i = 0; i < size.cols; i++){
@@ -96,6 +96,10 @@ namespace Utils{
                 std::cout << '\n';
             }
         }
+    }
+
+    void Renderer::set_map(Game::Map2D* map){
+        this->map = map;
     }
 }
 

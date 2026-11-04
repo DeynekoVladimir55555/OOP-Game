@@ -5,8 +5,8 @@
 namespace Game{
     class HealAbility : public BaseAbility{
     public:
-        HealAbility() : BaseAbility("heal", 1, -1){}
-        bool apply(const AbilityArgs& args) override;
+        HealAbility() : BaseAbility("heal", 1, -1, 10){}
+        bool apply(const AbilityArgs& args, bool energy_cost = true) override;
     };
 }
 

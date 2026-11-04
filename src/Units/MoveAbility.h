@@ -8,8 +8,8 @@ namespace Game{
     class MoveAbility : public BaseAbility{
         bool move(Cell2D* pos, ActionDirection direction, int speed);
     public:
-        MoveAbility() : BaseAbility("move", 0, -1){}
-        bool apply(const AbilityArgs& args) override;
+        MoveAbility() : BaseAbility("move", 0, -1, 1){}
+        bool apply(const AbilityArgs& args, bool energy_cost = true) override;
     };
 }
 

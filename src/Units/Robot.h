@@ -34,7 +34,7 @@ namespace Game{
         void set_max_hp(size_t max_hp);
         void set_energy(size_t energy);
         void set_max_energy(size_t max_energy);
-        void increase_exp(size_t hp);
+        bool increase_exp(size_t exp);
         void hitted(size_t value);
         Cell2D* get_cell() const;
         bool move(ActionDirection direction, size_t speed = 0);
@@ -49,6 +49,8 @@ namespace Game{
         void add_ability(IAbility* abil);
         size_t get_speed() const;
         IAbility* find_ability(const std::string name) const;
+        void regen_energy(size_t value);
+        bool spend_energy(size_t value);
     };
 }
 #endif

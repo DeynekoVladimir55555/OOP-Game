@@ -63,7 +63,7 @@ namespace Game{
     bool InputSystem::validate_distance(Position2D pos){
         int x_dist = std::abs(pos.x - com_pos.x);
         int y_dist = std::abs(pos.y - com_pos.y);
-        if (x_dist <= 1 && y_dist <= 1){
+        if (x_dist <= 5 && y_dist <= 5){
             return true;
         }
         return false;

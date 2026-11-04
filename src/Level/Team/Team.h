@@ -21,7 +21,7 @@ namespace Game{
         void add_player(Player* player);
         bool make_turn();
         void add_factory(Factory* factory);
-        void start();
+        void refresh_fog();
     };
 }
 #endif

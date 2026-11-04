@@ -19,7 +19,8 @@ namespace Game{
         team2->init(logger, this->map);
 
         Human* human = new Human();
-        human->init(0, 5, logger, map->get_cell(2, 1), radar);
+        human->init(0, 1, logger, map->get_cell(2, 1), radar);
+        human->set_renderer(renderer);
         team1->add_player(human);
 
         Bot* bot = new Bot();
@@ -42,20 +43,23 @@ namespace Game{
 
         teams.push_back(team1);
         teams.push_back(team2);
+
+        renderer->set_map(map);
     }
 
     void Level::start(){
-        for (Team* team : this->teams){
-            team->start();
-        }
         int losers;
         do {
-            render();
-            map->reset_visibility();
+            //render();
+            for (Team* team : this->teams){
+                team->refresh_fog();
+            }
+            
             losers = 0;
             for (int i = 0; i < teams.size(); i++){
                 losers += teams[i]->make_turn() ? 0 : 1;
             }
+            map->reset_visibility();
         }
         while (teams.size() - losers > 1);
         return;
@@ -71,6 +75,6 @@ namespace Game{
     }
 
     void Level::render(){
-        renderer->render_map(map);
+        renderer->render_map();
     }
 }

@@ -2,10 +2,11 @@
 #include "BaseAbility.h"
 
 namespace Game{
-    BaseAbility::BaseAbility(std::string name, int level, int max_level){
+    BaseAbility::BaseAbility(std::string name, int level, int max_level, size_t experience){
         this->name = name;
         this->level = level;
         this->max_level = max_level;
+        this->experience = experience;
     }
 
     std::string BaseAbility::get_name() const{
@@ -13,17 +14,13 @@ namespace Game{
     }
 
     bool BaseAbility::level_up(){
-        if (max_level == -1){
-            level++;
-            return true;
-        }
-
         if (level == max_level){
             std::cout << "Ability is already on its max level\n";
             return false;
         }
 
         level++;
+        experience += 10;
         return true;
     }
 
@@ -33,5 +30,9 @@ namespace Game{
 
     int BaseAbility::get_max_level() const{
         return max_level;
+    }
+
+    int BaseAbility::get_experience() const{
+        return experience;
     }
 }

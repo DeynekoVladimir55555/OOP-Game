@@ -3,10 +3,16 @@
 #include "Cell2D.h"
 
 namespace Game{
-    bool FarAttackAbility::apply(const AbilityArgs& args){
+    bool FarAttackAbility::apply(const AbilityArgs& args, bool energy_cost){
         auto far_args = dynamic_cast<const FarAttackArgs*>(&args);
         if (!far_args){
             return false;
+        }
+
+        if (energy_cost){
+            if (!(far_args->actor->spend_energy(30))){
+                return false;
+            }
         }
 
         Cell2D* pos = far_args->target;
@@ -19,7 +25,7 @@ namespace Game{
             return false;
         }
 
-        int damage = level * 2 + far_args->actor->get_attack();
+        int damage = 1;//level * 2 + far_args->actor->get_attack();
         target->hitted(damage);
         return true;
     }

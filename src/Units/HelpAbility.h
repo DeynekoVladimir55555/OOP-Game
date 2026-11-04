@@ -7,8 +7,8 @@ namespace Game{
     class HelpAbility : public BaseAbility{
         bool search_apply(const HelpArgs& args);
     public:
-        HelpAbility() : BaseAbility("help", 0, -1){}
-        bool apply(const AbilityArgs& args) override;
+        HelpAbility() : BaseAbility("help", 0, -1, 5){}
+        bool apply(const AbilityArgs& args, bool energy_cost = true) override;
     };
 }
 

@@ -4,7 +4,7 @@
 #include "Cell2D.h"
 
 namespace Game{
-    bool HelpAbility::apply(const AbilityArgs& args){
+    bool HelpAbility::apply(const AbilityArgs& args, bool energy_cost){
         auto help_args = dynamic_cast<const HelpArgs*>(&args);
         if (!help_args){
             return false;

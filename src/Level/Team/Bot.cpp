@@ -42,6 +42,7 @@ namespace Game{
 
     bool Bot::make_turn(){
         //use_ability();
+        std::cout << "Bot turn\n";
         return true;
         bool action = false;
         for (int i = 0; i < units.size(); i++){

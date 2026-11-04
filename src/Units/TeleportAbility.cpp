@@ -5,7 +5,7 @@
 #include "../../Constants.h"
 
 namespace Game{
-    bool TeleportAbility::apply(const AbilityArgs& args){
+    bool TeleportAbility::apply(const AbilityArgs& args, bool energy_cost){
         auto teleport_args = dynamic_cast<const TeleportArgs*>(&args);
         if (!teleport_args){
             return false;
@@ -13,6 +13,12 @@ namespace Game{
         
         if (!teleport_args->destination){
             return false; //search
+        }
+
+        if (energy_cost){
+            if (!(teleport_args->actor->spend_energy(40 - level * 2))){
+                return false;
+            }
         }
 
         Cell2D* pos = teleport_args->actor->get_cell();

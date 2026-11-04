@@ -5,8 +5,8 @@
 namespace Game{
     class AttackAbility : public BaseAbility{
     public:
-        AttackAbility() : BaseAbility("hit", 0, -1){}
-        bool apply(const AbilityArgs& args) override;
+        AttackAbility() : BaseAbility("hit", 0, -1, 5){}
+        bool apply(const AbilityArgs& args, bool energy_cost = true) override;
     };
 }
 #endif

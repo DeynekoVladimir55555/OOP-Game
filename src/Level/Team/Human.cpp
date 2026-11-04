@@ -27,7 +27,7 @@ namespace Game{
         
         unit = new Robot();
         std::vector<IAbility*> abils = std::vector<IAbility*>{new MoveAbility, new AttackAbility};
-        unit->init(team_id, 10, 10, 3, cell, HUMAN, 5, abils);
+        unit->init(team_id, 10, 100, 3, cell, HUMAN, 5, abils);
         cell->set_status(OCCUPATED);
 
         add_abil();
@@ -41,9 +41,11 @@ namespace Game{
         }
 
         bool action = false;
+        renderer->render_map();
         while (!action){
             CommandId com = input.read_command(unit->get_cell()->get_position(), abils);
             while (com != MOVE && com != ATTACK){
+                
                 if (com == TELEPORT){
                     Cell2D* pos = radar->get_cell(input.get_pos());
                     action = execute_ability("tp", TeleportArgs(unit, pos));
@@ -59,6 +61,7 @@ namespace Game{
                     action = execute_ability("rh", RoundAttackArgs(unit, radar));
                 }
                 
+                renderer->render_map();
                 com = input.read_command(unit->get_cell()->get_position(), abils);
             }
 
@@ -72,6 +75,7 @@ namespace Game{
             }
         }
 
+        unit->regen_energy(ENERGY_REGEN);
         return action;
     }
 
@@ -126,9 +130,12 @@ namespace Game{
         return true;
     }
 
-    bool Human::execute_ability(const std::string name, const AbilityArgs& args) const{
+    bool Human::execute_ability(const std::string name, const AbilityArgs& args){
         IAbility* ability =  unit->find_ability(name);
         if (ability){
+            if (unit->increase_exp(ability->get_experience())){
+                add_abil();
+            }
             return ability->apply(args);
         }
         std::cout << "Could not run ability\n";
@@ -142,5 +149,9 @@ namespace Game{
             }
         }
         return -1;
+    }
+
+    void Human::set_renderer(Utils::Renderer* renderer){
+        this->renderer = renderer;
     }
 }

@@ -5,7 +5,7 @@
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
-        attack(0),exp(0),level_up_exp(0),level(0){
+        attack(0),exp(0),level_up_exp(100),level(1){
 
         }
 
@@ -71,11 +71,13 @@ namespace Game{
         this->max_energy = max_energy;
     }
 
-    void Robot::increase_exp(size_t exp){
+    bool Robot::increase_exp(size_t exp){
         this->exp += exp;
         if (this->exp >= level_up_exp){
             level_up();
+            return true;
         }
+        return false;
     }
 
     void Robot::level_up(){
@@ -198,5 +200,19 @@ namespace Game{
             }
         }
         return nullptr;
+    }
+
+    void Robot::regen_energy(size_t value){
+        set_energy(energy + value);
+    }
+
+    bool Robot::spend_energy(size_t value){
+        if (value > energy){
+            std::cout << "Not enougth energy. Avaliable " << energy << " need " << value << "\n";
+            return false;
+        }
+
+        set_energy(energy - value);
+        return true;
     }
 }

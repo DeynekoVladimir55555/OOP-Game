@@ -12,7 +12,8 @@ namespace Game{
         virtual bool level_up() = 0;
         virtual int get_level() const = 0;
         virtual int get_max_level() const = 0;
-        virtual bool apply(const AbilityArgs& args) = 0;
+        virtual int get_experience() const = 0;
+        virtual bool apply(const AbilityArgs& args, bool energy_cost = true) = 0;
     };
 }
 

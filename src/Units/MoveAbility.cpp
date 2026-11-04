@@ -5,7 +5,7 @@
 #include "../../Constants.h"
 
 namespace Game{
-    bool MoveAbility::apply(const AbilityArgs& args){
+    bool MoveAbility::apply(const AbilityArgs& args, bool energy_cost){
         auto move_args = dynamic_cast<const MoveArgs*>(&args);
         if (!move_args){
             return false;

@@ -4,7 +4,7 @@
 #include "../Level/Map/Cell2D.h"
 
 namespace Game{
-    bool AttackAbility::apply(const AbilityArgs& args){
+    bool AttackAbility::apply(const AbilityArgs& args, bool energy_cost){
         auto attack_args = dynamic_cast<const AttackArgs*>(&args);
         if (!attack_args){
             return false;
