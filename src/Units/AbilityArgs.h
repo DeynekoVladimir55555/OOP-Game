@@ -18,8 +18,8 @@ namespace Game{
 
         MoveArgs(Robot* actor, ActionDirection direction)
                 :actor(actor),direction(direction),radar(nullptr){}
-        MoveArgs(Radar2D* radar)
-                :actor(nullptr),direction(NONE),radar(radar){}
+        MoveArgs(Robot* actor, Radar2D* radar)
+                :actor(actor),direction(NONE),radar(radar){}
     };
 
     struct AttackArgs : AbilityArgs{
@@ -29,8 +29,8 @@ namespace Game{
 
         AttackArgs(Robot* actor, ActionDirection direction)
                    :actor(actor),direction(direction),radar(nullptr){}
-        AttackArgs(Radar2D* radar)
-                   :actor(nullptr),direction(NONE),radar(radar){}
+        AttackArgs(Robot* actor, Radar2D* radar)
+                   :actor(actor),direction(NONE),radar(radar){}
     };
 
     struct HealArgs : AbilityArgs{
@@ -56,6 +56,7 @@ namespace Game{
         Cell2D* destination;
         Radar2D* radar;
 
+        TeleportArgs(){}
         TeleportArgs(Robot* actor, Cell2D* destination)
                     :actor(actor),destination(destination),radar(nullptr){}
         TeleportArgs(Robot* actor, Radar2D* radar)

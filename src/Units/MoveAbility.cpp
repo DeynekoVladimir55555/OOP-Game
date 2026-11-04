@@ -1,6 +1,7 @@
 #include <iostream>
 #include "MoveAbility.h"
 #include "Robot.h"
+#include "Radar2D.h"
 #include "../Level/Map/Cell2D.h"
 #include "../../Constants.h"
 
@@ -11,13 +12,16 @@ namespace Game{
             return false;
         }
 
-        if (move_args->direction == NONE){
-            return false; //search
-        }
-
         size_t speed = move_args->actor->get_speed();
         Cell2D* pos = move_args->actor->get_cell();
-        return move(pos, move_args->direction, speed);
+        ActionDirection direction = move_args->direction;
+        if (direction == NONE){
+            std::vector<Cell2D*> targets = move_args->radar->targets({ pos }, FREE);
+            int index = 0; // random index
+            direction = pos->get_direction(targets.at(index));
+        }
+
+        return move(pos, direction, speed);
     }
 
     bool MoveAbility::move(Cell2D* pos, ActionDirection direction, int curr_speed){

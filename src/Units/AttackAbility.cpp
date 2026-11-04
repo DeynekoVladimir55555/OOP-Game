@@ -1,6 +1,7 @@
 #include <iostream>
 #include "AttackAbility.h"
 #include "Robot.h"
+#include "Radar2D.h"
 #include "../Level/Map/Cell2D.h"
 
 namespace Game{
@@ -11,7 +12,7 @@ namespace Game{
         }
 
         if (attack_args->direction == NONE){
-            return false; //search
+            return search(attack_args->actor, attack_args->radar);
         }
 
         Cell2D* pos = attack_args->actor->get_cell()->get_sibling(attack_args->direction);
@@ -31,5 +32,17 @@ namespace Game{
         }
         target->hitted(attack_args->actor->get_attack());
         return true;
+    }
+
+    bool AttackAbility::search(Robot* actor, Radar2D* radar){
+        std::vector<Cell2D*> targets = radar->targets({ actor->get_cell() }, OCCUPATED);
+        for (Cell2D* pos : targets){
+            Robot* unit = pos->get_unit();
+            if (!(unit->same_team(actor))){
+                unit->hitted(actor->get_attack());
+                return true;
+            }
+        }
+        return false;
     }
 }

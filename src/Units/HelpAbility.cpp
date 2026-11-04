@@ -1,5 +1,6 @@
 #include <iostream>
 #include "HelpAbility.h"
+#include "Radar2D.h"
 #include "Robot.h"
 #include "Cell2D.h"
 
@@ -11,7 +12,7 @@ namespace Game{
         }
         
         if (help_args->direction == NONE){
-            return search_apply(*help_args);
+            return search(help_args->actor, help_args->radar);
         }
 
         Cell2D* target_cell = help_args->actor->get_cell()->get_sibling(help_args->direction);
@@ -34,7 +35,15 @@ namespace Game{
         return false;
     }
 
-    bool HelpAbility::search_apply(const HelpArgs& args){
-        return true; // todo
+    bool HelpAbility::search(Robot* actor, Radar2D* radar){
+        std::vector<Cell2D*> targets = radar->targets({ actor->get_cell() }, OCCUPATED);
+        for (Cell2D* pos : targets){
+            Robot* unit = pos->get_unit();
+            if (unit->same_team(actor)){
+                std::cout << "Healig teammate\n";
+                return unit->heal(actor->get_attack());
+            }
+        }
+        return false;
     }
 }

@@ -16,7 +16,7 @@ namespace Game{
         bool move(Robot* unit);
         bool attack(Robot* unit, Robot* target);
         bool heal(Robot* unit, Robot* target);
-        //void use_ability();
+        void use_ability(Robot* unit);
 
     public:
         Bot();

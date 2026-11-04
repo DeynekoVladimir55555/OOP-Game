@@ -150,7 +150,7 @@ namespace Game{
             set_hp(hp + value);
             return true;
         }
-        if (hp + value > max_hp){
+        if (hp + value >= max_hp){
             return false;
         }
         else {

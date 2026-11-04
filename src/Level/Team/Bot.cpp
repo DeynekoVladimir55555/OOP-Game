@@ -4,6 +4,9 @@
 #include <algorithm>
 //#include <iostream>
 #include "Bot.h"
+#include "MoveAbility.h"
+#include "AttackAbility.h"
+#include "HelpAbility.h"
 #include "../../Units/HealAbility.h"
 #include "../../Units/TeleportAbility.h"
 
@@ -24,7 +27,7 @@ namespace Game{
 
         for (int i = 0; i < count; i++){
             Robot* unit = new Robot();
-            std::vector<IAbility*> abils = std::vector<IAbility*>();
+            std::vector<IAbility*> abils = std::vector<IAbility*>{new MoveAbility, new AttackAbility, new HelpAbility};
             if (rand.get_index(0, 1)){
                 abils.push_back(new HealAbility);
                 //std::cout << "Heal\n";
@@ -33,7 +36,7 @@ namespace Game{
                 abils.push_back(new TeleportAbility);
                 //std::cout << "Tp\n";
             }
-            unit->init(team_id, 5, i + 2, 0, cells[i], AI, 5, abils);
+            unit->init(team_id, 5, 100, 0, cells[i], AI, 5, abils);
             cells[i]->set_unit(unit);
             cells[i]->set_status(OCCUPATED);
             units.push_back(unit);
@@ -41,39 +44,37 @@ namespace Game{
     }
 
     bool Bot::make_turn(){
-        //use_ability();
         std::cout << "Bot turn\n";
-        return true;
         bool action = false;
-        for (int i = 0; i < units.size(); i++){
-            std::vector<Cell2D*> cells = {units[i]->get_cell()};
-            std::vector<Cell2D*> targets = radar->targets(cells, OCCUPATED);
+        for (Robot* unit : units){
+            use_ability(unit);
 
-            std::vector<Robot*> enemies;
-            std::vector<Robot*> friends;
-            for (Cell2D* target : targets){
-                Robot* unit = target->get_unit();
-                if (unit->same_team(units[i])){
-                    friends.push_back(unit);
-                }
-                else{
-                    enemies.push_back(unit);
+            IAbility* ability = unit->find_ability("hit");
+            if (ability){
+                if (ability->apply(AttackArgs(unit, radar))){
+                    action = true;
+                    continue;
                 }
             }
 
-            if (enemies.size()){
-                size_t index = rand.get_index(0, enemies.size() - 1);
-                action |= attack(units[i], enemies.at(index));
+            ability = unit->find_ability("help");
+            if (ability){
+                if (ability->apply(HelpArgs(unit, radar))){
+                    action = true;
+                    continue;
+                }
             }
-            else if (friends.size()){
-                size_t index = rand.get_index(0, friends.size() - 1);
-                action |= heal(units[i], friends.at(index));
-            }
-            else{
-                action |= move(units[i]);
+
+            ability = unit->find_ability("move");
+            if (ability){
+                if (ability->apply(MoveArgs(unit, radar))){
+                    action = true;
+                    continue;
+                }
             }
         }
         return action;
+        
     }
 
     bool Bot::make_factory_turn(const std::vector<Factory*>& factories){
@@ -133,17 +134,19 @@ namespace Game{
         return this->units;
     }
 
-    /*void Bot::use_ability(){
-        for (Robot* unit : units){
-            if (unit->hp_procent() < 0.5){
-                if (unit->apply_ability(0, unit)){
-                    continue;
-                }
-                std::vector<Cell2D*> targets = radar->far_targets(unit->get_cell(), 1, 5, FREE);
-                if (targets.size()){
-                    unit->apply_ability(0, targets.at(rand.get_index(0, targets.size() - 1)));
-                }
+    void Bot::use_ability(Robot* unit){
+        if (unit->hp_procent() < 0.5){
+            IAbility* ability = unit->find_ability("heal");
+            if (ability){
+                ability->apply(HealArgs(unit));
+                return;
             }
+            ability = unit->find_ability("tp");
+            if (ability){
+                ability->apply(TeleportArgs(unit, radar));
+                return;
+            }
+            std::cout << "Not any ability\n";
         }
-    }*/
+    }
 }

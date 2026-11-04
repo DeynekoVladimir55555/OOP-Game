@@ -19,7 +19,7 @@ namespace Game{
         team2->init(logger, this->map);
 
         Human* human = new Human();
-        human->init(0, 1, logger, map->get_cell(2, 1), radar);
+        human->init(0, 5, logger, map->get_cell(2, 1), radar);
         human->set_renderer(renderer);
         team1->add_player(human);
 
