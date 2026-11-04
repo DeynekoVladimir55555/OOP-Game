@@ -1,9 +1,14 @@
 #include <string>
 #include <vector>
+#include <iostream>
 #include <algorithm>
 #include "Human.h"
-#include "../../Units/IAbility.h"
-#include "iostream"
+#include "MoveAbility.h"
+#include "AttackAbility.h"
+#include "HealAbility.h"
+#include "TeleportAbility.h"
+#include "FarAttackAbility.h"
+#include "RoundAttackAbility.h"
 
 namespace Game{
     Human::Human(){
@@ -16,50 +21,57 @@ namespace Game{
 
     void Human::init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell, Radar2D* radar){
         this->radar = radar;
-        add_abil();
         cell->set_visibility(VISIBLE);
         Player::init(team_id, visible_distance, lg, HUMAN);
         is_dead = false;
         
         unit = new Robot();
-        std::vector<IAbility*> abils = std::vector<IAbility*>();
+        std::vector<IAbility*> abils = std::vector<IAbility*>{new MoveAbility, new AttackAbility};
         unit->init(team_id, 10, 10, 3, cell, HUMAN, 5, abils);
         cell->set_status(OCCUPATED);
+
+        add_abil();
     }
 
     bool Human::make_turn(){
+        //while (true){add_abil();}
+
         if (is_dead || unit->is_dead()){
             return false;
         }
-        CommandId com = input.read_command(unit->get_cell()->get_position(), abils);
-        
-        bool action = false;
 
-        while (com != MOVE || com != ATTACK){
-            if (com == TELEPORT){
-                teleport();
+        bool action = false;
+        while (!action){
+            CommandId com = input.read_command(unit->get_cell()->get_position(), abils);
+            while (com != MOVE && com != ATTACK){
+                if (com == TELEPORT){
+                    Cell2D* pos = radar->get_cell(input.get_pos());
+                    action = execute_ability("tp", TeleportArgs(unit, pos));
+                }
+                else if (com == HEAL){
+                    action = execute_ability("heal", HealArgs(unit));
+                }
+                else if (com == FAR_ATTACK){
+                    Cell2D* pos = radar->get_cell(input.get_pos());
+                    action = execute_ability("fh", FarAttackArgs(unit, pos));
+                }
+                else if (com == ROUND_ATTACK){
+                    action = execute_ability("rh", RoundAttackArgs(unit, radar));
+                }
+                
+                com = input.read_command(unit->get_cell()->get_position(), abils);
             }
-            else if (com == HEAL){
-                heal();
+
+            if (com == MOVE){
+                ActionDirection direction = input.get_direction();
+                action = execute_ability("move", MoveArgs(unit, direction));
             }
-            else if (com == FAR_ATTACK){
-                far_hit();
+            else if (com == ATTACK){
+                ActionDirection direction = input.get_direction();
+                action = execute_ability("hit", AttackArgs(unit, direction));
             }
-            else if (com == ROUND_ATTACK){
-                round_hit();
-            }
-            com = input.read_command(unit->get_cell()->get_position(), abils);
         }
-        if (com == MOVE){
-            ActionDirection dir = input.get_direction();
-            action |= unit->move(dir);
-        }
-        else if (com == ATTACK){
-            ActionDirection dir = input.get_direction();
-            action |= unit->act(unit->get_cell()->get_sibling(dir));
-        }
-        
-        add_abil();
+
         return action;
     }
 
@@ -75,32 +87,52 @@ namespace Game{
         return std::vector<Robot*>{this->unit};
     }
 
-    void Human::add_abil(){
-        CommandId new_abil = input.choose_ability(abils, lvls);
-        for (int i = 0; i < abils.size(); i++){
-            if (abils[i] == new_abil){
-                lvls[i]++;
-                return;
+    bool Human::add_abil(){
+        bool added = false;
+        while (!added){
+            CommandId new_abil = input.choose_ability(unit->get_abilities());
+            std::string name;
+            BaseAbility* new_ability;
+
+            switch(new_abil){
+                case HEAL:
+                    name = "heal";
+                    new_ability = new HealAbility;
+                break;
+                case TELEPORT:
+                    name = "tp";
+                    new_ability = new TeleportAbility;
+                break;
+                case ROUND_ATTACK:
+                    name = "rh";
+                    new_ability = new RoundAttackAbility;
+                break;
+                case FAR_ATTACK:
+                    name = "fh";
+                    new_ability = new FarAttackAbility;
+                break;
             }
+
+            IAbility* ability = unit->find_ability(name);
+            if (ability){
+                delete new_ability;
+                added =  ability->level_up();
+                continue;
+            }
+
+            unit->add_ability(new_ability);
+            added = true;
         }
-        abils.push_back(new_abil);
-        lvls.push_back(1);
+        return true;
     }
 
-    void Human::heal(){
-
-    }
-
-    void Human::teleport(){
-
-    }
-
-    void Human::round_hit(){
-
-    }
-
-    void Human::far_hit(){
-
+    bool Human::execute_ability(const std::string name, const AbilityArgs& args) const{
+        IAbility* ability =  unit->find_ability(name);
+        if (ability){
+            return ability->apply(args);
+        }
+        std::cout << "Could not run ability\n";
+        return false;
     }
 
     int Human::abil_index(CommandId abil){

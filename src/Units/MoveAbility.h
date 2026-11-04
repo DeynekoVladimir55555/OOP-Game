@@ -1,0 +1,16 @@
+#ifndef MOVE_ABILITY_H
+#define MOVE_ABILITY_H
+#include "BaseAbility.h"
+
+namespace Game{
+    class Cell2D;
+
+    class MoveAbility : public BaseAbility{
+        bool move(Cell2D* pos, ActionDirection direction, int speed);
+    public:
+        MoveAbility() : BaseAbility("move", 0, -1){}
+        bool apply(const AbilityArgs& args) override;
+    };
+}
+
+#endif

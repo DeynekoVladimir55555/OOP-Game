@@ -1,18 +1,16 @@
 #include <iostream>
 #include "HealAbility.h"
 #include "Robot.h"
-#include "../Level/Map/Cell2D.h"
 
 namespace Game{
-    bool HealAbility::apply(Robot* actor, AbilityArg arg){
-        Robot** unit = std::get_if<Robot*>(&arg);
-        if (unit && (*unit) == actor){
-            Position2D pos = actor->get_cell()->get_position();
-            actor->heal(10, true);
-            std::cout << "Healed, pos " << pos.x << ";" << pos.y << "\n";
-            return true;
+    bool HealAbility::apply(const AbilityArgs& args){
+        auto heal_args = dynamic_cast<const HealArgs*>(&args);
+        if (!heal_args){
+            return false;
         }
-
-        return false;
+        
+        int value = level * 10;
+        std::cout << "Healed self " << value << "\n";
+        return heal_args->actor->heal(value, true);
     }
 }

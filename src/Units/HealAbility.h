@@ -1,11 +1,13 @@
 #ifndef HEAL_ABILITY
 #define HEAL_ABILITY
-#include "IAbility.h"
+#include "BaseAbility.h"
+
 namespace Game{
-    class HealAbility : public IAbility{
+    class HealAbility : public BaseAbility{
     public:
-        HealAbility() = default;
-        bool apply(Robot* actor, AbilityArg arg) override;
+        HealAbility() : BaseAbility("heal", 1, -1){}
+        bool apply(const AbilityArgs& args) override;
     };
 }
+
 #endif

@@ -1,6 +1,7 @@
+#include <iostream>
 #include "Robot.h"
 #include "../Level/Map/Cell2D.h"
-#include "iostream"
+#include "BaseAbility.h"
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
@@ -95,40 +96,7 @@ namespace Game{
         if (is_dead()){
             return false;
         }
-        size_t curr_speed;
-        if (speed){
-            curr_speed = speed;
-        }
-        else {
-            curr_speed = this->speed;
-        }
-        Cell2D* destination = cell->get_sibling(direction);
-        if (!destination || destination->get_passability() > curr_speed){
-            //std::cout << "End of map.";
-            return false;
-        }
-
-        switch (destination->get_status()){
-            case FREE:
-                cell->set_status(FREE);
-                destination->set_unit(cell->get_unit());
-                cell->set_unit(nullptr);
-                cell = destination;
-                cell->set_status(OCCUPATED);
-                move(direction, curr_speed - destination->get_passability());
-                return true;
-            break;
-            case BLOCKED:
-                std::cout << "Blocked\n";
-            break;
-            case OCCUPATED:
-                std::cout << "Robot detected\n";
-            break;
-            case BUILDING:
-                std::cout << "Building detected\n";
-            break;
-        }
-        return false;
+        return true;
     }
 
     bool Robot::act(Cell2D* cell) const{
@@ -158,10 +126,10 @@ namespace Game{
         Position2D pos = cell->get_position();
         if (hp > value){
             set_hp(hp - value);
-            std::cout << "Hitted, pos " << pos.x << ";" << pos.y << ", hp " << hp << '\n';
+            std::cout << "Hitted, pos " << pos.x + 1 << ";" << pos.y + 1 << ", hp " << hp << '\n';
         }
         else {
-            std::cout << "Dead, pos "<< pos.x << ";" << pos.y << "\n";
+            std::cout << "Dead, pos "<< pos.x + 1 << ";" << pos.y + 1 << "\n";
             set_hp(0);
             cell->set_status(FREE);
         }
@@ -177,7 +145,7 @@ namespace Game{
 
     bool Robot::heal(size_t value, bool force_heal){
         if (force_heal){
-            set_hp(std::min(max_hp, hp + value));
+            set_hp(hp + value);
             return true;
         }
         if (hp + value > max_hp){
@@ -211,10 +179,24 @@ namespace Game{
         return (double)hp / (double)max_hp;
     }
 
-    bool Robot::apply_ability(int index, AbilityArg arg){
-        if (index <= abilities.size()){
-            return abilities[index]->apply(this, arg);
+    const std::vector<IAbility*>& Robot::get_abilities() const{
+        return abilities;
+    }
+
+    void Robot::add_ability(IAbility* abil){
+        abilities.push_back(abil);
+    }
+
+    size_t Robot::get_speed() const{
+        return speed;
+    }
+
+    IAbility* Robot::find_ability(const std::string name) const{
+        for (IAbility* ability : abilities){
+            if (ability->get_name() == name){
+                return ability;
+            }
         }
-        return false;
+        return nullptr;
     }
 }

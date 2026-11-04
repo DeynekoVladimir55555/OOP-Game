@@ -1,16 +1,18 @@
 #ifndef I_ABILITY
 #define I_ABILITY
-#include <variant>
+#include <string>
+#include "AbilityArgs.h"
 
 namespace Game{
-    class Robot;
-    class Cell2D;
-    using AbilityArg = std::variant<Robot*, Cell2D*>;
-
     class IAbility{
     public:
         virtual ~IAbility() = default;
-        virtual bool apply(Robot* actor, AbilityArg args) = 0;
+        virtual std::string get_name() const = 0;
+
+        virtual bool level_up() = 0;
+        virtual int get_level() const = 0;
+        virtual int get_max_level() const = 0;
+        virtual bool apply(const AbilityArgs& args) = 0;
     };
 }
 

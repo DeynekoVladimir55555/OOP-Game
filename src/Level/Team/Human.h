@@ -13,12 +13,9 @@ namespace Game{
         std::vector<CommandId> abils;
         std::vector<int> lvls;
 
-        void add_abil();
-        void heal();
-        void teleport();
-        void round_hit();
-        void far_hit();
+        bool add_abil();
         int abil_index(CommandId abil);
+        bool execute_ability(const std::string name, const AbilityArgs& args) const;
         public:
             Human();
             ~Human();

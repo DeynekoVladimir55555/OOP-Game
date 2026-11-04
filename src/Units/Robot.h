@@ -1,11 +1,13 @@
 #ifndef ROBOT_H
 #define ROBOT_H
 #include <vector>
+#include <string>
 #include "../../Constants.h"
-#include "IAbility.h"
+#include "AbilityArgs.h"
 
 namespace Game{
     class Cell2D;
+    class IAbility;
 
     class Robot{
         size_t hp, max_hp;
@@ -43,7 +45,10 @@ namespace Game{
         void set_cell(Cell2D* cell);
         void set_team(int team_id);
         bool is_dead() const;
-        bool apply_ability(int index, AbilityArg arg);
+        const std::vector<IAbility*>& get_abilities() const;
+        void add_ability(IAbility* abil);
+        size_t get_speed() const;
+        IAbility* find_ability(const std::string name) const;
     };
 }
 #endif

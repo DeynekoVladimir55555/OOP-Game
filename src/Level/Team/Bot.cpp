@@ -41,7 +41,8 @@ namespace Game{
     }
 
     bool Bot::make_turn(){
-        use_ability();
+        //use_ability();
+        return true;
         bool action = false;
         for (int i = 0; i < units.size(); i++){
             std::vector<Cell2D*> cells = {units[i]->get_cell()};
@@ -131,7 +132,7 @@ namespace Game{
         return this->units;
     }
 
-    void Bot::use_ability(){
+    /*void Bot::use_ability(){
         for (Robot* unit : units){
             if (unit->hp_procent() < 0.5){
                 if (unit->apply_ability(0, unit)){
@@ -143,5 +144,5 @@ namespace Game{
                 }
             }
         }
-    }
+    }*/
 }

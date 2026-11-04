@@ -46,36 +46,24 @@ namespace Game{
             }
             else if (com == FAR_ATTACK || com == TELEPORT){
                 com_pos = read_position();
-                if (pos.x == -1){
+                if (com_pos.x == -1){
                     com = NULL_COM;
                     std::cout << "Invalid command argument. Type 'help' to see possible arguments\n";
                 }
-            }
-            if (!validate_ability(com, pos, abils)){
+                else if (!validate_distance(pos)){
                 com = NULL_COM;
                 std::cout << "Too far\n";
+                }
             }
             while (std::getchar() != '\n'){}
         }
         return com;
     }
 
-    bool InputSystem::validate_ability(CommandId com, Position2D pos, const std::vector<CommandId>& abils){
-        bool res = false;
-        for (CommandId abil : abils){
-            if (abil == com && (com == HEAL || com == ROUND_ATTACK)){
-                return true;
-            }
-            else{
-                res = true;
-            }
-        }
-        if (!res){
-            return false;
-        }
+    bool InputSystem::validate_distance(Position2D pos){
         int x_dist = std::abs(pos.x - com_pos.x);
         int y_dist = std::abs(pos.y - com_pos.y);
-        if (x_dist <= 5 && y_dist <= 5){
+        if (x_dist <= 1 && y_dist <= 1){
             return true;
         }
         return false;
@@ -104,7 +92,7 @@ namespace Game{
         return direction;
     }
 
-    Position2D InputSystem::get_tp_pos() const{
+    Position2D InputSystem::get_pos() const{
         return com_pos;
     }
 
@@ -133,11 +121,11 @@ namespace Game{
         if (!(std::cin >> x) || !(std::cin >> y)){
             return Position2D{-1, -1};
         }
-        std::cout << x << ' ' << y << '\n';
+        //std::cout << x << ' ' << y << '\n';
         return Position2D{x - 1, y - 1};
     }
 
-    CommandId InputSystem::choose_ability(const std::vector<CommandId>& abils, const std::vector<int>& lvls) const{
+    CommandId InputSystem::choose_ability(const std::vector<IAbility*> abils) const{
         std::cout << "Choose a ability. Variants:\n"
                   << "heal, roundhit, farhit, teleport\n";
         if (abils.size() == 0){
@@ -145,57 +133,35 @@ namespace Game{
             return read_ability();
         }
         std::cout << "Your current abilities are:\n";
-        for (int i = 0; i < abils.size(); i++){
-            std::string str;
-            std::string max_lvl;
-            if (abils[i] == HEAL){
-                str = "heal";
-                max_lvl = "inf";
-            }
-            else if(abils[i] == TELEPORT){
-                str = "teleport";
-                max_lvl = "10";
-            }
-            else if(abils[i] == FAR_ATTACK){
-                str = "farhit";
-                max_lvl = "inf";
-            }
-            else if(abils[i] == ROUND_ATTACK){
-                str = "roundhit";
-                max_lvl = "3";
-            }
-            std::cout << "\t" << str << " level " << lvls[i] << "/" << max_lvl << "\n";
+        for (IAbility* ability : abils){
+            print_ability(ability);
         }
         CommandId abil = read_ability();
-        bool flag = true;
-        while (flag){
-            int max_lvl = -1;
-            switch (abil){
-                case TELEPORT:
-                    max_lvl = 10;
-                    break;
-                case ROUND_ATTACK:
-                    max_lvl = 3;
-                    break;
-                default:
-                    break;
-                }
-            if (max_lvl == -1){
-                break;
-            }
-            for (int i = 0; i < abils.size(); i++){
-                if (abils[i] == abil && lvls[i] == max_lvl){
-                    flag = true;
-                    std::cout << "This ability already at max level\n";
-                    abil = read_ability();
-                }
-                else{
-                    flag = false;
-                }
-            }
-        }
-        
         return abil;
+    }
+
+    void InputSystem::print_ability(IAbility* ability) const{
+        std::string name = ability->get_name();
+        if (name == "hit" || name == "help" || name == "move"){
+            return;
+        }
+        if (name == "tp"){
+            std::cout << "teleport";
+        }
+        else if (name == "rh"){
+            std::cout << "roundhit";
+        }
+        else if (name == "fh"){
+            std::cout << "farhit";
+        }
+        else{
+            std::cout << name;
+        }
+        std::cout << " level "
+                  << ability->get_level()
+                  << "/"
+                  << (ability->get_max_level() == -1 ? "inf" : std::to_string(ability->get_max_level()))
+                  <<  "\n";
     }
 
     CommandId InputSystem::read_ability() const{

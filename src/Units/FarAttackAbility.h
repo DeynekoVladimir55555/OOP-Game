@@ -1,10 +1,12 @@
 #ifndef FAR_ATTACK_ABILITY_H
 #define FAR_ATTACK_ABILITY_H
-#include "IAbility.h"
+#include "BaseAbility.h"
 
 namespace Game{
-    class FarAttackAbility : public IAbility{
-        bool apply(Robot* actor, AbilityArg arg) override;
+    class FarAttackAbility : public BaseAbility{
+    public:
+        FarAttackAbility() : BaseAbility("fh", 1, -1){}
+        bool apply(const AbilityArgs& args) override;
     };
 }
 
