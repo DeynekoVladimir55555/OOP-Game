@@ -1,6 +1,7 @@
 #include <iostream>
 #include "ShieldEffect.h"
 #include "Robot.h"
+#include "Cell2D.h"
 
 namespace Game{
     const std::string ShieldEffect::NAME = "shield";
@@ -10,6 +11,8 @@ namespace Game{
     }
 
     bool ShieldEffect::apply(Robot* unit){
+        Position2D pos = unit->get_cell()->get_position();
+        std::cout << "Shield pos " << pos.x + 1 << "," << pos.y + 1 << "\n";
         IEffect* shield = unit->find_effect("shield");
         if (shield){
             return stack(BASE_DURABILITY);

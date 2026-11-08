@@ -14,4 +14,8 @@ namespace Game{
         return distrib(gen);
     }
     
-}
+    float Randomizer::get_float(float start, float end){
+        auto distrib = std::uniform_real_distribution<float>(start, end);
+        return distrib(gen);
+    }
+}   

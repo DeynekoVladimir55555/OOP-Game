@@ -10,6 +10,7 @@ namespace Game{
         int durability;
     public:
         ShieldEffect():durability(BASE_DURABILITY){}
+        ShieldEffect(int durability):durability(durability){}
         std::string get_name() const override;
         bool apply(Robot* unit) override;
         int stack(int stack_value) override;

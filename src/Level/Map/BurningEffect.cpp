@@ -1,5 +1,7 @@
+#include <iostream>
 #include "BurningEffect.h"
 #include "Robot.h"
+#include "Cell2D.h"
 
 namespace Game{
     const std::string BurningEffect::NAME = "burn";
@@ -9,12 +11,9 @@ namespace Game{
     }
 
     bool BurningEffect::apply(Robot* unit){
-        if (!this->unit){
-            this->unit = unit;
-        }
-        else if (this->unit != unit){
-            return false;
-        }
+        Position2D pos = unit->get_cell()->get_position();
+        std::cout << "Burning pos " << pos.x + 1 << "," << pos.y + 1 << "\n";
+        this->unit = unit;
 
         IEffect* burning = unit->find_effect("burn");
         if (burning){
@@ -22,7 +21,7 @@ namespace Game{
             return true;
         }
 
-        unit->add_effect(new BurningEffect(duration));
+        unit->add_effect(this);
         return true;
     }
 

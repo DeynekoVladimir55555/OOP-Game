@@ -3,7 +3,7 @@
 #include "IEffect.h"
 
 namespace Game{
-    static const int SLOWNESS_DURATION = 1;
+    static const int SLOWNESS_DURATION = 2;
 
     class SlownessEffect : public IEffect{
         static const std::string NAME;

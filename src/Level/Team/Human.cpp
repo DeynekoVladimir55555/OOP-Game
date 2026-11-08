@@ -27,7 +27,7 @@ namespace Game{
         
         unit = new Robot();
         std::vector<IAbility*> abils = std::vector<IAbility*>{new MoveAbility, new AttackAbility};
-        unit->init(team_id, 10, 100, 3, cell, HUMAN, 5, abils);
+        unit->init(team_id, 10, 100, 3, cell, HUMAN, 2, abils);
         cell->set_status(OCCUPATED);
 
         add_abil();
@@ -76,6 +76,7 @@ namespace Game{
         }
 
         unit->regen_energy(ENERGY_REGEN);
+        unit->update_effects();
         return action;
     }
 

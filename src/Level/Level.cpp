@@ -1,6 +1,10 @@
 #include "Level.h"
 #include "../Units/IAbility.h"
 #include "Map/Radar2D.h"
+#include "BurningEffect.h"
+#include "SlownessEffect.h"
+#include "OverloadEffect.h"
+#include "ShieldEffect.h"
 
 namespace Game{
     Level::Level():map(nullptr){}
@@ -19,7 +23,7 @@ namespace Game{
         team2->init(logger, this->map);
 
         Human* human = new Human();
-        human->init(0, 5, logger, map->get_cell(2, 1), radar);
+        human->init(0, 5, logger, map->get_cell(3, 1), radar);
         human->set_renderer(renderer);
         team1->add_player(human);
 
@@ -40,6 +44,11 @@ namespace Game{
 
         map->get_cell(0, 0)->set_status(BLOCKED);
         map->get_cell(2, 2)->set_status(BLOCKED);
+
+        map->get_cell(2, 1)->add_effect(new BurningEffect(5));
+        map->get_cell(3, 0)->add_effect(new ShieldEffect(5));
+        map->get_cell(3, 2)->add_effect(new OverloadEffect);
+        map->get_cell(4, 1)->add_effect(new SlownessEffect);
 
         teams.push_back(team1);
         teams.push_back(team2);

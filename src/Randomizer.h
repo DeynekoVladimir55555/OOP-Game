@@ -12,6 +12,7 @@ namespace Game{
         ~Randomizer();
         
         size_t get_index(int start, int end);
+        float get_float(float start, float end);
     };
 }
 

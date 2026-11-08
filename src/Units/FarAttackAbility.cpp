@@ -2,6 +2,7 @@
 #include "FarAttackAbility.h"
 #include "Robot.h"
 #include "Cell2D.h"
+#include "BurningEffect.h"
 
 namespace Game{
     bool FarAttackAbility::apply(const AbilityArgs& args, bool energy_cost){
@@ -17,8 +18,7 @@ namespace Game{
         }
 
         if (!check_apply(far_args->actor)){
-
-            std::cout << "Overload, could not apply ability";
+            std::cout << "Overload, could not apply ability\n";
             return false;
         }
 
@@ -31,7 +31,9 @@ namespace Game{
         if (target->same_team(far_args->actor)){
             return false;
         }
-
+        
+        IEffect* burning = new BurningEffect;
+        burning->apply(target);
         int damage = level * 2 + far_args->actor->get_attack();
         target->hitted(damage);
         return true;

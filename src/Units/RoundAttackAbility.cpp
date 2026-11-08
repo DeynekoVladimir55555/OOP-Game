@@ -4,6 +4,7 @@
 #include "../Level/Map/Cell2D.h"
 #include "Robot.h"
 #include "Radar2D.h"
+#include "OverloadEffect.h"
 
 namespace Game{
     bool RoundAttackAbility::apply(const AbilityArgs& args, bool energy_cost){
@@ -13,7 +14,7 @@ namespace Game{
         }
 
         if (!check_apply(round_args->actor)){
-            std::cout << "Overload, could not apply ability";
+            std::cout << "Overload, could not apply ability\n";
             return false;
         }
 
@@ -34,6 +35,9 @@ namespace Game{
                     }
                 }
                 
+                IEffect* overload = new OverloadEffect;
+                overload->apply(unit);
+                delete overload;
                 unit->hitted(damage);
                 flag = true;
             }

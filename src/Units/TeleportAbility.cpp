@@ -13,7 +13,7 @@ namespace Game{
         }
 
         if (!check_apply(teleport_args->actor)){
-            std::cout << "Overload, could not apply ability";
+            std::cout << "Overload, could not apply ability\n";
             return false;
         }
 

@@ -10,7 +10,7 @@ namespace Game{
         }
 
         if (!check_apply(heal_args->actor)){
-            std::cout << "Overload, could not apply ability";
+            std::cout << "Overload, could not apply ability\n";
             return false;
         }
 

@@ -2,7 +2,7 @@
 #include "Robot.h"
 #include "../Level/Map/Cell2D.h"
 #include "BaseAbility.h"
-#include "IEffect.h"
+#include "ShieldEffect.h"
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
@@ -158,10 +158,8 @@ namespace Game{
         int heal_hp = hp + value;
         set_hp(heal_hp);
         if (heal_hp > max_hp){
-            IEffect* shield = find_effect("shield");
-            if (shield){
-                shield->stack(heal_hp - max_hp);
-            }
+            IEffect* shield = new ShieldEffect(heal_hp - max_hp);
+            shield->apply(this);
         }
 
         return true;
