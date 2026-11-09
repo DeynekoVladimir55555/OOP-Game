@@ -4,11 +4,11 @@
 #include <algorithm>
 //#include <iostream>
 #include "Bot.h"
-#include "MoveAbility.h"
-#include "AttackAbility.h"
-#include "HelpAbility.h"
-#include "../../Units/HealAbility.h"
-#include "../../Units/TeleportAbility.h"
+#include "../../Units/Abilities/MoveAbility.h"
+#include "../../Units/Abilities/AttackAbility.h"
+#include "../../Units/Abilities/HelpAbility.h"
+#include "../../Units/Abilities/HealAbility.h"
+#include "../../Units/Abilities/TeleportAbility.h"
 #include "SlownessEffect.h"
 #include "ShieldEffect.h"
 #include "OverloadEffect.h"

@@ -1,6 +1,7 @@
 #ifndef ABILITY_ARGS_H
 #define ABILITY_ARGS_H
-#include "../../Constants.h"
+#include "Constants.h"
+#include "../Inventory/InventoryItem.h"
 
 namespace Game{
     class Robot;
@@ -77,6 +78,24 @@ namespace Game{
 
         RoundAttackArgs(Robot* actor, Radar2D* radar)
                         :actor(actor),radar(radar){}
+    };
+
+    enum InventoryOperation{
+        ADD,
+        USE,
+        PRINT
+    };
+
+    struct InventoryArgs : AbilityArgs{
+        Robot* actor;
+        InventoryOperation operation;
+        InventoryItem* item;
+        const std::string name;
+
+        InventoryArgs(Robot* actor, InventoryOperation operation, std::string name)
+                      :actor(actor),operation(operation),item(nullptr),name(name){}
+        InventoryArgs(Robot* actor, InventoryOperation operation, InventoryItem* item)
+                      :actor(actor),operation(operation),item(item),name(""){}
     };
 }
 #endif

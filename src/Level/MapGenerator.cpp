@@ -16,10 +16,12 @@ namespace Game{
     }
 
     Map2D* MapGenerator::generate_map(const MapSize2D& size, const MapGenParams& params) const{
+        Map2D* map = new Map2D();
+        map->init(DECART, size, true);
+        return nullptr;
+    }   
 
-    }
-
-    Cell2D* MapGenerator::generate_cell() const{
+    void MapGenerator::generate_cell(Cell2D* cell) const{
 
     }
 

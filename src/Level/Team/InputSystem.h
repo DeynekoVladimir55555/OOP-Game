@@ -2,7 +2,7 @@
 #define INPUT_SYSTEM_H
 #include <string>
 #include "Constants.h"
-#include "IAbility.h"
+#include "../../Units/Abilities/IAbility.h"
 
 namespace Game{
     enum CommandId{
@@ -13,17 +13,21 @@ namespace Game{
         FAR_ATTACK,
         ROUND_ATTACK,
         HEAL,
-        HELP
+        HELP,
+        INVENTORY,
+        SKIP
     };
 
     class InputSystem{
         std::string command;
         char end;
+        std::string inv_arg;
         Position2D com_pos;
         ActionDirection direction;
 
         ActionDirection read_direction() const;
         Position2D read_position() const;
+        std::string read_inv_type() const;
         bool validate_distance(Position2D pos);
         void print_ability(IAbility* ability) const;
     public:
@@ -35,6 +39,7 @@ namespace Game{
         void help();
         CommandId choose_ability(const std::vector<IAbility*> abils) const;
         CommandId read_ability() const;
+        std::string get_inv() const;
     };
 }
 

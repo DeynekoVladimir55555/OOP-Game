@@ -21,7 +21,7 @@ namespace Game{
         static const std::vector<std::string> allowed_effects;
         Randomizer* rand;
 
-        Cell2D* generate_cell() const;
+        void generate_cell(Cell2D* cell) const;
         bool add_effect(Cell2D* target, float chance) const;
     public:
         MapGenerator(Randomizer* rand);

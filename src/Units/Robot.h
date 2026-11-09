@@ -3,7 +3,7 @@
 #include <vector>
 #include <string>
 #include "../../Constants.h"
-#include "AbilityArgs.h"
+#include "Abilities/AbilityArgs.h"
 
 namespace Game{
     class Cell2D;
@@ -21,6 +21,8 @@ namespace Game{
         PlayerType type;
         std::vector<IAbility*> abilities;
         std::vector<IEffect*> effects;
+        int damage_buff;
+        int duration;
 
         void level_up();
 
@@ -58,6 +60,7 @@ namespace Game{
         IEffect* find_effect(std::string name);
         void add_effect(IEffect* effect);
         void update_effects();
+        void set_buff(int value, int duration);
     };
 }
 #endif

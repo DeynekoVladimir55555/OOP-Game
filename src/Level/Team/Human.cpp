@@ -3,12 +3,15 @@
 #include <iostream>
 #include <algorithm>
 #include "Human.h"
-#include "MoveAbility.h"
-#include "AttackAbility.h"
-#include "HealAbility.h"
-#include "TeleportAbility.h"
-#include "FarAttackAbility.h"
-#include "RoundAttackAbility.h"
+#include "Inventory/InventoryAbility.h"
+#include "../../Units/Abilities/AbilityArgs.h"
+#include "../../Units/Abilities/AttackAbility.h"
+#include "../../Units/Abilities/HealAbility.h"
+#include "../../Units/Abilities/TeleportAbility.h"
+#include "../../Units/Abilities/FarAttackAbility.h"
+#include "../../Units/Abilities/RoundAttackAbility.h"
+#include "../../Units/Abilities/MoveAbility.h"
+#include "../../Units/Abilities/AttackAbility.h"
 
 namespace Game{
     Human::Human(){
@@ -26,9 +29,18 @@ namespace Game{
         is_dead = false;
         
         unit = new Robot();
-        std::vector<IAbility*> abils = std::vector<IAbility*>{new MoveAbility, new AttackAbility};
+        IAbility* inv = new InventoryAbility;
+        std::vector<IAbility*> abils = std::vector<IAbility*>{
+            new MoveAbility,
+            new AttackAbility,
+            inv};
         unit->init(team_id, 10, 100, 3, cell, HUMAN, 2, abils);
         cell->set_status(OCCUPATED);
+
+        //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("heal", 10)));
+        //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("energy", 10)));
+        //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("dmgbuff", 10)));
+        //inv->apply(InventoryArgs(unit, USE, "heal"));
 
         add_abil();
     }
@@ -59,6 +71,18 @@ namespace Game{
                 }
                 else if (com == ROUND_ATTACK){
                     action = execute_ability("rh", RoundAttackArgs(unit, radar));
+                }
+                else if (com == INVENTORY){
+                    std::string name = input.get_inv();
+                    if (name == "print"){
+                        action = execute_ability("inventory", InventoryArgs(unit, PRINT, nullptr));
+                    }
+                    else{
+                        action = execute_ability("inventory", InventoryArgs(unit, USE, name));
+                    }
+                }
+                else if (com == SKIP){
+                    return true;
                 }
                 
                 renderer->render_map();

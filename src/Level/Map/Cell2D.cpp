@@ -75,8 +75,9 @@ namespace Game{
         if (unit && effects.size()){
             int index = rand->get_index(0, effects.size() - 1);
             IEffect* effect = effects[index];
-            effect->apply(unit);
-            effects.erase(effects.begin() + index);
+            if (effect->apply(unit)){
+                effects.erase(effects.begin() + index);
+            }
         }
 
         status = !unit ? FREE: OCCUPATED;

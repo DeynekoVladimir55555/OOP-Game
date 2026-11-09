@@ -1,12 +1,12 @@
 #include <iostream>
 #include "Robot.h"
 #include "../Level/Map/Cell2D.h"
-#include "BaseAbility.h"
+#include "Abilities/BaseAbility.h"
 #include "ShieldEffect.h"
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
-        attack(0),exp(0),level_up_exp(100),level(1){
+        attack(0),exp(0),level_up_exp(100),level(1),damage_buff(0){
 
         }
 
@@ -166,7 +166,7 @@ namespace Game{
     }
 
     size_t Robot::get_attack() const{
-        return attack;
+        return attack + damage_buff;
     }
 
     void Robot::set_cell(Cell2D* cell){
@@ -239,5 +239,17 @@ namespace Game{
         for (IEffect* effect : effects){
             effect->update();
         }
+
+        if (duration > 0){
+            duration--;
+        }
+        else{
+            damage_buff = 0;
+        }
+    }
+
+    void Robot::set_buff(int value, int duration){
+        damage_buff = value;
+        this->duration = duration;
     }
 }

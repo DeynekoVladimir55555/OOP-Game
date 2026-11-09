@@ -32,6 +32,17 @@ namespace Game{
             else if (command == "heal"){
                 com = HEAL;
             }
+            else if (command == "inv"){
+                com = INVENTORY;
+                inv_arg = read_inv_type();
+                if (inv_arg == ""){
+                    std::cout << "Incorrect inventory option\n";
+                    com = NULL_COM;
+                }
+            }
+            else if (command == "skip"){
+                com = SKIP;
+            }
             else {
                 com = NULL_COM;
                 std::cout << "Unknown command '" << command << "'. Type 'help' to see commands\n";
@@ -71,21 +82,34 @@ namespace Game{
 
     void InputSystem::help(){
         std::cout << "Here are supported commands\n\n"
-                  << "move <direction>: move with following direction\n" //move
+                  //move
+                  << "move <direction>: move with following direction\n"
                   << "\tDirections: up, down, left, right\n\tExecute example: move up\n\n"
-                  << "attack <direction>: attack with following direction\n" //attack
+                  //attack
+                  << "attack <direction>: attack with following direction\n"
                   << "\tDirections: up, down, left, right\n\tExecute example: attack up\n\n"
-                  << "teleport <x_val> <y_val>: teleport to a position\n" //teleport
+                  //teleport
+                  << "teleport <x_val> <y_val>: teleport to a position\n"
                   << "\tCells are counted from up-left corner\n"
                   << "\tExample: teleports 3 1 teleports to cell at 3 column and 1 line\n\n"
-                  << "farhit <x_val> <y_val>: attack enemy from distance\n" //farhit
+                  //farhit
+                  << "farhit <x_val> <y_val>: attack enemy from distance\n"
                   << "\tWill attack enemy on position x_val,y_val\n"
                   << "\tExample: farhit 2 1 attacks enemy at 2 column and 1 line\n\n"
-                  << "heal: heal yourself\n" //heal
+                  //heal
+                  << "heal: heal yourself\n"
                   << "\tRecovers health points\n\tExecute example: heal\n\n"
-                  << "roundhit: hit all enemies around you\n" //roundhit
+                  //roundhit
+                  << "roundhit: hit all enemies around you\n"
                   << "\tDeals damage to all nearby enemies\n"
-                  << "\tExecute example: roundhit\n";
+                  << "\tExecute example: roundhit\n\n"
+                  //inventory
+                  << "inv <type>: use item from inventory\n"
+                  << "\tTypes: heal, energy, dmgbuff. To show inventory run with print\n"
+                  << "\tExecute examples: inv heal, inv print\n\n"
+                  //skip
+                  << "skip: skip turn\n"
+                  << "\tExecute example: skip\n";
     }
 
     ActionDirection InputSystem::get_direction() const{
@@ -187,5 +211,18 @@ namespace Game{
             }
         }
         return res;
+    }
+
+    std::string InputSystem::read_inv_type() const{
+        std::string arg = "";
+        std::cin >> arg;
+        if (arg != "heal" && arg != "energy" && arg != "dmgbuff" && arg != "print"){
+            return "";
+        }
+        return arg;
+    }
+
+    std::string InputSystem::get_inv() const{
+        return inv_arg;
     }
 }
