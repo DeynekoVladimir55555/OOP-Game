@@ -9,7 +9,7 @@ namespace Game{
         std::vector<InventoryItem*> items;
 
         void print();
-        InventoryItem* find(const std::string);
+        InventoryItem* find(const std::string name);
     public:
         InventoryAbility() : BaseAbility("inventory", 0, 0, 0){}
         bool apply(const AbilityArgs& args, bool energy_cost = false) override;

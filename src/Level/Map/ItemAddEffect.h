@@ -14,7 +14,7 @@ namespace Game{
         InventoryItem* create_item() const;
     public:
         ItemAddEffect():item(BASE_ITEM){}
-        ItemAddEffect(std::string):item(item){}
+        ItemAddEffect(std::string item):item(item){}
         std::string get_name() const override;
         bool apply(Robot* unit) override;
         int stack(int stack_value) override;

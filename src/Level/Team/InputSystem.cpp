@@ -4,7 +4,7 @@
 #include "../../../Constants.h"
 
 namespace Game{
-    CommandId InputSystem::read_command(Position2D pos, const std::vector<CommandId>& abils){
+    CommandId InputSystem::read_command(Position2D pos){
         CommandId com = NULL_COM;
         std::cout << "Enter command\n";
 
@@ -152,7 +152,7 @@ namespace Game{
     CommandId InputSystem::choose_ability(const std::vector<IAbility*> abils) const{
         std::cout << "Choose a ability. Variants:\n"
                   << "heal, roundhit, farhit, teleport\n";
-        if (abils.size() == 0){
+        if (abils.size() == 3){
             std::cout << "You dont have anyone\n";
             return read_ability();
         }
@@ -166,7 +166,7 @@ namespace Game{
 
     void InputSystem::print_ability(IAbility* ability) const{
         std::string name = ability->get_name();
-        if (name == "hit" || name == "help" || name == "move"){
+        if (name == "hit" || name == "help" || name == "move" || name == "inventory"){
             return;
         }
         if (name == "tp"){

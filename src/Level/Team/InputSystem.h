@@ -20,7 +20,6 @@ namespace Game{
 
     class InputSystem{
         std::string command;
-        char end;
         std::string inv_arg;
         Position2D com_pos;
         ActionDirection direction;
@@ -33,7 +32,7 @@ namespace Game{
     public:
         InputSystem() = default;
         ~InputSystem() = default;
-        CommandId read_command(Position2D pos, const std::vector<CommandId>& abils);
+        CommandId read_command(Position2D pos);
         ActionDirection get_direction() const;
         Position2D get_pos() const;
         void help();

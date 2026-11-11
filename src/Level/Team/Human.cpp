@@ -55,7 +55,7 @@ namespace Game{
         bool action = false;
         renderer->render_map();
         while (!action){
-            CommandId com = input.read_command(unit->get_cell()->get_position(), abils);
+            CommandId com = input.read_command(unit->get_cell()->get_position());
             while (com != MOVE && com != ATTACK){
                 
                 if (com == TELEPORT){
@@ -86,7 +86,7 @@ namespace Game{
                 }
                 
                 renderer->render_map();
-                com = input.read_command(unit->get_cell()->get_position(), abils);
+                com = input.read_command(unit->get_cell()->get_position());
             }
 
             if (com == MOVE){
@@ -152,7 +152,7 @@ namespace Game{
             unit->add_ability(new_ability);
             added = true;
         }
-        return true;
+        return added;
     }
 
     bool Human::execute_ability(const std::string name, const AbilityArgs& args){
