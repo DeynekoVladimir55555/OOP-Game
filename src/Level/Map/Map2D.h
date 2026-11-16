@@ -10,7 +10,7 @@ namespace Game{
     public:
         Map2D();
         ~Map2D();
-        void init(MapType2D type, MapSize2D size);
+        void init(MapType2D type, MapSize2D size, bool force_create = false);
         Cell2D* get_cell(int line, int col) const;
         MapSize2D get_size() const;
         void reset_visibility();

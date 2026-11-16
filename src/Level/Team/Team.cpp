@@ -21,7 +21,7 @@ namespace Game{
         for (Player* elem : teammates){
             turn |= elem->make_turn();
         }
-        this->fog->refresh(this->teammates);
+        //this->fog->refresh(this->teammates);
         if (turn){
             for (Player* player : teammates){
                 player->make_factory_turn(factories);
@@ -30,7 +30,7 @@ namespace Game{
         return turn;
     }
 
-    void Team::start(){
+    void Team::refresh_fog(){
         this->fog->refresh(this->teammates);
     }
 

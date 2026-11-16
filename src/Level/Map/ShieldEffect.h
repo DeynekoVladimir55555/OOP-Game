@@ -1,0 +1,22 @@
+#ifndef SHIELD_EFFECT_H
+#define SHIELD_EFFECT_H
+#include "IEffect.h"
+
+namespace Game{
+    static const int BASE_DURABILITY = 100;
+
+    class ShieldEffect : public IEffect{
+        static const std::string NAME;
+        int durability;
+    public:
+        ShieldEffect():durability(BASE_DURABILITY){}
+        ShieldEffect(int durability):durability(durability){}
+        std::string get_name() const override;
+        bool apply(Robot* unit) override;
+        int stack(int stack_value) override;
+        void update() override;
+        bool is_active() const override;
+    };
+}
+
+#endif

@@ -1,0 +1,45 @@
+#include <iostream>
+#include "BurningEffect.h"
+#include "Robot.h"
+#include "Cell2D.h"
+
+namespace Game{
+    const std::string BurningEffect::NAME = "burn";
+
+    std::string BurningEffect::get_name() const{
+        return NAME;
+    }
+
+    bool BurningEffect::apply(Robot* unit){
+        Position2D pos = unit->get_cell()->get_position();
+        std::cout << "Burning pos " << pos.x + 1 << "," << pos.y + 1 << "\n";
+        this->unit = unit;
+
+        IEffect* burning = unit->find_effect("burn");
+        if (burning){
+            burning->stack(duration);
+            return true;
+        }
+
+        unit->add_effect(this);
+        return true;
+    }
+
+    int BurningEffect::stack(int stack_value){
+        duration += stack_value;
+        return 0;
+    }
+
+    void BurningEffect::update(){
+        if (!unit || duration == 0){
+            return;
+        }
+
+        duration--;
+        unit->hitted(damage);
+    }
+
+    bool BurningEffect::is_active() const{
+        return duration != 0;
+    }
+}

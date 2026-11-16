@@ -1,12 +1,13 @@
 #include "Cell2D.h"
+#include "IEffect.h"
 
 namespace Game{
     Cell2D::Cell2D(){
-
+        rand = new Randomizer();
     }
 
     Cell2D::~Cell2D(){
-
+        delete rand;
     }
 
     void Cell2D::init(int x, int y){
@@ -71,6 +72,14 @@ namespace Game{
 
     void Cell2D::set_unit(Robot* unit){
         this->unit = unit;
+        if (unit && effects.size()){
+            int index = rand->get_index(0, effects.size() - 1);
+            IEffect* effect = effects[index];
+            if (effect->apply(unit)){
+                effects.erase(effects.begin() + index);
+            }
+        }
+
         status = !unit ? FREE: OCCUPATED;
     }
 
@@ -86,11 +95,15 @@ namespace Game{
         this->visibility = status;
     }
 
-    VisibleStatus Cell2D::get_visibility(){
+    VisibleStatus Cell2D::get_visibility() const{
         return this->visibility;
     }
 
-    Position2D Cell2D::get_position(){
+    Position2D Cell2D::get_position() const{
         return this->pos;
+    }
+
+    void Cell2D::add_effect(IEffect* effect){
+        effects.push_back(effect);
     }
 }

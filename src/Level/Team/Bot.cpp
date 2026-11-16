@@ -2,11 +2,20 @@
 #include <iostream>
 #include <random>
 #include <algorithm>
+//#include <iostream>
 #include "Bot.h"
+#include "../../Units/Abilities/MoveAbility.h"
+#include "../../Units/Abilities/AttackAbility.h"
+#include "../../Units/Abilities/HelpAbility.h"
+#include "../../Units/Abilities/HealAbility.h"
+#include "../../Units/Abilities/TeleportAbility.h"
+#include "SlownessEffect.h"
+#include "ShieldEffect.h"
+#include "OverloadEffect.h"
+#include "BurningEffect.h"
 
 namespace Game{
     Bot::Bot(){
-        this->radar = Radar2D();
         this->rand = Randomizer();
     }
 
@@ -16,49 +25,74 @@ namespace Game{
         }
     }
 
-    void Bot::init(int team_id, Utils::Logger* lg, Cell2D** cells, int count){
+    void Bot::init(int team_id, Utils::Logger* lg, Cell2D** cells, int count, Radar2D* radar){
+        this->radar = radar;
         Player::init(team_id, 0, lg, AI);
 
         for (int i = 0; i < count; i++){
             Robot* unit = new Robot();
-            unit->init(team_id, 1, i + 2, 20, cells[i], AI, 5);
+            std::vector<IAbility*> abils = std::vector<IAbility*>{new MoveAbility, new AttackAbility, new HelpAbility};
+            if (rand.get_index(0, 1)){
+                abils.push_back(new HealAbility);
+                //std::cout << "Heal\n";
+            }
+            else{
+                abils.push_back(new TeleportAbility);
+                //std::cout << "Tp\n";
+            }
+            unit->init(team_id, 5, 100, 0, cells[i], AI, 5, abils);
             cells[i]->set_unit(unit);
             cells[i]->set_status(OCCUPATED);
             units.push_back(unit);
+
+            //TESTING
+            //IEffect* effect = new BurningEffect();
+            //effect->apply(unit);
+            //unit->add_effect(effect);
+            //unit->heal(20);
         }
     }
 
     bool Bot::make_turn(){
+        std::cout << "Bot turn\n";
         bool action = false;
-        for (int i = 0; i < units.size(); i++){
-            std::vector<Cell2D*> cells = {units[i]->get_cell()};
-            std::vector<Cell2D*> targets = radar.targets(cells, OCCUPATED);
+        for (Robot* unit : units){
+            use_ability(unit);
 
-            std::vector<Robot*> enemies;
-            std::vector<Robot*> friends;
-            for (Cell2D* target : targets){
-                Robot* unit = target->get_unit();
-                if (unit->same_team(units[i])){
-                    friends.push_back(unit);
-                }
-                else{
-                    enemies.push_back(unit);
+            IAbility* ability = unit->find_ability("hit");
+            if (ability){
+                if (ability->apply(AttackArgs(unit, radar))){
+                    action = true;
+                    continue;
                 }
             }
 
-            if (enemies.size()){
-                size_t index = rand.get_index(0, enemies.size() - 1);
-                action |= attack(units[i], enemies.at(index));
+            ability = unit->find_ability("help");
+            if (ability){
+                if (ability->apply(HelpArgs(unit, radar))){
+                    action = true;
+                    continue;
+                }
             }
-            else if (friends.size()){
-                size_t index = rand.get_index(0, friends.size() - 1);
-                action |= heal(units[i], friends.at(index));
-            }
-            else{
-                action |= move(units[i]);
+
+            ability = unit->find_ability("move");
+            if (ability){
+                if (ability->apply(MoveArgs(unit, radar))){
+                    action = true;
+                    continue;
+                }
             }
         }
+        end_turn();
         return action;
+        
+    }
+
+    void Bot::end_turn(){
+        for (Robot* unit : units){
+            unit->update_effects();
+            unit->regen_energy(ENERGY_REGEN);
+        }
     }
 
     bool Bot::make_factory_turn(const std::vector<Factory*>& factories){
@@ -73,7 +107,7 @@ namespace Game{
 
     bool Bot::move(Robot* unit){
         std::vector<Cell2D*> cells = {unit->get_cell()};
-        std::vector<Cell2D*> targets = radar.targets(cells, FREE);
+        std::vector<Cell2D*> targets = radar->targets(cells, FREE);
 
         if (!targets.size()){
             return false;
@@ -116,5 +150,21 @@ namespace Game{
 
     std::vector<Robot*> Bot::get_units() const{
         return this->units;
+    }
+
+    void Bot::use_ability(Robot* unit){
+        if (unit->hp_procent() < 0.5){
+            IAbility* ability = unit->find_ability("heal");
+            if (ability){
+                ability->apply(HealArgs(unit));
+                return;
+            }
+            ability = unit->find_ability("tp");
+            if (ability){
+                ability->apply(TeleportArgs(unit, radar));
+                return;
+            }
+            std::cout << "Not any ability\n";
+        }
     }
 }

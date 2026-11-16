@@ -2,8 +2,8 @@
 
 
 namespace Game{
-    Factory::Factory(){
-        this->radar = Radar2D();
+    Factory::Factory(Radar2D* radar){
+        this->radar = radar;
         this->rand = Randomizer();
     }
 
@@ -32,7 +32,7 @@ namespace Game{
             return nullptr;
         }
 
-        std::vector<Cell2D*> targets = radar.targets(this->cells, FREE);
+        std::vector<Cell2D*> targets = radar->targets(this->cells, FREE);
         if (targets.size()){
             size_t index = rand.get_index(0, targets.size() - 1);        
 

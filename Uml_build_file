@@ -1,87 +1,111 @@
-UML
 @startuml
 skinparam classAttributeIconSize 0
+skinparam theme plain
 
 namespace Game {
-    
-    '' === ИЕРАРХИЯ ИГРОКОВ ===
-    abstract class Player {
-        # team_id: int
-        # visible_distance: int
-        # type: PlayerType
-        # logger: Utils::Logger*
-        # init(team_id: int, visible_distance: int, lg: Utils::Logger*, type: PlayerType): void
-        + Player()
-        + virtual ~Player()
-        + virtual get_player_type(): PlayerType = 0
-        + get_visible_distance(): int {query}
-        + virtual get_units(): std::vector<Robot*> = 0 {query}
-        + virtual make_turn(): bool = 0
-        + virtual make_factory_turn(factories: const std::vector<Factory*>&): bool = 0
+
+    ' --- Структуры и Перечисления (Constants.h) ---
+    struct Position2D {
+        + x: int
+        + y: int
+    }
+    struct MapSize2D {
+        + lines: int
+        + cols: int
+    }
+    enum ActionDirection {
+        NONE
+        UP
+        DOWN
+        LEFT
+        RIGHT
+    }
+    enum CellStatus {
+        FREE
+        BLOCKED
+        OCCUPATED
+        BUILDING
+    }
+    enum MapType2D {
+        DECART
+        CYCLED
+    }
+    enum PlayerType {
+        HUMAN
+        AI
+    }
+    enum UnitType {
+        ROBOT
+        FACTORY
+    }
+    enum VisibleStatus {
+        VISIBLE
+        PARTICULLARY
+        INVISIBLE
     }
 
-    class Human {
-        - unit: Robot*
-        - is_dead: bool
-        - visible_distance: int
-        + Human()
-        + ~Human()
-        + init(team_id: int, visible_distance: int, lg: Utils::Logger*, cell: Cell2D*): void
-        + get_player_type(): PlayerType override
-        + make_turn(): bool override
-        + make_factory_turn(factories: const std::vector<Factory*>&): bool override
-        + get_units(): std::vector<Robot*> override {query}
+    ' --- Аргументы способностей (AbilityArgs.h) ---
+    abstract class AbilityArgs {
+        + {virtual} ~AbilityArgs()
+    }
+    class MoveArgs extends AbilityArgs {
+        + actor: Robot*
+        + direction: ActionDirection
+        + radar: Radar2D*
+        + MoveArgs(actor: Robot*, direction: ActionDirection)
+        + MoveArgs(actor: Robot*, radar: Radar2D*)
+    }
+    class AttackArgs extends AbilityArgs {
+        + actor: Robot*
+        + direction: ActionDirection
+        + radar: Radar2D*
+        + AttackArgs(actor: Robot*, direction: ActionDirection)
+        + AttackArgs(actor: Robot*, radar: Radar2D*)
+    }
+    class HealArgs extends AbilityArgs {
+        + actor: Robot*
+        + HealArgs(actor: Robot*)
+    }
+    class HelpArgs extends AbilityArgs {
+        + actor: Robot*
+        + direction: ActionDirection
+        + radar: Radar2D*
+        + HelpArgs(actor: Robot*, direction: ActionDirection)
+        + HelpArgs(actor: Robot*, radar: Radar2D*)
+    }
+    class TeleportArgs extends AbilityArgs {
+        + actor: Robot*
+        + destination: Cell2D*
+        + radar: Radar2D*
+        + TeleportArgs()
+        + TeleportArgs(actor: Robot*, destination: Cell2D*)
+        + TeleportArgs(actor: Robot*, radar: Radar2D*)
+    }
+    class FarAttackArgs extends AbilityArgs {
+        + actor: Robot*
+        + target: Cell2D*
+        + FarAttackArgs(actor: Robot*, target: Cell2D*)
+    }
+    class RoundAttackArgs extends AbilityArgs {
+        + actor: Robot*
+        + radar: Radar2D*
+        + RoundAttackArgs(actor: Robot*, radar: Radar2D*)
+    }
+    enum InventoryOperation {
+        ADD
+        USE
+        PRINT
+    }
+    class InventoryArgs extends AbilityArgs {
+        + actor: Robot*
+        + operation: InventoryOperation
+        + item: InventoryItem*
+        + name: const std::string
+        + InventoryArgs(actor: Robot*, op: InventoryOperation, name: std::string)
+        + InventoryArgs(actor: Robot*, op: InventoryOperation, item: InventoryItem*)
     }
 
-    class Bot {
-        - units: std::vector<Robot*>
-        - radar: Radar2D
-        - rand: Randomizer
-        - move(unit: Robot*): bool
-        - attack(unit: Robot*, target: Robot*): bool
-        - heal(unit: Robot*, target: Robot*): bool
-        + Bot()
-        + ~Bot()
-        + init(team_id: int, lg: Utils::Logger*, cells: Cell2D**, count: int): void
-        + get_player_type(): PlayerType override
-        + make_turn(): bool override
-        + make_factory_turn(factories: const std::vector<Factory*>&): bool override
-        + add_unit(robot: Robot*): void
-        + get_units(): std::vector<Robot*> override {query}
-    }
-
-    Player <|-- Human : наследует
-    Player <|-- Bot : наследует
-
-    '' === СТРУКТУРЫ И КОМАНДЫ ===
-    class Team {
-        - logger: Utils::Logger*
-        - fog: FogManager*
-        - teammates: std::vector<Player*>
-        - factories: std::vector<Factory*>
-        + Team()
-        + init(lg: Utils::Logger*, map: Map2D*): void
-        + add_player(player: Player*): void
-        + make_turn(): bool
-        + add_factory(factory: Factory*): void
-        + start(): void
-    }
-
-    class Factory {
-        - turn_count: int
-        - active_turn: int
-        - team_id: int
-        - cells: std::vector<Cell2D*>
-        - unit_prototype: Robot*
-        - radar: Radar2D
-        - rand: Randomizer
-        - spawn_time(): bool
-        + Factory()
-        + ~Factory()
-        + init(cell: Cell2D*, unit_prototype: Robot*, turn: int, team_id: int): void
-        + spawn(): Robot*
-    }
-
+    ' --- Менеджеры уровня и Команды ---
     class Level {
         - teams: std::vector<Team*>
         - map: Map2D*
@@ -89,25 +113,62 @@ namespace Game {
         - renderer: Utils::Renderer*
         + Level()
         + ~Level()
-        + init(lg: Utils::Logger*, render: Utils::Renderer*): void
-        + start(): void
-        + set_map(map: Map2D*): void
-        + render(): void
+        + init(lg: Utils::Logger*, render: Utils::Renderer*)
+        + start()
+        + set_map(map: Map2D*)
+        + render()
     }
 
-    '' === КАРТА И РАДАР ===
+    class Team {
+        - logger: Utils::Logger*
+        - fog: FogManager*
+        - teammates: std::vector<Player*>
+        - factories: std::vector<Factory*>
+        + Team()
+        + init(lg: Utils::Logger*, map: Map2D*)
+        + add_player(player: Player*)
+        + make_turn(): bool
+        + add_factory(factory: Factory*)
+        + refresh_fog()
+    }
+
+    class FogManager {
+        - size: MapSize2D
+        - cells: FogCell**
+        + FogManager()
+        + ~FogManager()
+        + init(map: Map2D*)
+        + refresh(players: const std::vector<Player*>&)
+        + fog(pos: Position2D, dist: int)
+    }
+
+    struct FogCell {
+        + visible: bool
+        + cell: Cell2D*
+    }
+
+    class Randomizer {
+        - gen: std::mt19937
+        + Randomizer()
+        + ~Randomizer()
+        + get_index(start: int, end: int): size_t
+        + get_float(start: float, end: float): float
+    }
+
+    ' --- Карты и Эффекты ---
     class Map2D {
         - size: MapSize2D
         - map: Cell2D**
         + Map2D()
         + ~Map2D()
-        + init(type: MapType2D, size: MapSize2D): void
-        + get_cell(line: int, col: int): Cell2D* {query}
-        + get_size(): MapSize2D {query}
-        + reset_visibility(): void
+        + init(type: MapType2D, size: MapSize2D, force_create: bool)
+        + get_cell(line: int, col: int): Cell2D*
+        + get_size(): MapSize2D
+        + reset_visibility()
     }
 
     class Cell2D {
+        - rand: Randomizer*
         - pos: Position2D
         - unit: Robot*
         - status: CellStatus
@@ -117,24 +178,184 @@ namespace Game {
         - left_cell: Cell2D*
         - passability: size_t
         - visibility: VisibleStatus
+        - effects: std::vector<IEffect*>
         + Cell2D()
-        + init(x: int, y: int): void
         + ~Cell2D()
-        + set_siblings(up: Cell2D*, right: Cell2D*, down: Cell2D*, left: Cell2D*): void
+        + init(x: int, y: int)
+        + set_siblings(up: Cell2D*, right: Cell2D*, down: Cell2D*, left: Cell2D*)
         + get_sibling(direction: ActionDirection): Cell2D*
         + get_direction(cell: Cell2D*): ActionDirection
-        + set_status(new_stat: CellStatus): void
+        + set_status(new_stat: CellStatus)
         + get_status(): CellStatus
-        + set_unit(unit: Robot*): void
+        + set_unit(unit: Robot*)
         + get_unit(): Robot*
         + get_passability(): size_t
-        + set_visibility(status: VisibleStatus): void
+        + set_visibility(status: VisibleStatus)
         + get_visibility(): VisibleStatus
         + get_position(): Position2D
+        + add_effect(effect: IEffect*)
     }
 
-    class Robot {
+    class Radar2D {
+        - map: Map2D*
+        + Radar2D(map: Map2D*)
+        + ~Radar2D()
+        + get_cell(pos: const Position2D&): Cell2D*
+        + targets(cells: const std::vector<Cell2D*>&, status: CellStatus): std::vector<Cell2D*>
+        + far_targets(cell: const Cell2D*, min_dist: int, max_dist: int, status: CellStatus): std::vector<Cell2D*>
+    }
+
+    interface IEffect {
+        + {abstract} ~IEffect()
+        + {abstract} get_name(): std::string
+        + {abstract} apply(unit: Robot*): bool
+        + {abstract} stack(stack_value: int): int
+        + {abstract} update()
+        + {abstract} is_active(): bool
+    }
+
+    class BurningEffect implements IEffect {
+        - unit: Robot*
+        - duration: int
+        - damage: int
+        + BurningEffect()
+        + BurningEffect(duration: int)
+    }
+    class ShieldEffect implements IEffect {
+        - durability: int
+        + ShieldEffect()
+        + ShieldEffect(durability: int)
+    }
+    class SlownessEffect implements IEffect {
+        - duration: int
+        + SlownessEffect()
+    }
+    class OverloadEffect implements IEffect {
+        - active: bool
+        + OverloadEffect()
+    }
+    class ItemAddEffect implements IEffect {
+        - item: std::string
+        - create_item(): InventoryItem*
+        + ItemAddEffect()
+        + ItemAddEffect(item: std::string)
+    }
+
+    struct MapGenParams {
+        + difficulty: int
+        + enemy_count: int
+        + fabrics_count: int
+        + blocked_cells: float
+    }
+
+    class MapGenerator {
+        - allowed_effects: static const std::vector<std::string>
+        - rand: Randomizer*
+        - generate_cell(cell: Cell2D*)
+        - add_effect(target: Cell2D*, chance: float): bool
+        + MapGenerator(rand: Randomizer*)
+        + ~MapGenerator()
+        + generate_map(size: const MapSize2D&, params: const MapGenParams&): Map2D*
+    }
+
+    ' --- Игроки ---
+    abstract class Player {
+        # team_id: int
+        # visible_distance: int
+        # type: PlayerType
+        # logger: Utils::Logger*
+        # init(team_id: int, visible_distance: int, lg: Utils::Logger*, type: PlayerType)
+        + Player()
+        + {abstract} ~Player()
+        + {abstract} get_player_type(): PlayerType
+        + get_visible_distance(): int
+        + {abstract} get_units(): std::vector<Robot*>
+        + {abstract} make_turn(): bool
+        + {abstract} make_factory_turn(factories: const std::vector<Factory*>&): bool
+    }
+
+    class Human extends Player {
+        - unit: Robot*
+        - radar: Radar2D*
         - is_dead: bool
+        - input: InputSystem
+        - abils: std::vector<CommandId>
+        - lvls: std::vector<int>
+        - renderer: Utils::Renderer*
+        - add_abil(): bool
+        - abil_index(abil: CommandId): int
+        - execute_ability(name: const std::string, args: const AbilityArgs&): bool
+        + Human()
+        + ~Human()
+        + init(team_id: int, visible_distance: int, lg: Utils::Logger*, cell: Cell2D*, radar: Radar2D*)
+        + set_renderer(renderer: Utils::Renderer*)
+    }
+
+    class Bot extends Player {
+        - units: std::vector<Robot*>
+        - radar: Radar2D*
+        - rand: Randomizer
+        - move(unit: Robot*): bool
+        - attack(unit: Robot*, target: Robot*): bool
+        - heal(unit: Robot*, target: Robot*): bool
+        - use_ability(unit: Robot*)
+        + Bot()
+        + ~Bot()
+        + init(team_id: int, lg: Utils::Logger*, cells: Cell2D**, count: int, radar: Radar2D*)
+        + add_unit(robot: Robot*)
+        + end_turn()
+    }
+
+    class Factory {
+        - turn_count: int
+        - active_turn: int
+        - team_id: int
+        - cells: std::vector<Cell2D*>
+        - unit_prototype: Robot*
+        - radar: Radar2D*
+        - rand: Randomizer
+        - spawn_time(): bool
+        + Factory(radar: Radar2D*)
+        + ~Factory()
+        + init(cell: Cell2D*, unit_prototype: Robot*, turn: int, team_id: int)
+        + spawn(): Robot*
+    }
+
+    enum CommandId {
+        NULL_COM
+        MOVE
+        ATTACK
+        TELEPORT
+        FAR_ATTACK
+        ROUND_ATTACK
+        HEAL
+        HELP
+        INVENTORY
+        SKIP
+    }
+
+    class InputSystem {
+        - command: std::string
+        - inv_arg: std::string
+        - com_pos: Position2D
+        - direction: ActionDirection
+        - read_direction(): ActionDirection
+        - read_position(): Position2D
+        - read_inv_type(): std::string
+        - validate_distance(pos: Position2D): bool
+        - print_ability(ability: IAbility*)
+        + InputSystem()
+        + ~InputSystem()
+        + read_command(pos: Position2D, abils: const std::vector<CommandId>&): CommandId
+        + get_direction(): ActionDirection
+        + get_pos(): Position2D
+        + help()
+        + choose_ability(abils: const std::vector<IAbility*>) : CommandId
+        + read_ability(): CommandId
+        + get_inv(): std::string
+    }
+    ' --- Юниты, Инвентарь и Способности ---
+    class Robot {
         - hp: size_t
         - max_hp: size_t
         - energy: size_t
@@ -147,90 +368,355 @@ namespace Game {
         - team_id: int
         - cell: Cell2D*
         - type: PlayerType
-        - level_up(): void
+        - abilities: std::vector<IAbility*>
+        - effects: std::vector<IEffect*>
+        - damage_buff: int
+        - duration: int
+        - level_up()
         + Robot()
         + Robot(robot: Robot*)
-        + init(team_id: int, max_hp: size_t, max_energy: size_t, attack: size_t, cell: Cell2D*, type: PlayerType, speed: size_t): void
+        + init(team_id: int, max_hp: size_t, max_energy: size_t, attack: size_t, cell: Cell2D*, type: PlayerType, speed: size_t, abilities: std::vector<IAbility*>)
         + team(): int
         + same_team(other: Robot*): bool
-        + set_hp(hp: size_t): void
-        + set_max_hp(max_hp: size_t): void
-        + set_energy(energy: size_t): void
-        + set_max_energy(max_energy: size_t): void
-        + increase_exp(hp: size_t): void
-        + hitted(value: size_t): void
+        + hp_procent(): double
+        + set_hp(hp: size_t)
+        + set_max_hp(max_hp: size_t)
+        + set_energy(energy: size_t)
+        + set_max_energy(max_energy: size_t)
+        + increase_exp(exp: size_t): bool
+        + hitted(value: size_t)
         + get_cell(): Cell2D*
-        + move(direction: ActionDirection, speed: size_t = 0): bool
+        + move(direction: ActionDirection, speed: size_t): bool
         + act(cell: Cell2D*): bool
         + get_type(): PlayerType
-        + heal(value: size_t): bool
+        + heal(value: size_t, force_heal: bool): bool
         + get_attack(): size_t
-        + set_cell(cell: Cell2D*): void
-        + set_team(team_id: int): void
+        + set_cell(cell: Cell2D*)
+        + set_team(team_id: int)
+        + is_dead(): bool
+        + get_abilities(): const std::vector<IAbility*>&
+        + add_ability(abil: IAbility*)
+        + get_speed(): size_t
+        + find_ability(name: const std::string): IAbility*
+        + static_regen_energy(value: size_t)
+        + spend_energy(value: size_t): bool
+        + find_effect(name: std::string): IEffect*
+        + add_effect(effect: IEffect*)
+        + update_effects()
+        + set_buff(value: int, duration: int)
     }
-
-    class FogManager {
-        - size: MapSize2D
-        - cells: FogCell**
-        + FogManager()
-        + ~FogManager()
-        + init(map: Map2D*): void
-        + refresh(players: const std::vector<Player*>&): void
-        + fog(pos: Position2D, distance: int): void
+    class InventoryItem {
+        - name: std::string
+        - value: int
+        + InventoryItem(name: std::string, value: int)
+        + get_name(): std::string
+        + apply(actor: Robot*)
+        + print()
     }
-
-    class Radar2D {
-        + targets(cells: const std::vector<Cell2D*>&, status: CellStatus): std::vector<Cell2D*>
+    interface IAbility {
+        + {abstract} ~IAbility()
+        + {abstract} get_name(): std::string
+        + {abstract} level_up(): bool
+        + {abstract} get_level(): int
+        + {abstract} get_max_level(): int
+        + {abstract} get_experience(): int
+        + {abstract} apply(args: const AbilityArgs&, energy_cost: bool): bool
     }
-
-    class Randomizer {
-        - gen: std::mt19937
-        + get_index(start: int, end: int): size_t
+    abstract class BaseAbility implements IAbility {
+        # name: std::string
+        # level: int
+        # max_level: int
+        # experience: size_t
+        # check_apply(unit: Robot*): bool
+        + BaseAbility(name: std::string, level: int, max_level: int, experience: size_t)
     }
-
-    '' === СВЯЗИ ПРОЕКТА ===
+    class MoveAbility extends BaseAbility {
+        - move(pos: Cell2D*, direction: ActionDirection, speed: int): bool
+        - check_movability(unit: Robot*): bool
+        + MoveAbility()
+    }
+    class AttackAbility extends BaseAbility {
+        - search(actor: Robot*, radar: Radar2D*): bool
+        + AttackAbility()
+    }
+    class HelpAbility extends BaseAbility {
+        - search(actor: Robot*, radar: Radar2D*): bool
+        + HelpAbility()
+    }
+    class HealAbility extends BaseAbility {
+        + HealAbility()
+    }
+    class TeleportAbility extends BaseAbility {
+        - search(actor: Robot*, radar: Radar2D*): TeleportArgs
+        + TeleportAbility()
+    }
+    class FarAttackAbility extends BaseAbility {
+        + FarAttackAbility()
+    }
+    class RoundAttackAbility extends BaseAbility {
+        + RoundAttackAbility()
+    }
+    class InventoryAbility extends BaseAbility {
+        - items: std::vector<InventoryItem*>
+        - print()
+        - find(name: const std::string): InventoryItem*
+        + InventoryAbility()
+    }
+    ' --- Ассоциации внутри структуры Game ---
     Level "1" *-- "many" Team
     Level "1" *-- "1" Map2D
     Team "1" *-- "1" FogManager
     Team "1" o-- "many" Player
     Team "1" o-- "many" Factory
-    
-    Human "1" *-- "1" Robot : управляет одиночным
-    Bot "1" *-- "many" Robot : содержит армию
-    Bot "1" *-- "1" Radar2D
-    Bot "1" *-- "1" Randomizer
-    
-    Factory "1" o-- "many" Cell2D : занимает структуру ячеек
-    Factory "1" o-- "1" Robot : хранит прототип для спавна
-    Factory "1" *-- "1" Radar2D
-    Factory "1" *-- "1" Randomizer
-    
+    FogManager "1" *-- "many" FogCell
+    FogCell --> Cell2D
     Map2D "1" *-- "many" Cell2D
     Cell2D "1" o-- "0..1" Robot
+    Cell2D "1" *-- "many" IEffect
+    Cell2D "1" *-- "1" Randomizer
+    Radar2D --> Map2D
+    Human "1" *-- "1" InputSystem
+    Human --> Radar2D
+    Human *-- Robot
+    Bot --> Radar2D
+    Bot "1" *-- "1" Randomizer
+    Factory --> Radar2D
+    Factory "1" *-- "1" Randomizer
+    Robot "1" *-- "many" IAbility
+    Robot "1" o-- "many" IEffect
+    InventoryAbility "1" *-- "many" InventoryItem
+    MapGenerator --> Randomizer
+    MapGenerator ..> MapGenParams
+    Bot ..> IAbility
+    Human ..> IAbility
 }
+namespace Utils {
+    interface Logger {
+        + {abstract} ~Logger()
+        + {abstract} write(text: std::string)
+        + {abstract} write_line(text: std::string)
+    }
+    class FileLogger implements Logger {
+        + FileLogger()
+        + ~FileLogger()
+    }
+    class Renderer {
+        - cell_corner: char
+        - cell_horisontal: char
+        - cell_vertical: char
+        - map: Game::Map2D*
+        - render_cell_horisontal_line(cell: Game::Cell2D*)
+        - render_cell_middle_line(cell: Game::Cell2D*)
+        - render_unit(unit_type: Game::UnitType, player_type: Game::PlayerType)
+        + Renderer()
+        + ~Renderer()
+        + render_map()
+        + set_map(map: Game::Map2D*)
+    }
+}
+' --- Межпакетные зависимости ---
+Game.Level --> Utils.Logger
+Game.Level --> Utils.Renderer
+Game.Player --> Utils.Logger
+Game.Human --> Utils.Renderer
+Game.Cell2D ..> Game.ActionDirection
+Game.Cell2D ..> Game.VisibleStatus
+Game.Cell2D ..> Game.CellStatus
+Game.InputSystem ..> Game.CommandId
+Game.InventoryArgs ..> Game.InventoryOperation
 @enduml
 
-cmake_minimum_required(VERSION 3.12)
-project(MyRobotGame CXX)
 
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+@startuml
+skinparam classAttributeIconSize 0
+skinparam theme plain
 
-# 1. Рекурсивно собираем все файлы .cpp из папки src и корня
-file(GLOB ROOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
-file(GLOB_RECURSE SRC_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+namespace Game {
+    class Cell2D {
+        - effects: std::vector<IEffect*>
+        + add_effect(effect: IEffect*)
+    }
 
-# 2. Создаем исполняемый файл (теперь включая main.cpp)
-add_executable(MyProject ${ROOT_SRC} ${SRC_FILES})
+    interface IEffect {
+        + {abstract} ~IEffect()
+        + {abstract} get_name(): std::string
+        + {abstract} apply(unit: Robot*): bool
+        + {abstract} stack(stack_value: int): int
+        + {abstract} update()
+        + {abstract} is_active(): bool
+    }
 
-# 3. Указываем пути к заголовочным файлам, чтобы работал #include
-target_include_directories(MyProject PRIVATE 
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Level
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Level/Map
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Level/Team
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Loggers
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Units
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Visualisation
-)
+    class BurningEffect implements IEffect {
+        - unit: Robot*
+        - duration: int
+        - damage: int
+        + BurningEffect()
+        + BurningEffect(duration: int)
+    }
+    class ShieldEffect implements IEffect {
+        - durability: int
+        + ShieldEffect()
+        + ShieldEffect(durability: int)
+    }
+    class SlownessEffect implements IEffect {
+        - duration: int
+        + SlownessEffect()
+    }
+    class OverloadEffect implements IEffect {
+        - active: bool
+        + OverloadEffect()
+    }
+    class ItemAddEffect implements IEffect {
+        - item: std::string
+        - create_item(): InventoryItem*
+        + ItemAddEffect()
+        + ItemAddEffect(item: std::string)
+    }
+
+    class Human {
+        - unit: Robot*
+        - radar: Radar2D*
+        - is_dead: bool
+        - input: InputSystem
+        - abils: std::vector<CommandId>
+        - lvls: std::vector<int>
+        - renderer: Utils::Renderer*
+        - add_abil(): bool
+        - abil_index(abil: CommandId): int
+        - execute_ability(name: const std::string, args: const AbilityArgs&): bool
+        + Human()
+        + ~Human()
+        + init(team_id: int, visible_distance: int, lg: Utils::Logger*, cell: Cell2D*, radar: Radar2D*)
+        + set_renderer(renderer: Utils::Renderer*)
+    }
+
+    class Bot {
+        - use_ability(unit: Robot*)
+        + end_turn()
+    }
+
+    enum CommandId {
+        NULL_COM
+        MOVE
+        ATTACK
+        TELEPORT
+        FAR_ATTACK
+        ROUND_ATTACK
+        HEAL
+        HELP
+        INVENTORY
+        SKIP
+    }
+
+    class InputSystem {
+        - command: std::string
+        - inv_arg: std::string
+        - com_pos: Position2D
+        - direction: ActionDirection
+        - read_direction(): ActionDirection
+        - read_position(): Position2D
+        - read_inv_type(): std::string
+        - validate_distance(pos: Position2D): bool
+        - print_ability(ability: IAbility*)
+        + InputSystem()
+        + ~InputSystem()
+        + read_command(pos: Position2D, abils: const std::vector<CommandId>&): CommandId
+        + get_direction(): ActionDirection
+        + get_pos(): Position2D
+        + help()
+        + choose_ability(abils: const std::vector<IAbility*>) : CommandId
+        + read_ability(): CommandId
+        + get_inv(): std::string
+    }
+    ' --- Юниты, Инвентарь и Способности ---
+    class Robot {
+        - abilities: std::vector<IAbility*>
+        - effects: std::vector<IEffect*>
+        - damage_buff: int
+        - duration: int
+        - level_up()
+        + hp_procent(): double
+        + hitted(value: size_t)
+        + heal(value: size_t, force_heal: bool): bool
+        + get_attack(): size_t
+        + get_abilities(): const std::vector<IAbility*>&
+        + add_ability(abil: IAbility*)
+        + find_ability(name: const std::string): IAbility*
+        + regen_energy(value: size_t)
+        + spend_energy(value: size_t): bool
+        + find_effect(name: std::string): IEffect*
+        + add_effect(effect: IEffect*)
+        + update_effects()
+        + set_buff(value: int, duration: int)
+    }
+    class InventoryItem {
+        - name: std::string
+        - value: int
+        + InventoryItem(name: std::string, value: int)
+        + get_name(): std::string
+        + apply(actor: Robot*)
+        + print()
+    }
+    interface IAbility {
+        + {abstract} ~IAbility()
+        + {abstract} get_name(): std::string
+        + {abstract} level_up(): bool
+        + {abstract} get_level(): int
+        + {abstract} get_max_level(): int
+        + {abstract} get_experience(): int
+        + {abstract} apply(args: const AbilityArgs&, energy_cost: bool): bool
+    }
+    abstract class BaseAbility implements IAbility {
+        # name: std::string
+        # level: int
+        # max_level: int
+        # experience: size_t
+        # check_apply(unit: Robot*): bool
+        + BaseAbility(name: std::string, level: int, max_level: int, experience: size_t)
+    }
+    class MoveAbility extends BaseAbility {
+        - move(pos: Cell2D*, direction: ActionDirection, speed: int): bool
+        - check_movability(unit: Robot*): bool
+        + MoveAbility()
+    }
+    class AttackAbility extends BaseAbility {
+        - search(actor: Robot*, radar: Radar2D*): bool
+        + AttackAbility()
+    }
+    class HelpAbility extends BaseAbility {
+        - search(actor: Robot*, radar: Radar2D*): bool
+        + HelpAbility()
+    }
+    class HealAbility extends BaseAbility {
+        + HealAbility()
+    }
+    class TeleportAbility extends BaseAbility {
+        - search(actor: Robot*, radar: Radar2D*): TeleportArgs
+        + TeleportAbility()
+    }
+    class FarAttackAbility extends BaseAbility {
+        + FarAttackAbility()
+    }
+    class RoundAttackAbility extends BaseAbility {
+        + RoundAttackAbility()
+    }
+    class InventoryAbility extends BaseAbility {
+        - items: std::vector<InventoryItem*>
+        - print()
+        - find(name: const std::string): InventoryItem*
+        + InventoryAbility()
+    }
+    ' --- Ассоциации внутри структуры Game ---
+    Cell2D "1" o-- "0..1" Robot
+    Human *-- Robot
+    Cell2D "1" *-- "many" IEffect
+    Human "1" *-- "1" InputSystem
+    Robot "1" *-- "many" IAbility
+    Robot "1" o-- "many" IEffect
+    InventoryAbility "1" *-- "many" InventoryItem
+    Bot ..> IAbility
+    Human ..> IAbility
+}
+' --- Межпакетные зависимости ---
+Game.InputSystem ..> Game.CommandId
+@enduml

@@ -1,71 +1,106 @@
 #include <string>
+#include <vector>
+#include <iostream>
 #include <algorithm>
 #include "Human.h"
-#include "iostream"
+#include "Inventory/InventoryAbility.h"
+#include "../../Units/Abilities/AbilityArgs.h"
+#include "../../Units/Abilities/AttackAbility.h"
+#include "../../Units/Abilities/HealAbility.h"
+#include "../../Units/Abilities/TeleportAbility.h"
+#include "../../Units/Abilities/FarAttackAbility.h"
+#include "../../Units/Abilities/RoundAttackAbility.h"
+#include "../../Units/Abilities/MoveAbility.h"
+#include "../../Units/Abilities/AttackAbility.h"
 
 namespace Game{
     Human::Human(){
-        
+        input = InputSystem();
     }
 
     Human::~Human(){
         delete unit;
     }
 
-    void Human::init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell){
+    void Human::init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell, Radar2D* radar){
+        this->radar = radar;
         cell->set_visibility(VISIBLE);
         Player::init(team_id, visible_distance, lg, HUMAN);
         is_dead = false;
         
         unit = new Robot();
-        unit->init(team_id, 10, 10, 2, cell, HUMAN, 5);
+        IAbility* inv = new InventoryAbility;
+        std::vector<IAbility*> abils = std::vector<IAbility*>{
+            new MoveAbility,
+            new AttackAbility,
+            inv};
+        unit->init(team_id, 10, 100, 3, cell, HUMAN, 2, abils);
         cell->set_status(OCCUPATED);
+
+        //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("heal", 10)));
+        //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("energy", 10)));
+        //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("dmgbuff", 10)));
+        //inv->apply(InventoryArgs(unit, USE, "heal"));
+
+        add_abil();
     }
 
     bool Human::make_turn(){
+        //while (true){add_abil();}
+
         if (is_dead || unit->is_dead()){
             return false;
         }
 
-        std::string command;
-        std::cout << "Enter command\n";
-        std::getline(std::cin, command);
-
         bool action = false;
+        renderer->render_map();
+        while (!action){
+            CommandId com = input.read_command(unit->get_cell()->get_position());
+            while (com != MOVE && com != ATTACK){
+                
+                if (com == TELEPORT){
+                    Cell2D* pos = radar->get_cell(input.get_pos());
+                    action = execute_ability("tp", TeleportArgs(unit, pos));
+                }
+                else if (com == HEAL){
+                    action = execute_ability("heal", HealArgs(unit));
+                }
+                else if (com == FAR_ATTACK){
+                    Cell2D* pos = radar->get_cell(input.get_pos());
+                    action = execute_ability("fh", FarAttackArgs(unit, pos));
+                }
+                else if (com == ROUND_ATTACK){
+                    action = execute_ability("rh", RoundAttackArgs(unit, radar));
+                }
+                else if (com == INVENTORY){
+                    std::string name = input.get_inv();
+                    if (name == "print"){
+                        action = execute_ability("inventory", InventoryArgs(unit, PRINT, nullptr));
+                    }
+                    else{
+                        action = execute_ability("inventory", InventoryArgs(unit, USE, name));
+                    }
+                }
+                else if (com == SKIP){
+                    return true;
+                }
+                
+                renderer->render_map();
+                com = input.read_command(unit->get_cell()->get_position());
+            }
 
-        if (command == "move up"){
-            action |= unit->move(UP);
-        }
-        else if (command == "move down"){
-            action |= unit->move(DOWN);
-        }
-        else if (command == "move right"){
-            action |= unit->move(RIGHT);
-        }
-        else if (command == "move left"){
-            action |= unit->move(LEFT);
-        }
-        else if (command == "act up"){
-            action |= unit->act(unit->get_cell()->get_sibling(UP));
-        }
-        else if (command == "act down"){
-            action |= unit->act(unit->get_cell()->get_sibling(DOWN));
-        }
-        else if (command == "act left"){
-            action |= unit->act(unit->get_cell()->get_sibling(LEFT));
-        }
-        else if (command == "act right"){
-            action |= unit->act(unit->get_cell()->get_sibling(RIGHT));
-        } 
-        else {
-            std::cout << "Unknown command '" << command << "'. Type 'help' to see commands\n";
-            action = make_turn();
+            if (com == MOVE){
+                ActionDirection direction = input.get_direction();
+                action = execute_ability("move", MoveArgs(unit, direction));
+            }
+            else if (com == ATTACK){
+                ActionDirection direction = input.get_direction();
+                action = execute_ability("hit", AttackArgs(unit, direction));
+            }
         }
 
-        if (!action){
-            std::cout << " Unable to run command. Try other\n";
-            action = make_turn();
-        }
+        unit->regen_energy(ENERGY_REGEN);
+        unit->update_effects();
         return action;
     }
 
@@ -80,54 +115,68 @@ namespace Game{
     std::vector<Robot*> Human::get_units() const{
         return std::vector<Robot*>{this->unit};
     }
-/*
-    void Human::fog(){
-        Position start = this->unit->get_cell()->get_position();
-        int start_x = std::max(start.x - this->visible_distance, 0);
-        int start_y = std::max(start.y - this->visible_distance, 0);
-        int end_x = 0, end_y = 0;
 
+    bool Human::add_abil(){
+        bool added = false;
+        while (!added){
+            CommandId new_abil = input.choose_ability(unit->get_abilities());
+            std::string name;
+            BaseAbility* new_ability;
 
-
-        Cell2D* start = this->unit->get_cell();
-        int count_x = this->visible_distance * 2 + 1, count_y = this->visible_distance * 2 + 1;
-        for (int i = 0; i < visible_distance; i++){
-            if (!start->get_sibling(DOWN)){
-                count_y--;
-            } else {
-                start = start->get_sibling(DOWN);
+            switch(new_abil){
+                case HEAL:
+                    name = "heal";
+                    new_ability = new HealAbility;
+                break;
+                case TELEPORT:
+                    name = "tp";
+                    new_ability = new TeleportAbility;
+                break;
+                case ROUND_ATTACK:
+                    name = "rh";
+                    new_ability = new RoundAttackAbility;
+                break;
+                case FAR_ATTACK:
+                    name = "fh";
+                    new_ability = new FarAttackAbility;
+                break;
             }
-            if (!start->get_sibling(RIGHT)){
-                count_x--;
-            } else {
-                start = start->get_sibling(RIGHT);
+
+            IAbility* ability = unit->find_ability(name);
+            if (ability){
+                delete new_ability;
+                added =  ability->level_up();
+                continue;
+            }
+
+            unit->add_ability(new_ability);
+            added = true;
+        }
+        return added;
+    }
+
+    bool Human::execute_ability(const std::string name, const AbilityArgs& args){
+        IAbility* ability =  unit->find_ability(name);
+        if (ability){
+            if (unit->increase_exp(ability->get_experience())){
+                add_abil();
+            }
+            return ability->apply(args);
+        }
+        std::cout << "Could not run ability\n";
+        return false;
+    }
+
+    int Human::abil_index(CommandId abil){
+        for (int i = 0; i < abils.size(); i++){
+            if (abils[i] == abil){
+                return i;
             }
         }
-        start = this->unit->get_cell();
-        for (int i = 0; i < visible_distance; i++){
-            if (!start->get_sibling(UP)){
-                count_y--;
-            } else {
-                start = start->get_sibling(UP);
-            }
-            if (!start->get_sibling(LEFT)){
-                count_x--;
-            } else {
-                start = start->get_sibling(LEFT);
-            }
-        }
-        for (int i = 0; i < count_y; i++){
-            Cell2D* curr = start;
-            for (int j = 0; j < count_x; j++){
-                if (curr->get_status() == BLOCKED){
-                    curr->set_visibility(PARTICULLARY);
-                }
-                else{
-                    curr->set_visibility(VISIBLE);
-                }
-                curr = curr->get_sibling(RIGHT);
-            }
-            start = start->get_sibling(DOWN);
-        }
-    }*/
+        return -1;
+    }
+
+    void Human::set_renderer(Utils::Renderer* renderer){
+        this->renderer = renderer;
+    }
 }

@@ -1,0 +1,20 @@
+#ifndef I_ABILITY
+#define I_ABILITY
+#include <string>
+#include "AbilityArgs.h"
+
+namespace Game{
+    class IAbility{
+    public:
+        virtual ~IAbility() = default;
+        virtual std::string get_name() const = 0;
+
+        virtual bool level_up() = 0;
+        virtual int get_level() const = 0;
+        virtual int get_max_level() const = 0;
+        virtual int get_experience() const = 0;
+        virtual bool apply(const AbilityArgs& args, bool energy_cost = true) = 0;
+    };
+}
+
+#endif
