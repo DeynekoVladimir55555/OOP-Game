@@ -1,7 +1,7 @@
 #ifndef CELL2D_H
 #define CELL2D_H
 #include <vector>
-#include <nlohmann/json.hpp>
+#include <nlohmann/json_fwd.hpp>
 #include "Randomizer.h"
 #include "../../../Constants.h"
 

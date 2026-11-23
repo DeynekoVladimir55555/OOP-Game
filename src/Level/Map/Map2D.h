@@ -1,5 +1,6 @@
 #ifndef MAP2D_H
 #define MAP2D_H
+#include <nlohmann/json_fwd.hpp>
 #include "Cell2D.h"
 
 namespace Game{
@@ -14,6 +15,9 @@ namespace Game{
         Cell2D* get_cell(int line, int col) const;
         MapSize2D get_size() const;
         void reset_visibility();
+
+        nlohmann::json serialize() const;
+        void deserialize(const nlohmann::json& j);
     };
 }
 #endif

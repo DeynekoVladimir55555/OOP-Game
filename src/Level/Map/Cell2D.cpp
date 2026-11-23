@@ -1,3 +1,4 @@
+#include <nlohmann/json.hpp>
 #include "Cell2D.h"
 #include "IEffect.h"
 
@@ -142,5 +143,7 @@ namespace Game{
         status = j.value("status", FREE);
         passability = j.value("passability", 0);
         visibility = j.value("visibility", VISIBLE);
+
+        //for ()
     }
 }
