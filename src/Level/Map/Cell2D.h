@@ -1,6 +1,7 @@
 #ifndef CELL2D_H
 #define CELL2D_H
 #include <vector>
+#include <nlohmann/json.hpp>
 #include "Randomizer.h"
 #include "../../../Constants.h"
 
@@ -40,6 +41,9 @@ namespace Game{
         void set_unit(Robot* unit);
         void set_visibility(VisibleStatus status);
         void add_effect(IEffect* effect);
+
+        nlohmann::json serialize() const;
+        void deserialize(const nlohmann::json& j);
     };
 }
 #endif

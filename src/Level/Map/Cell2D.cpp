@@ -106,4 +106,41 @@ namespace Game{
     void Cell2D::add_effect(IEffect* effect){
         effects.push_back(effect);
     }
+
+    NLOHMANN_JSON_SERIALIZE_ENUM(CellStatus, {
+        {FREE, "FREE"},
+        {BLOCKED, "BLOCKED"},
+        {OCCUPATED, "OCCUPATED"},
+        {BUILDING, "BUILDING"}
+    })
+    NLOHMANN_JSON_SERIALIZE_ENUM(VisibleStatus, {
+        {VISIBLE, "VISIBLE"},
+        {PARTICULLARY, "PARTICULLARY"},
+        {INVISIBLE, "INVISIBLE"}
+    })
+
+    nlohmann::json Cell2D::serialize() const{
+        nlohmann::json j;
+        j["x"] = pos.x;
+        j["y"] = pos.y;
+        j["status"] = status;
+        j["passability"] = passability;
+        j["visibility"] = visibility;
+
+        j["effects"] = nlohmann::json::array();
+        for (const IEffect* effect : effects){
+            if (effect){
+                j["effects"].push_back({
+                    {"name", effect->get_name()}
+                });
+            }
+        }
+        return j;
+    }
+
+    void Cell2D::deserialize(const nlohmann::json& j){
+        status = j.value("status", FREE);
+        passability = j.value("passability", 0);
+        visibility = j.value("visibility", VISIBLE);
+    }
 }

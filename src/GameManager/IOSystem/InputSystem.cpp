@@ -1,12 +1,13 @@
 #include <iostream>
 #include <algorithm>
 #include "InputSystem.h"
+#include "OutputSystem.h"
 #include "../../../Constants.h"
 
 namespace Game{
     CommandId InputSystem::read_command(Position2D pos){
         CommandId com = NULL_COM;
-        std::cout << "Enter command\n";
+        out.print_msg("Enter command");
 
         while (com == NULL_COM){
             std::cin >> command;
@@ -36,7 +37,7 @@ namespace Game{
                 com = INVENTORY;
                 inv_arg = read_inv_type();
                 if (inv_arg == ""){
-                    std::cout << "Incorrect inventory option\n";
+                    out.print_msg("Incorrect inventory option");
                     com = NULL_COM;
                 }
             }
@@ -45,25 +46,25 @@ namespace Game{
             }
             else {
                 com = NULL_COM;
-                std::cout << "Unknown command '" << command << "'. Type 'help' to see commands\n";
+                out.print_msg("Unknown command '" + command + "'. Type 'help' to see commands");
             }
 
             if (com == MOVE || com == ATTACK){
                 direction = read_direction();
                 if (direction == NONE){
                     com = NULL_COM;
-                    std::cout << "Invalid command argument. Type 'help' to see possible arguments\n";
+                    out.print_msg("Invalid command argument. Type 'help' to see possible arguments");
                 }
             }
             else if (com == FAR_ATTACK || com == TELEPORT){
                 com_pos = read_position();
                 if (com_pos.x == -1){
                     com = NULL_COM;
-                    std::cout << "Invalid command argument. Type 'help' to see possible arguments\n";
+                    out.print_msg("Invalid command argument. Type 'help' to see possible arguments");
                 }
                 else if (!validate_distance(pos)){
                 com = NULL_COM;
-                std::cout << "Too far\n";
+                out.print_msg("Too far");
                 }
             }
             while (std::getchar() != '\n'){}
@@ -81,35 +82,35 @@ namespace Game{
     }
 
     void InputSystem::help(){
-        std::cout << "Here are supported commands\n\n"
+        out.print_msg({ "Here are supported commands\n\n",
                   //move
-                  << "move <direction>: move with following direction\n"
-                  << "\tDirections: up, down, left, right\n\tExecute example: move up\n\n"
+                  "move <direction>: move with following direction\n",
+                  "\tDirections: up, down, left, right\n\tExecute example: move up\n\n",
                   //attack
-                  << "attack <direction>: attack with following direction\n"
-                  << "\tDirections: up, down, left, right\n\tExecute example: attack up\n\n"
+                  "attack <direction>: attack with following direction\n",
+                  "\tDirections: up, down, left, right\n\tExecute example: attack up\n\n",
                   //teleport
-                  << "teleport <x_val> <y_val>: teleport to a position\n"
-                  << "\tCells are counted from up-left corner\n"
-                  << "\tExample: teleports 3 1 teleports to cell at 3 column and 1 line\n\n"
+                  "teleport <x_val> <y_val>: teleport to a position\n",
+                  "\tCells are counted from up-left corner\n",
+                  "\tExample: teleports 3 1 teleports to cell at 3 column and 1 line\n\n",
                   //farhit
-                  << "farhit <x_val> <y_val>: attack enemy from distance\n"
-                  << "\tWill attack enemy on position x_val,y_val\n"
-                  << "\tExample: farhit 2 1 attacks enemy at 2 column and 1 line\n\n"
+                  "farhit <x_val> <y_val>: attack enemy from distance\n",
+                  "\tWill attack enemy on position x_val,y_val\n",
+                  "\tExample: farhit 2 1 attacks enemy at 2 column and 1 line\n\n",
                   //heal
-                  << "heal: heal yourself\n"
-                  << "\tRecovers health points\n\tExecute example: heal\n\n"
+                  "heal: heal yourself\n",
+                  "\tRecovers health points\n\tExecute example: heal\n\n",
                   //roundhit
-                  << "roundhit: hit all enemies around you\n"
-                  << "\tDeals damage to all nearby enemies\n"
-                  << "\tExecute example: roundhit\n\n"
+                  "roundhit: hit all enemies around you\n",
+                  "\tDeals damage to all nearby enemies\n",
+                  "\tExecute example: roundhit\n\n",
                   //inventory
-                  << "inv <type>: use item from inventory\n"
-                  << "\tTypes: heal, energy, dmgbuff. To show inventory run with print\n"
-                  << "\tExecute examples: inv heal, inv print\n\n"
+                  "inv <type>: use item from inventory\n",
+                  "\tTypes: heal, energy, dmgbuff. To show inventory run with print\n",
+                  "\tExecute examples: inv heal, inv print\n\n",
                   //skip
-                  << "skip: skip turn\n"
-                  << "\tExecute example: skip\n";
+                  "skip: skip turn\n",
+                  "\tExecute example: skip\n" }, "", "");
     }
 
     ActionDirection InputSystem::get_direction() const{
@@ -145,18 +146,18 @@ namespace Game{
         if (!(std::cin >> x) || !(std::cin >> y)){
             return Position2D{-1, -1};
         }
-        //std::cout << x << ' ' << y << '\n';
+        //out.print_msg(x << ' ' << y << '\n';
         return Position2D{x - 1, y - 1};
     }
 
     CommandId InputSystem::choose_ability(const std::vector<IAbility*> abils) const{
-        std::cout << "Choose a ability. Variants:\n"
-                  << "heal, roundhit, farhit, teleport\n";
+        out.print_msg("Choose a ability. Variants:");
+        out.print_msg("heal, roundhit, farhit, teleport");
         if (abils.size() == 3){
-            std::cout << "You dont have anyone\n";
+            out.print_msg("You dont have anyone");
             return read_ability();
         }
-        std::cout << "Your current abilities are:\n";
+        out.print_msg("Your current abilities are:");
         for (IAbility* ability : abils){
             print_ability(ability);
         }
@@ -170,22 +171,22 @@ namespace Game{
             return;
         }
         if (name == "tp"){
-            std::cout << "teleport";
+            out.print_msg("teleport");
         }
         else if (name == "rh"){
-            std::cout << "roundhit";
+            out.print_msg("roundhit");
         }
         else if (name == "fh"){
-            std::cout << "farhit";
+            out.print_msg("farhit");
         }
         else{
-            std::cout << name;
+            out.print_msg(name);
         }
-        std::cout << " level "
-                  << ability->get_level()
-                  << "/"
-                  << (ability->get_max_level() == -1 ? "inf" : std::to_string(ability->get_max_level()))
-                  <<  "\n";
+        out.print_msg({ " level ",
+                        std::to_string(ability->get_level()),
+                        "/",
+                        (ability->get_max_level() == -1 ? "inf" : std::to_string(ability->get_max_level())),
+                        "\n" }, "", "");
     }
 
     CommandId InputSystem::read_ability() const{
@@ -207,7 +208,7 @@ namespace Game{
                 res = HEAL;
             }
             else{
-                std::cout << "Incorrect ability. Chose one:\nheal, roundhit, farhit, teleport\n";
+                out.print_msg("Incorrect ability. Chose one:\nheal, roundhit, farhit, teleport");
             }
         }
         return res;
@@ -224,5 +225,9 @@ namespace Game{
 
     std::string InputSystem::get_inv() const{
         return inv_arg;
+    }
+
+    void InputSystem::read_menu_mode(int* mode){
+        std::cin >> *mode;
     }
 }

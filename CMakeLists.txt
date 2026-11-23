@@ -4,6 +4,9 @@ project(MyRobotGame CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Ищем библиотеку, установленную в MSYS2
+find_package(nlohmann_json REQUIRED)
+
 # 1. Рекурсивно собираем все файлы .cpp из папки src и корня
 file(GLOB ROOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
 file(GLOB_RECURSE SRC_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
@@ -21,4 +24,10 @@ target_include_directories(MyProject PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Loggers
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Units
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Visualisation
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/GameManager
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/GameManager/IOSystem
 )
+
+
+# 4. Привязываем библиотеку JSON к вашему проекту
+target_link_libraries(MyProject PRIVATE nlohmann_json::nlohmann_json)

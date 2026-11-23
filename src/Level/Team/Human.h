@@ -1,7 +1,7 @@
 #ifndef HUMAN_H
 #define HUMAN_H
 #include "Player.h"
-#include "InputSystem.h"
+#include "../../GameManager//IOSystem/InputSystem.h"
 #include "../../Units/Robot.h"
 #include "RenderMap.h"
 
