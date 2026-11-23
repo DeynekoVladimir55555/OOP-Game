@@ -70,3 +70,6 @@ Testing/
 
 # VSCode files
 .vscode/
+
+# patch file
+*.patch
