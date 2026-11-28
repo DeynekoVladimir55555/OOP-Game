@@ -5,11 +5,14 @@
 #include "PlayerFactory.h"
 
 namespace Game{
+    int Team::max_id = -1;
+
     Team::Team(){
         this->fog = new FogManager();
     }
 
     void Team::init(Utils::Logger* lg, Map2D* map){
+        id = ++max_id;
         this->logger = lg;
         this->fog->init(map);
     }
@@ -40,8 +43,13 @@ namespace Game{
         this->factories.push_back(factory);
     }
 
+    int Team::get_id() const{
+        return id;
+    }
+
     nlohmann::json Team::serialize() const{
         nlohmann::json j;
+        j["id"] = id;
 
         j["teammates"] = nlohmann::json::array();
         for (Player* player : teammates){
@@ -56,6 +64,8 @@ namespace Game{
     }
 
     void Team::deserialize(const nlohmann::json& j, Map2D* map, Radar2D* radar){
+        id = j.at("id");
+
         for (auto player_json : j.at("teammates")){
             Player* player = PlayerFactory::create(player_json.at("type"));
             if (player){

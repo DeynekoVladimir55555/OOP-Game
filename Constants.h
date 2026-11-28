@@ -51,6 +51,13 @@ namespace Game{
         INVISIBLE
     };
 
+    enum GameStatus{
+        PLAYING,
+        VICTORY,
+        DEFEAT,
+        EXITED
+    };
+
     inline const std::vector<ActionDirection> DIRECTIONS_2D = {
         UP,
         DOWN,

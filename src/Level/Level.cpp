@@ -91,6 +91,15 @@ namespace Game{
         renderer->render_map();
     }
 
+    Team* Level::find_team(int id){
+        for (Team* team : teams){
+            if (team->get_id() == id){
+                return team;
+            }
+        }
+        return nullptr;
+    }
+
     nlohmann::json Level::serialize() const{
         nlohmann::json j;
         j["map"] = map->serialize();

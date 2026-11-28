@@ -38,6 +38,8 @@ namespace Game{
         nlohmann::json j;
         j["name"] = NAME;
         j["item"] = item;
+
+        return j;
     }
 
     void ItemAddEffect::deserialize(const nlohmann::json& j){

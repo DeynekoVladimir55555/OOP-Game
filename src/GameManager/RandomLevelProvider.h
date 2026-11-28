@@ -4,7 +4,9 @@
 
 namespace Game{
     class RandomLevelProvider : public ILevelProvider{
-
+        float levels_count;
+    public:
+        RandomLevelProvider(float levels_count);
     };
 }
 

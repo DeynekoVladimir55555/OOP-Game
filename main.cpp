@@ -8,21 +8,18 @@
 #include "src/Units/Abilities/MoveAbility.h"
 #include "src/Level/Map/OverloadEffect.h"
 #include "src/Visualisation/RenderMap.h"
+#include "src/GameManager/SaveManager.h"
+#include "src/GameManager/Game.h"
+#include "src/GameManager/FileLevelProvider.h"
 
 int main(){
     Utils::Renderer* r = new Utils::Renderer();
-    Game::Level* level = new Game::Level();
-    level->init(nullptr, r);
-    level->render();
+    //Game::Level* level = new Game::Level();
+    //level->init(nullptr, r);
 
-    nlohmann::json j = level->serialize();
+    Game::IGame* g = new Game::Game<Game::FileLevelProvider>;
 
-    Game::Level* new_level = new Game::Level();
-    new_level->init(nullptr, r);
-    new_level->deserialize(j);
-    new_level->render();
-
-    
+    Game::save.save(g, "test2");
     return 0;
 
     Game::GameManager* game = new Game::GameManager;

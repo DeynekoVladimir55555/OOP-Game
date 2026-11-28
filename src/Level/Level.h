@@ -1,4 +1,5 @@
-#pragma once
+#ifndef LEVEL_H
+#define LEVEL_H
 #include <vector>
 #include "Team/Team.h"
 #include "Map/Map2D.h"
@@ -21,8 +22,11 @@ namespace Game{
         void start();
         void set_map(Map2D* map);
         void render();
+        Team* find_team(int id);
 
         nlohmann::json serialize() const;
         void deserialize(const nlohmann::json& j);
     };
 }
+
+#endif

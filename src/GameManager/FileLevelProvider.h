@@ -2,23 +2,33 @@
 #define FILE_LEVEL_PROVIDER_H
 #include <vector>
 #include <string>
+#include <nlohmann/json_fwd.hpp>
 #include "ILevelProvider.h"
 
 namespace Game{
     class Team;
+
+    static const std::string FILE_LEVEL_PROVIDER_NAME = "file_provider";
     const std::vector<std::string> LEVELS = {
-        "lvl1"
+        "test"
     };
 
     class FileLevelProvider : public ILevelProvider{
+        float level_count;
+        static const std::string NAME;
         std::vector<std::string> levels;
         int level_index;
     public:
-        FileLevelProvider():levels(LEVELS), level_index(0){};
-        FileLevelProvider(const std::vector<std::string>& levels):levels(levels),level_index(0){}    
+        FileLevelProvider():levels(LEVELS),level_index(0),level_count(LEVELS.size()){}
+        FileLevelProvider(const std::vector<std::string>& levels)
+                            :levels(levels),level_index(0),level_count(levels.size()){}   
+        std::string get_name() const override;
 
+        void set_level_count(float count) override;
         Level* next_level(Team* player) override;
         bool has_next_level() override;
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j) override;
     };
 }
 

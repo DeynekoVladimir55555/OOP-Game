@@ -1,20 +1,18 @@
 #ifndef I_GAME_H
 #define I_GAME_H
+#include <nlohmann/json_fwd.hpp>
+#include "../../Constants.h"
 
 namespace Game{
-    enum GameStatus{
-        PLAYING,
-        VICTORY,
-        DEFEAT,
-        EXITED
-    };
-
     class IGame{
     public:
         virtual ~IGame() = default;
 
         virtual void start_new() = 0;
         virtual GameStatus run() = 0;
+
+        virtual nlohmann::json serialize() const = 0;
+        virtual void deserialize(const nlohmann::json& j) = 0;
     };
 }
 
