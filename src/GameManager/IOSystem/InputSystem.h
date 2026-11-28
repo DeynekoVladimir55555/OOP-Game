@@ -1,8 +1,8 @@
 #ifndef INPUT_SYSTEM_H
 #define INPUT_SYSTEM_H
 #include <string>
-#include "../../Constants.h"
-#include "../Units/Abilities/IAbility.h"
+#include "../../../Constants.h"
+#include "../../Units/Abilities/IAbility.h"
 
 namespace Game{
     enum CommandId{

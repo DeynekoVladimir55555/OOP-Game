@@ -1,6 +1,7 @@
 #include <nlohmann/json.hpp>
 #include "Cell2D.h"
 #include "IEffect.h"
+#include "EffectFactory.h"
 
 namespace Game{
     Cell2D::Cell2D(){
@@ -144,6 +145,14 @@ namespace Game{
         passability = j.value("passability", 0);
         visibility = j.value("visibility", VISIBLE);
 
-        //for ()
+        if (j["effects"].is_array()){
+            for (auto effect_json : j["effects"]){
+                IEffect* effect = EffectFactory::create(effect_json.at("name"));
+                if (effect){
+                    effect->deserialize(effect_json);
+                    effects.push_back(effect);
+                }
+            }
+        }
     }
 }

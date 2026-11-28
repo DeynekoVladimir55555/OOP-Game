@@ -35,6 +35,7 @@ namespace Game{
     };
 
     enum PlayerType{
+        BASE,
         HUMAN,
         AI
     };

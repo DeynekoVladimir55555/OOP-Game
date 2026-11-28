@@ -1,6 +1,7 @@
-#include <iostream>
+#include <nlohmann/json.hpp>
 #include "SlownessEffect.h"
-#include "Robot.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
+#include "../../Units/Robot.h"
 #include "Cell2D.h"
 
 namespace Game{
@@ -12,7 +13,7 @@ namespace Game{
 
     bool SlownessEffect::apply(Robot* unit){
         Position2D pos = unit->get_cell()->get_position();
-        std::cout << "Slowness pos " << pos.x + 1 << "," << pos.y + 1 << "\n";
+        out.print_msg({"Slowness pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1)}, "");
         IEffect* effect = unit->find_effect("slow");
         if (effect){
             return effect->stack(duration);
@@ -35,5 +36,19 @@ namespace Game{
 
     bool SlownessEffect::is_active() const{
         return duration != 0;
+    }
+
+    nlohmann::json SlownessEffect::serialize() const{
+        nlohmann::json j;
+        j["name"] = NAME;
+        j["duration"] = duration;
+        return j;
+    }
+
+    void SlownessEffect::deserialize(const nlohmann::json& j){
+        if (j.at("name") != NAME){
+            return;
+        }
+        duration = j.at("duration");
     }
 }

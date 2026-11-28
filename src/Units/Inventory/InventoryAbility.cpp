@@ -1,4 +1,5 @@
-#include <iostream>
+#include <nlohmann/json.hpp>
+#include "../../GameManager/IOSystem/OutputSystem.h"
 #include <algorithm>
 #include "InventoryAbility.h"
 
@@ -14,7 +15,7 @@ namespace Game{
         switch (action){
         case ADD:
             if (inv_args->item){
-                std::cout << "Added item to inventory\n";
+                out.print_msg("Added item to inventory");
                 items.push_back(inv_args->item);
                 return true;
             }
@@ -22,12 +23,12 @@ namespace Game{
         case USE: {
             InventoryItem* item = find(inv_args->name);
             if (item){
-                std::cout << "Used item\n";
+                out.print_msg("Used item");
                 item->apply(actor);
                 items.erase(std::remove(items.begin(), items.end(), item));
                 return true;
             }
-            std::cout << "No item found\n";
+            out.print_msg("No item found");
         break;
         }
         case PRINT:
@@ -50,12 +51,32 @@ namespace Game{
 
     void InventoryAbility::print(){
         if (items.size()){
-            std::cout << "Your inventory:\n";
+            out.print_msg("Your inventory:");
             for (InventoryItem* item : items){
                 item->print();
             }
             return;
         }
-        std::cout << "Your inventory is empty\n";
+        out.print_msg("Your inventory is empty");
+    }
+
+    nlohmann::json InventoryAbility::serialize() const{
+        nlohmann::json j = BaseAbility::serialize();
+
+        j["items"] = nlohmann::json::array();
+        for (InventoryItem* item : items){
+            j["items"].push_back(item->serialize());
+        }
+        return j;
+    }
+
+    void InventoryAbility::deserialize(const nlohmann::json& j){
+        BaseAbility::deserialize(j);
+
+        if (j["items"].is_array()){
+            for (auto item_json : j["items"]){
+                InventoryItem* item = new InventoryItem(item_json.at("name"), item_json.at("value"));
+            }
+        }
     }
 }

@@ -1,7 +1,7 @@
 #ifndef TELEPORT_ABILITY_H
 #define TELEPORT_ABILITY_H
 #include "BaseAbility.h"
-#include "Randomizer.h"
+#include "../../Randomizer.h"
 
 namespace Game{
     class TeleportAbility : public BaseAbility{

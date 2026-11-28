@@ -20,6 +20,8 @@ namespace Game{
         int stack(int stack_value) override;
         void update() override;
         bool is_active() const override;
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j) override;
     };
 }
 

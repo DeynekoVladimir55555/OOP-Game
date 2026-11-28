@@ -2,7 +2,7 @@
 #define CELL2D_H
 #include <vector>
 #include <nlohmann/json_fwd.hpp>
-#include "Randomizer.h"
+#include "../../Randomizer.h"
 #include "../../../Constants.h"
 
 namespace Game{

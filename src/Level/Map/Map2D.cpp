@@ -97,7 +97,7 @@ namespace Game{
     void Map2D::deserialize(const nlohmann::json& j){
         init(DECART, j.at("MapSize"), true);
         if (j.contains("cells") && j["cells"].is_array()){
-            for (const auto& cell_json : j["cells"]){
+            for (auto cell_json : j["cells"]){
                 int x = cell_json.value("x", -1);
                 int y = cell_json.value("y", -1);
                 if (Cell2D* cell = get_cell(y, x)){

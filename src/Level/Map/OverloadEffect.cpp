@@ -1,6 +1,7 @@
-#include <iostream>
+#include <nlohmann/json.hpp>
 #include "OverloadEffect.h"
-#include "Robot.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
+#include "../../Units/Robot.h"
 #include "Cell2D.h"
 
 namespace Game{
@@ -17,7 +18,7 @@ namespace Game{
         }
 
         Position2D pos = unit->get_cell()->get_position();
-        std::cout << "Overload pos " << pos.x + 1 << "," << pos.y + 1 << "\n";
+        out.print_msg({"Overload pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1), ""});
         return true;
     }
 
@@ -36,5 +37,19 @@ namespace Game{
 
     bool OverloadEffect::is_active() const{
         return active;
+    }
+
+    nlohmann::json OverloadEffect::serialize() const{
+        nlohmann::json j;
+        j["name"] = NAME;
+        j["active"] = active;
+        return j;
+    }
+
+    void OverloadEffect::deserialize(const nlohmann::json& j){
+        if (j.value("name", "") != NAME){
+            return;
+        }
+        active = j.at("active");
     }
 }

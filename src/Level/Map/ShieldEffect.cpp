@@ -1,6 +1,7 @@
-#include <iostream>
+#include <nlohmann/json.hpp>
+#include "../../GameManager/IOSystem/OutputSystem.h"
 #include "ShieldEffect.h"
-#include "Robot.h"
+#include "../../Units/Robot.h"
 #include "Cell2D.h"
 
 namespace Game{
@@ -12,7 +13,7 @@ namespace Game{
 
     bool ShieldEffect::apply(Robot* unit){
         Position2D pos = unit->get_cell()->get_position();
-        std::cout << "Shield pos " << pos.x + 1 << "," << pos.y + 1 << "\n";
+        out.print_msg({"Shield pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1), "\n"}, "");
         IEffect* shield = unit->find_effect("shield");
         if (shield){
             return stack(BASE_DURABILITY);
@@ -46,5 +47,19 @@ namespace Game{
 
     bool ShieldEffect::is_active() const{
         return durability != 0;
+    }
+
+    nlohmann::json ShieldEffect::serialize() const{
+        nlohmann::json j;
+        j["name"] = NAME;
+        j["durability"] = durability;
+        return j;
+    }
+
+    void ShieldEffect::deserialize(const nlohmann::json& j){
+        if (j.at("name") != NAME){
+            return;
+        }
+        durability = j.at("durability");
     }
 }

@@ -1,8 +1,12 @@
+#include <nlohmann/json.hpp>
 #include <iostream>
 #include "Robot.h"
+#include "../Level/Map/Map2D.h"
 #include "../Level/Map/Cell2D.h"
 #include "Abilities/BaseAbility.h"
-#include "ShieldEffect.h"
+#include "../Level/Map/ShieldEffect.h"
+#include "Abilities/AbilityFactory.h"
+#include "../Level/Map/EffectFactory.h"
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
@@ -251,5 +255,94 @@ namespace Game{
     void Robot::set_buff(int value, int duration){
         damage_buff = value;
         this->duration = duration;
+    }
+
+    NLOHMANN_JSON_SERIALIZE_ENUM(PlayerType, {
+        {BASE, "BASE"},
+        {HUMAN, "HUMAN"},
+        {AI, "BOT"}
+    })
+
+    nlohmann::json Robot::serialize() const{
+        nlohmann::json j;
+        j["team_id"] = team_id;
+        j["type"] = type;
+        j["hp"] = hp;
+        j["max_hp"] = max_hp;
+        j["energy"] = energy;
+        j["max_energy"] = max_energy;
+        j["attack"] = attack;
+        j["speed"] = speed;
+        j["exp"] = exp;
+        j["level_up_exp"] = level_up_exp;
+        j["level"] = level;
+        j["damage_buff"] = damage_buff;
+        j["duration"] = duration;
+
+        if (cell){
+            j["x"] = cell->get_position().x;
+            j["y"] = cell->get_position().y;
+        }
+        else{
+            j["x"] = -1;
+            j["y"] = -1;
+        }
+
+        j["abilities"] = nlohmann::json::array();
+        for (const IAbility* abil : abilities){
+            if (abil){
+                j["abilities"].push_back(abil->serialize());
+            }
+        }
+
+        j["effects"] = nlohmann::json::array();
+        for (const IEffect* effect : effects){
+            if (effect){
+                j["effects"].push_back(effect->serialize());
+            }
+        }
+        return j;
+    }
+
+    void Robot::deserialize(const nlohmann::json& j, Map2D* map){
+        team_id = j.at("team_id");
+        type = j.at("type");
+        max_hp = j.at("max_hp");
+        set_hp(j.at("team_id"));
+        max_energy = j.at("max_energy");
+        set_energy(j.at("team_id"));
+        attack = j.at("attack");
+        speed = j.at("speed");
+        exp = j.at("exp");
+        level_up_exp = j.at("level_up_exp");
+        level = j.at("level");
+        damage_buff = j.at("damage_buff");
+        duration = j.at("duration");
+
+        if (map){
+            if (Cell2D* pos = map->get_cell(j.at("y"), j.at("x"))){
+                set_cell(pos);
+            }
+        }
+
+        if (j["abilities"].is_array()){
+            for (auto abil_json : j["abilities"]){
+                IAbility* ability = AbilityFactory::create(abil_json.at("name"));
+                if (ability){
+                    ability->deserialize(abil_json);
+                    abilities.push_back(ability);
+                }
+            }
+        }
+
+        if (j["effects"].is_array()){
+            for (auto effect_json : j["effects"]){
+                IEffect* effect = EffectFactory::create(effect_json.at("name"));
+                if (effect){
+                    effect->deserialize(effect_json);
+                    effects.push_back(effect);
+                }
+            }
+        }
     }
 }

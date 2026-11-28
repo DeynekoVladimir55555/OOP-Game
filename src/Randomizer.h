@@ -1,7 +1,7 @@
 #ifndef RANDOMIZER_H
 #define RANDOMIZER_H
 #include <random>
-#include "Constants.h"
+#include "../Constants.h"
 
 namespace Game{
     class Randomizer{

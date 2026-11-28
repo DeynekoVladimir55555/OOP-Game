@@ -1,7 +1,9 @@
 #include <iostream>
+#include <nlohmann/json.hpp>
 #include "BaseAbility.h"
-#include "IEffect.h"
-#include "Robot.h"
+#include "../../Level/Map/IEffect.h"
+#include "../Robot.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
 
 namespace Game{
     BaseAbility::BaseAbility(std::string name, int level, int max_level, size_t experience){
@@ -46,5 +48,21 @@ namespace Game{
         }
 
         return true;
+    }
+
+    nlohmann::json BaseAbility::serialize() const{
+        nlohmann::json j;
+        j["name"] = name;
+        j["level"] = level;
+
+        return j;
+    }
+
+    void BaseAbility::deserialize(const nlohmann::json& j){
+        name = j.value("name", "base");
+        level = j.value("level", 0);
+        if (level > max_level){
+            level = max_level;
+        }
     }
 }

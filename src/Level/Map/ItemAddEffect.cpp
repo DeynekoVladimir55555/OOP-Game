@@ -1,6 +1,7 @@
+#include <nlohmann/json.hpp>
 #include "ItemAddEffect.h"
 #include "../../Units/Abilities/IAbility.h"
-#include "Robot.h"
+#include "../../Units/Robot.h"
 
 namespace Game{
     const std::string ItemAddEffect::NAME = "additem";
@@ -31,5 +32,18 @@ namespace Game{
 
     bool ItemAddEffect::is_active() const{
         return false;
+    }
+
+    nlohmann::json ItemAddEffect::serialize() const{
+        nlohmann::json j;
+        j["name"] = NAME;
+        j["item"] = item;
+    }
+
+    void ItemAddEffect::deserialize(const nlohmann::json& j){
+        if (j.value("name", "") != NAME){
+            return;
+        }
+        item = j.at("item");
     }
 }

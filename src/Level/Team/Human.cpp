@@ -3,7 +3,7 @@
 #include <iostream>
 #include <algorithm>
 #include "Human.h"
-#include "Inventory/InventoryAbility.h"
+#include "../../Units/Inventory/InventoryAbility.h"
 #include "../../Units/Abilities/AbilityArgs.h"
 #include "../../Units/Abilities/AttackAbility.h"
 #include "../../Units/Abilities/HealAbility.h"

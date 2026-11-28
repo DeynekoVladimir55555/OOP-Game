@@ -1,6 +1,7 @@
 #include <iostream>
+#include <nlohmann/json.hpp>
 #include "BurningEffect.h"
-#include "Robot.h"
+#include "../../Units/Robot.h"
 #include "Cell2D.h"
 
 namespace Game{
@@ -41,5 +42,23 @@ namespace Game{
 
     bool BurningEffect::is_active() const{
         return duration != 0;
+    }
+
+    nlohmann::json BurningEffect::serialize() const{
+        nlohmann::json j;
+        j["name"] = NAME;
+        j["duration"] = duration;
+        j["damage"] = damage;
+
+        return j;
+    }
+
+    void BurningEffect::deserialize(const nlohmann::json& j){
+        if (j.at("name").get<std::string>() != NAME){
+            return;
+        }
+
+        duration = j.value("duration", 0);
+        damage = j.value("damage", 1);
     }
 }
