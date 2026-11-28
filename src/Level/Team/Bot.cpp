@@ -3,16 +3,13 @@
 #include <random>
 #include <algorithm>
 //#include <iostream>
+#include <nlohmann/json.hpp>
 #include "Bot.h"
 #include "../../Units/Abilities/MoveAbility.h"
 #include "../../Units/Abilities/AttackAbility.h"
 #include "../../Units/Abilities/HelpAbility.h"
 #include "../../Units/Abilities/HealAbility.h"
 #include "../../Units/Abilities/TeleportAbility.h"
-#include "SlownessEffect.h"
-#include "ShieldEffect.h"
-#include "OverloadEffect.h"
-#include "BurningEffect.h"
 
 namespace Game{
     Bot::Bot(){
@@ -165,6 +162,27 @@ namespace Game{
                 return;
             }
             std::cout << "Not any ability\n";
+        }
+    }
+
+    nlohmann::json Bot::serialize() const{
+        nlohmann::json j = Player::serialize();
+        
+        j["units"] = nlohmann::json::array();
+        for (Robot* unit : units){
+            j["units"].push_back(unit->serialize());
+        }
+        return j;
+        
+    }
+
+    void Bot::deserialize(const nlohmann::json& j, Map2D* map){
+        Player::deserialize(j);
+
+        for (auto unit_json : j.at("units")){
+            Robot* unit = new Robot();
+            unit->deserialize(unit_json, map);
+            units.push_back(unit);
         }
     }
 }

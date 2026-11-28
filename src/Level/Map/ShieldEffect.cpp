@@ -60,6 +60,7 @@ namespace Game{
         if (j.at("name") != NAME){
             return;
         }
+        auto debug = j.dump(2);
         durability = j.at("durability");
     }
 }

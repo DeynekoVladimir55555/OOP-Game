@@ -1,11 +1,12 @@
+#include <nlohmann/json.hpp>
 #include "Level.h"
 #include "../Units/Abilities/IAbility.h"
 #include "Map/Radar2D.h"
-#include "BurningEffect.h"
-#include "SlownessEffect.h"
-#include "OverloadEffect.h"
-#include "ShieldEffect.h"
-#include "ItemAddEffect.h"
+#include "Map/BurningEffect.h"
+#include "Map/SlownessEffect.h"
+#include "Map/OverloadEffect.h"
+#include "Map/ShieldEffect.h"
+#include "Map/ItemAddEffect.h"
 
 namespace Game{
     Level::Level():map(nullptr){}
@@ -88,5 +89,28 @@ namespace Game{
 
     void Level::render(){
         renderer->render_map();
+    }
+
+    nlohmann::json Level::serialize() const{
+        nlohmann::json j;
+        j["map"] = map->serialize();
+
+        j["teams"] = nlohmann::json::array();
+        for (Team* team : teams){
+            j["teams"].push_back(team->serialize());
+        }
+        return j;
+    }
+
+    void Level::deserialize(const nlohmann::json& j){
+        map = new Map2D();
+        map->deserialize(j.at("map"));
+
+        Radar2D* radar = new Radar2D(map);
+        for (auto team_json : j.at("teams")){
+            Team* team = new Team();
+            team->deserialize(team_json, map, radar);
+            teams.push_back(team);
+        }
     }
 }

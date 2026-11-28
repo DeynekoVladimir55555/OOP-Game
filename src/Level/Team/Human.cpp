@@ -2,6 +2,7 @@
 #include <vector>
 #include <iostream>
 #include <algorithm>
+#include <nlohmann/json.hpp>
 #include "Human.h"
 #include "../../Units/Inventory/InventoryAbility.h"
 #include "../../Units/Abilities/AbilityArgs.h"
@@ -167,16 +168,21 @@ namespace Game{
         return false;
     }
 
-    int Human::abil_index(CommandId abil){
-        for (int i = 0; i < abils.size(); i++){
-            if (abils[i] == abil){
-                return i;
-            }
-        }
-        return -1;
-    }
-
     void Human::set_renderer(Utils::Renderer* renderer){
         this->renderer = renderer;
+    }
+
+    nlohmann::json Human::serialize() const{
+        nlohmann::json j = Player::serialize();
+        j["unit"] = unit->serialize();
+        j["dead"] = is_dead;
+        return j;
+    }
+
+    void Human::deserialize(const nlohmann::json& j, Map2D* map){
+        Player::deserialize(j);
+        unit = new Robot();
+        unit->deserialize(j.at("unit"), map);
+        is_dead = j.at("dead");
     }
 }

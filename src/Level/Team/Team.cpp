@@ -1,6 +1,8 @@
+#include <nlohmann/json.hpp>
 #include "Team.h"
 #include "Bot.h"
-#include "Map2D.h"
+#include "../Map/Map2D.h"
+#include "PlayerFactory.h"
 
 namespace Game{
     Team::Team(){
@@ -36,5 +38,36 @@ namespace Game{
 
     void Team::add_factory(Factory* factory){
         this->factories.push_back(factory);
+    }
+
+    nlohmann::json Team::serialize() const{
+        nlohmann::json j;
+
+        j["teammates"] = nlohmann::json::array();
+        for (Player* player : teammates){
+            j["teammates"].push_back(player->serialize());
+        }
+
+        j["factories"] = nlohmann::json::array();
+        for (Factory* factory : factories){
+            j["factories"].push_back(factory->serialize());
+        }
+        return j;
+    }
+
+    void Team::deserialize(const nlohmann::json& j, Map2D* map, Radar2D* radar){
+        for (auto player_json : j.at("teammates")){
+            Player* player = PlayerFactory::create(player_json.at("type"));
+            if (player){
+                player->deserialize(player_json, map);
+                teammates.push_back(player);
+            }
+        }
+
+        for (auto factory_json : j.at("factories")){
+            Factory* factory = new Factory(radar);
+            factory->deserialize(factory_json, map);
+            factories.push_back(factory);
+        }
     }
 }

@@ -1,6 +1,5 @@
 #include <iostream>
 #include <nlohmann/json.hpp>
-#include "src/Units/Robot.h"
 #include "src/Level/Level.h"
 #include "src/Loggers/Logger.h"
 #include "src/Loggers/FileLogger.h"
@@ -8,28 +7,22 @@
 #include "src/GameManager/GameManager.h"
 #include "src/Units/Abilities/MoveAbility.h"
 #include "src/Level/Map/OverloadEffect.h"
+#include "src/Visualisation/RenderMap.h"
 
 int main(){
-    Game::Map2D* map = new Game::Map2D();
-    map->init(Game::DECART, {3, 3}, true);
+    Utils::Renderer* r = new Utils::Renderer();
+    Game::Level* level = new Game::Level();
+    level->init(nullptr, r);
+    level->render();
+
+    nlohmann::json j = level->serialize();
+
+    Game::Level* new_level = new Game::Level();
+    new_level->init(nullptr, r);
+    new_level->deserialize(j);
+    new_level->render();
+
     
-    Game::Robot* r = new Game::Robot();
-    r->init(0, 1, 2, 3, map->get_cell(0, 1), Game::HUMAN, 4, {new Game::MoveAbility});
-    r->add_effect(new Game::OverloadEffect);
-
-    nlohmann::json j = r->serialize();
-    std::cout << j.dump(2) << std::endl;
-
-    delete map;
-    map = new Game::Map2D();
-    map->init(Game::DECART, {3, 3}, true);
-
-    Game::Robot* new_r = new Game::Robot();
-    new_r->deserialize(j, map);
-
-    std::cout << "Unit on cell(1, 0) matches"
-                << (map->get_cell(0, 1)->get_unit() == new_r ? "YES" : "NO") << std::endl;
-
     return 0;
 
     Game::GameManager* game = new Game::GameManager;

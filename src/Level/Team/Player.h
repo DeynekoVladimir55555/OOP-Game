@@ -1,6 +1,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 #include <vector>
+#include <nlohmann/json_fwd.hpp>
 #include "../../Loggers/Logger.h"
 #include "../Map/Cell2D.h"
 #include "Factory.h"
@@ -15,6 +16,7 @@ namespace Game{
         Utils::Logger* logger;
 
         void init(int team_id, int visible_distance, Utils::Logger* lg, PlayerType type);
+        void deserialize(const nlohmann::json& j);
 
     public:
         Player();
@@ -26,6 +28,8 @@ namespace Game{
         
         virtual bool make_turn() = 0;
         virtual bool make_factory_turn(const std::vector<Factory*>& factories) = 0;
+        virtual nlohmann::json serialize() const;
+        virtual void deserialize(const nlohmann::json& j, Map2D* map) = 0;
     };
 }
 #endif

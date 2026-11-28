@@ -1,7 +1,7 @@
 #ifndef HUMAN_H
 #define HUMAN_H
 #include "Player.h"
-#include "../../GameManager//IOSystem/InputSystem.h"
+#include "../../GameManager/IOSystem/InputSystem.h"
 #include "../../Units/Robot.h"
 #include "../../Visualisation/RenderMap.h"
 
@@ -11,12 +11,9 @@ namespace Game{
         Radar2D* radar;
         bool is_dead;
         InputSystem input;
-        std::vector<CommandId> abils;
-        std::vector<int> lvls;
         Utils::Renderer* renderer;
 
         bool add_abil();
-        int abil_index(CommandId abil);
         bool execute_ability(const std::string name, const AbilityArgs& args);
         public:
             Human();
@@ -29,6 +26,9 @@ namespace Game{
             bool make_factory_turn(const std::vector<Factory*>& factories) override;
             std::vector<Robot*> get_units() const override;
             void set_renderer(Utils::Renderer* renderer);
+
+            nlohmann::json serialize() const override;
+            void deserialize(const nlohmann::json& j, Map2D* map) override;
     };
 }
 #endif

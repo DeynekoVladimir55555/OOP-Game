@@ -30,6 +30,9 @@ namespace Game{
         bool make_factory_turn(const std::vector<Factory*>& factories) override;
         std::vector<Robot*> get_units() const override;
         void end_turn();
+
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j, Map2D* map) override;
     };
 }
 #endif

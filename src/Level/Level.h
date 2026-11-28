@@ -21,5 +21,8 @@ namespace Game{
         void start();
         void set_map(Map2D* map);
         void render();
+
+        nlohmann::json serialize() const;
+        void deserialize(const nlohmann::json& j);
     };
 }

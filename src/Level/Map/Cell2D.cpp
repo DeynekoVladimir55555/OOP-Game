@@ -20,7 +20,7 @@ namespace Game{
         this->left_cell = nullptr;
         this->status = FREE;
         this->passability = 2;
-        this->visibility = INVISIBLE;
+        this->visibility = VISIBLE;
     }
 
     void Cell2D::set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left){
@@ -132,9 +132,7 @@ namespace Game{
         j["effects"] = nlohmann::json::array();
         for (const IEffect* effect : effects){
             if (effect){
-                j["effects"].push_back({
-                    {"name", effect->get_name()}
-                });
+                j["effects"].push_back(effect->serialize());
             }
         }
         return j;
