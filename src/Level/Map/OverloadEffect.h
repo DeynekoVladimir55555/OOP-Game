@@ -4,6 +4,7 @@
 
 namespace Game{
     static const bool BASE_ACTIVE = true;
+    static const std::string OVERLOAD_EFFECT_NAME = "overload";
 
     class OverloadEffect : public IEffect{
         static const std::string NAME;

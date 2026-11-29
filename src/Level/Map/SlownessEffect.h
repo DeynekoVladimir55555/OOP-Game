@@ -4,6 +4,7 @@
 
 namespace Game{
     static const int SLOWNESS_DURATION = 2;
+    static const std::string SLOWNESS_EFFECT_NAME = "slow";
 
     class SlownessEffect : public IEffect{
         static const std::string NAME;

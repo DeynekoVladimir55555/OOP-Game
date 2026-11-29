@@ -5,14 +5,14 @@
 #include "Cell2D.h"
 
 namespace Game{
-    const std::string OverloadEffect::NAME = "overload";
+    const std::string OverloadEffect::NAME = OVERLOAD_EFFECT_NAME;
 
     std::string OverloadEffect::get_name() const{
         return NAME;
     }
 
     bool OverloadEffect::apply(Robot* unit){
-        IEffect* overload = unit->find_effect("overload");
+        IEffect* overload = unit->find_effect(OVERLOAD_EFFECT_NAME);
         if (!overload){
             unit->add_effect(new OverloadEffect);
         }

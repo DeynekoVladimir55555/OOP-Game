@@ -10,7 +10,10 @@ namespace Game{
 
     static const std::string FILE_LEVEL_PROVIDER_NAME = "file_provider";
     const std::vector<std::string> LEVELS = {
-        "test"
+        "test",
+        "lvl1",
+        "lvl2",
+        "lvl3"
     };
 
     class FileLevelProvider : public ILevelProvider{

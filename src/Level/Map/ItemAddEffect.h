@@ -6,6 +6,8 @@
 
 namespace Game{
     static const std::string BASE_ITEM = "heal";
+    static const std::string ADD_ITEM_EFFECT_NAME = "additem";
+    static const int ITEM_VALUE = 10;
 
     class ItemAddEffect : public IEffect{
         static const std::string NAME;

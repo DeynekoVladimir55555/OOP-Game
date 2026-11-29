@@ -4,6 +4,7 @@
 
 namespace Game{
     static const int BASE_DURABILITY = 100;
+    static const std::string SHIELD_EFFECT_NAME = "shield";
 
     class ShieldEffect : public IEffect{
         static const std::string NAME;

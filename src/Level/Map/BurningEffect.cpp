@@ -5,7 +5,7 @@
 #include "Cell2D.h"
 
 namespace Game{
-    const std::string BurningEffect::NAME = "burn";
+    const std::string BurningEffect::NAME = BURNING_EFFECT_NAME;
 
     std::string BurningEffect::get_name() const{
         return NAME;

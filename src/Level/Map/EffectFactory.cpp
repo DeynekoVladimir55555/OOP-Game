@@ -11,11 +11,11 @@
 namespace Game{
     IEffect* EffectFactory::create(const std::string& name){
         static const std::unordered_map<std::string, std::function<IEffect*()>> effects = {
-            {"slow", &create_instance<SlownessEffect>},
-            {"additem", &create_instance<ItemAddEffect>},
-            {"shield", &create_instance<ShieldEffect>},
-            {"burn", &create_instance<BurningEffect>},
-            {"overload", &create_instance<OverloadEffect>}
+            {SLOWNESS_EFFECT_NAME, &create_instance<SlownessEffect>},
+            {ADD_ITEM_EFFECT_NAME, &create_instance<ItemAddEffect>},
+            {SHIELD_EFFECT_NAME, &create_instance<ShieldEffect>},
+            {BURNING_EFFECT_NAME, &create_instance<BurningEffect>},
+            {OVERLOAD_EFFECT_NAME, &create_instance<OverloadEffect>}
         };
 
         auto it = effects.find(name);

@@ -5,7 +5,7 @@
 #include "Cell2D.h"
 
 namespace Game{
-    const std::string SlownessEffect::NAME = "slow";
+    const std::string SlownessEffect::NAME = SLOWNESS_EFFECT_NAME;
 
     std::string SlownessEffect::get_name() const{
         return NAME;
@@ -14,7 +14,7 @@ namespace Game{
     bool SlownessEffect::apply(Robot* unit){
         Position2D pos = unit->get_cell()->get_position();
         out.print_msg({"Slowness pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1)}, "");
-        IEffect* effect = unit->find_effect("slow");
+        IEffect* effect = unit->find_effect(SLOWNESS_EFFECT_NAME);
         if (effect){
             return effect->stack(duration);
         }

@@ -5,7 +5,7 @@
 #include "Cell2D.h"
 
 namespace Game{
-    const std::string ShieldEffect::NAME = "shield";
+    const std::string ShieldEffect::NAME = SHIELD_EFFECT_NAME;
 
     std::string ShieldEffect::get_name() const{
         return NAME;
@@ -14,7 +14,7 @@ namespace Game{
     bool ShieldEffect::apply(Robot* unit){
         Position2D pos = unit->get_cell()->get_position();
         out.print_msg({"Shield pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1), "\n"}, "");
-        IEffect* shield = unit->find_effect("shield");
+        IEffect* shield = unit->find_effect(SHIELD_EFFECT_NAME);
         if (shield){
             return stack(BASE_DURABILITY);
         }

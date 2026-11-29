@@ -4,7 +4,7 @@
 #include "../../Units/Robot.h"
 
 namespace Game{
-    const std::string ItemAddEffect::NAME = "additem";
+    const std::string ItemAddEffect::NAME = ADD_ITEM_EFFECT_NAME;
 
     std::string ItemAddEffect::get_name() const{
         return NAME;
@@ -19,7 +19,7 @@ namespace Game{
     }
 
     InventoryItem* ItemAddEffect::create_item() const{
-        return new InventoryItem(item, 10);
+        return new InventoryItem(item, ITEM_VALUE);
     }
 
     int ItemAddEffect::stack(int stack_value){
