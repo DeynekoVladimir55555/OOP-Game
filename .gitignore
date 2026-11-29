@@ -73,3 +73,7 @@ Testing/
 
 # patch file
 *.patch
+
+# user saves
+saves/*
+!saves/test.json

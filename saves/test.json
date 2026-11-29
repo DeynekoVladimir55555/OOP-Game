@@ -1,0 +1,412 @@
+{
+    "level": {
+        "map": {
+            "MapSize": {
+                "cols": 5,
+                "lines": 5
+            },
+            "cells": [
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "BLOCKED",
+                    "visibility": "VISIBLE",
+                    "x": 0,
+                    "y": 0
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "OCCUPATED",
+                    "visibility": "VISIBLE",
+                    "x": 1,
+                    "y": 0
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 2,
+                    "y": 0
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 3,
+                    "y": 0
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 0,
+                    "y": 1
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "OCCUPATED",
+                    "visibility": "VISIBLE",
+                    "x": 2,
+                    "y": 1
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 3,
+                    "y": 1
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 4,
+                    "y": 1
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 0,
+                    "y": 2
+                },
+                {
+                    "effects": [
+                        {
+                            "damage": 1,
+                            "duration": 5,
+                            "name": "burn"
+                        }
+                    ],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 1,
+                    "y": 2
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "BLOCKED",
+                    "visibility": "VISIBLE",
+                    "x": 2,
+                    "y": 2
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 3,
+                    "y": 2
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 4,
+                    "y": 2
+                },
+                {
+                    "effects": [
+                        {
+                            "durability": 5,
+                            "name": "shield"
+                        }
+                    ],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 0,
+                    "y": 3
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "OCCUPATED",
+                    "visibility": "VISIBLE",
+                    "x": 1,
+                    "y": 3
+                },
+                {
+                    "effects": [
+                        {
+                            "active": true,
+                            "name": "overload"
+                        }
+                    ],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 2,
+                    "y": 3
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "BUILDING",
+                    "visibility": "VISIBLE",
+                    "x": 3,
+                    "y": 3
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "BUILDING",
+                    "visibility": "VISIBLE",
+                    "x": 4,
+                    "y": 3
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 0,
+                    "y": 4
+                },
+                {
+                    "effects": [
+                        {
+                            "duration": 2,
+                            "name": "slow"
+                        }
+                    ],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 1,
+                    "y": 4
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "FREE",
+                    "visibility": "VISIBLE",
+                    "x": 2,
+                    "y": 4
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "BUILDING",
+                    "visibility": "VISIBLE",
+                    "x": 3,
+                    "y": 4
+                },
+                {
+                    "effects": [],
+                    "passability": 2,
+                    "status": "BUILDING",
+                    "visibility": "VISIBLE",
+                    "x": 4,
+                    "y": 4
+                }
+            ]
+        },
+        "teams": [
+            {
+                "factories": [],
+                "id": 3,
+                "teammates": [
+                    {
+                        "dead": false,
+                        "team_id": 0,
+                        "type": "HUMAN",
+                        "unit": {
+                            "abilities": [
+                                {
+                                    "level": 0,
+                                    "name": "move"
+                                },
+                                {
+                                    "level": 0,
+                                    "name": "hit"
+                                },
+                                {
+                                    "items": [
+                                        {
+                                            "name": "heal",
+                                            "value": 10
+                                        }
+                                    ],
+                                    "level": 0,
+                                    "name": "inventory"
+                                },
+                                {
+                                    "level": 1,
+                                    "name": "heal"
+                                }
+                            ],
+                            "attack": 3,
+                            "damage_buff": 0,
+                            "duration": 0,
+                            "effects": [],
+                            "energy": 100,
+                            "exp": 0,
+                            "hp": 10,
+                            "level": 1,
+                            "level_up_exp": 100,
+                            "max_energy": 100,
+                            "max_hp": 10,
+                            "speed": 2,
+                            "team_id": 0,
+                            "type": "HUMAN",
+                            "x": 1,
+                            "y": 3
+                        },
+                        "visible_distance": 5
+                    }
+                ]
+            },
+            {
+                "factories": [
+                    {
+                        "active_turn": 3,
+                        "cell": {
+                            "x": 3,
+                            "y": 3
+                        },
+                        "team_id": 1,
+                        "turn_count": 0,
+                        "unit": {
+                            "abilities": [],
+                            "attack": 2,
+                            "damage_buff": 0,
+                            "duration": 0,
+                            "effects": [],
+                            "energy": 10,
+                            "exp": 0,
+                            "hp": 1,
+                            "level": 1,
+                            "level_up_exp": 100,
+                            "max_energy": 10,
+                            "max_hp": 1,
+                            "speed": 2,
+                            "team_id": 2,
+                            "type": "AI",
+                            "x": -1,
+                            "y": -1
+                        }
+                    }
+                ],
+                "id": 4,
+                "teammates": [
+                    {
+                        "team_id": 1,
+                        "type": "AI",
+                        "units": [
+                            {
+                                "abilities": [
+                                    {
+                                        "level": 0,
+                                        "name": "move"
+                                    },
+                                    {
+                                        "level": 0,
+                                        "name": "hit"
+                                    },
+                                    {
+                                        "level": 0,
+                                        "name": "help"
+                                    },
+                                    {
+                                        "level": 1,
+                                        "name": "heal"
+                                    }
+                                ],
+                                "attack": 0,
+                                "damage_buff": 0,
+                                "duration": 0,
+                                "effects": [],
+                                "energy": 100,
+                                "exp": 0,
+                                "hp": 5,
+                                "level": 1,
+                                "level_up_exp": 100,
+                                "max_energy": 100,
+                                "max_hp": 5,
+                                "speed": 5,
+                                "team_id": 1,
+                                "type": "AI",
+                                "x": 1,
+                                "y": 0
+                            },
+                            {
+                                "abilities": [
+                                    {
+                                        "level": 0,
+                                        "name": "move"
+                                    },
+                                    {
+                                        "level": 0,
+                                        "name": "hit"
+                                    },
+                                    {
+                                        "level": 0,
+                                        "name": "help"
+                                    },
+                                    {
+                                        "level": 1,
+                                        "name": "tp"
+                                    }
+                                ],
+                                "attack": 0,
+                                "damage_buff": 0,
+                                "duration": 0,
+                                "effects": [],
+                                "energy": 100,
+                                "exp": 0,
+                                "hp": 5,
+                                "level": 1,
+                                "level_up_exp": 100,
+                                "max_energy": 100,
+                                "max_hp": 5,
+                                "speed": 5,
+                                "team_id": 1,
+                                "type": "AI",
+                                "x": 2,
+                                "y": 1
+                            }
+                        ],
+                        "visible_distance": 0
+                    }
+                ]
+            }
+        ]
+    },
+    "main_team": -1287650992,
+    "provider": {
+        "level_index": 0,
+        "levels": [
+            "test"
+        ],
+        "name": "file_provider"
+    },
+    "status": 3
+}
