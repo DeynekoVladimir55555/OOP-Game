@@ -19,8 +19,8 @@ namespace Game{
         this->down_cell = nullptr;
         this->left_cell = nullptr;
         this->status = FREE;
-        this->passability = 2;
-        this->visibility = VISIBLE;
+        this->passability = 1;
+        this->visibility = BASE_VISIBLE_STATUS;
     }
 
     void Cell2D::set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left){
@@ -107,6 +107,12 @@ namespace Game{
 
     void Cell2D::add_effect(IEffect* effect){
         effects.push_back(effect);
+    }
+
+    void Cell2D::set_passability(int value){
+        if (value > 0){
+            passability = value;
+        }
     }
 
     NLOHMANN_JSON_SERIALIZE_ENUM(CellStatus, {
