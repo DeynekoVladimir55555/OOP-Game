@@ -17,7 +17,7 @@ namespace Game{
 
     Level* FileLevelProvider::next_level(Team* player){
         Level* level = new Level;
-        level->init(nullptr, new Utils::Renderer);
+        level->init(new Utils::Renderer);
         return level;
     }
 

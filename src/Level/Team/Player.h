@@ -15,7 +15,7 @@ namespace Game{
         PlayerType type;
         Utils::Logger* logger;
 
-        void init(int team_id, int visible_distance, Utils::Logger* lg, PlayerType type);
+        void init(int team_id, int visible_distance, PlayerType type);
         void deserialize(const nlohmann::json& j);
 
     public:

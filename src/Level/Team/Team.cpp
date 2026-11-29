@@ -11,9 +11,8 @@ namespace Game{
         this->fog = new FogManager();
     }
 
-    void Team::init(Utils::Logger* lg, Map2D* map){
+    void Team::init(Map2D* map){
         id = ++max_id;
-        this->logger = lg;
         this->fog->init(map);
     }
 
@@ -45,6 +44,10 @@ namespace Game{
 
     int Team::get_id() const{
         return id;
+    }
+
+    Player* Team::get_player(int index){
+        return teammates[index];
     }
 
     nlohmann::json Team::serialize() const{

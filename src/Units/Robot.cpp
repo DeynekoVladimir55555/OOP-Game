@@ -32,10 +32,10 @@ namespace Game{
         this->abilities = abilities;
         this->speed = speed;
         this->type = type;
+        this->cell = cell;
         if (cell){
             cell->set_unit(this);
         }
-        this->cell = cell;
         this->team_id = team_id;
         set_max_hp(max_hp);
         set_max_energy(max_energy);

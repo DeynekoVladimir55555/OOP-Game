@@ -16,7 +16,14 @@ namespace Game{
         this->team_id = team_id;
         this->active_turn = turn;
         this->turn_count = 0;
-        this->unit_prototype = unit_prototype;
+        if (unit_prototype){
+            this->unit_prototype = unit_prototype;
+        }
+        else{
+            this->unit_prototype = new Robot;
+            this->unit_prototype->init(-1, 50, 20, 10, nullptr, AI, 10, {});
+        }
+        
 
         this->cells.push_back(cell);
         this->cells.push_back(cell->get_sibling(RIGHT));

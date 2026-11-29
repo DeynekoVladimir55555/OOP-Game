@@ -18,11 +18,12 @@ namespace Game{
         Level();
         ~Level();
 
-        void init(Utils::Logger* lg, Utils::Renderer* render);
+        void init(Utils::Renderer* render);
         void start();
         void set_map(Map2D* map);
         void render();
         Team* find_team(int id);
+        void add_team(Team* team);
 
         nlohmann::json serialize() const;
         void deserialize(const nlohmann::json& j);

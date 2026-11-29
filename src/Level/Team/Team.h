@@ -11,7 +11,6 @@ namespace Game{
     class Team{
         static int max_id;
         int id;
-        Utils::Logger* logger;
         FogManager* fog;
         std::vector<Player*> teammates;
         std::vector<Factory*> factories;
@@ -19,12 +18,14 @@ namespace Game{
     public:
         Team();
 
-        void init(Utils::Logger* lg, Map2D* map);
+        void init(Map2D* map);
         void add_player(Player* player);
         bool make_turn();
         void add_factory(Factory* factory);
         void refresh_fog();
         int get_id() const;
+
+        Player* get_player(int index);
 
         nlohmann::json serialize() const;
         void deserialize(const nlohmann::json& j, Map2D* map, Radar2D* radar);

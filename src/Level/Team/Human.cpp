@@ -23,10 +23,10 @@ namespace Game{
         delete unit;
     }
 
-    void Human::init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell, Radar2D* radar){
+    void Human::init(int team_id, int visible_distance,Cell2D* cell, Radar2D* radar){
         this->radar = radar;
         cell->set_visibility(VISIBLE);
-        Player::init(team_id, visible_distance, lg, HUMAN);
+        Player::init(team_id, visible_distance, HUMAN);
         is_dead = false;
         
         unit = new Robot();
@@ -35,7 +35,7 @@ namespace Game{
             new MoveAbility,
             new AttackAbility,
             inv};
-        unit->init(team_id, 10, 100, 3, cell, HUMAN, 2, abils);
+        unit->init(team_id, 100, 100, 20, cell, HUMAN, 3, abils);
         cell->set_status(OCCUPATED);
 
         //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("heal", 10)));

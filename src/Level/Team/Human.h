@@ -19,7 +19,7 @@ namespace Game{
             Human();
             ~Human();
 
-            void init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell, Radar2D* radar);
+            void init(int team_id, int visible_distance, Cell2D* cell, Radar2D* radar);
 
             PlayerType get_player_type() override;
             bool make_turn() override;

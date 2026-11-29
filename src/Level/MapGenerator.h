@@ -20,7 +20,7 @@ namespace Game{
     };
     static const int PLACE_ATTEMPTS = 3;
     static const float BASE_CHANCE = 0.25f;
-    static const float DIFFICULTY_COEFF = 0.15f;
+    static const float DIFFICULTY_COEFF = 0.35f;
     static const float MAX_CHANCE = 0.15f;
     static const float MIN_CHANCE = 0.02f;
 

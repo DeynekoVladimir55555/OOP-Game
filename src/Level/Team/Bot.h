@@ -22,7 +22,7 @@ namespace Game{
         Bot();
         ~Bot();
 
-        void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count, Radar2D* radar);
+        void init(int team_id, Cell2D** cells, int count, Radar2D* radar);
         void add_unit(Robot* robot);
 
         PlayerType get_player_type() override;

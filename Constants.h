@@ -64,7 +64,7 @@ namespace Game{
         LEFT,
         RIGHT
     };
-    inline const size_t MIN_MAP_SIZE = 15, MAX_MAP_SIZE = 50;
+    inline const int MIN_MAP_SIZE = 15, MAX_MAP_SIZE = 50;
     inline const size_t ENERGY_REGEN = 10;
 }
 #endif

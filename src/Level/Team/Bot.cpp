@@ -22,9 +22,9 @@ namespace Game{
         }
     }
 
-    void Bot::init(int team_id, Utils::Logger* lg, Cell2D** cells, int count, Radar2D* radar){
+    void Bot::init(int team_id, Cell2D** cells, int count, Radar2D* radar){
         this->radar = radar;
-        Player::init(team_id, 0, lg, AI);
+        Player::init(team_id, 0, AI);
 
         for (int i = 0; i < count; i++){
             Robot* unit = new Robot();
@@ -142,6 +142,16 @@ namespace Game{
     }
 
     void Bot::add_unit(Robot* robot){
+        robot->set_team(team_id);
+        robot->add_ability(new MoveAbility);
+        robot->add_ability(new AttackAbility);
+        robot->add_ability(new HelpAbility);
+        if (rand.get_float(0, 1) < 0.5f){
+            robot->add_ability(new TeleportAbility);
+        }
+        else{
+            robot->add_ability(new HealAbility);
+        }
         this->units.push_back(robot);
     }
 
