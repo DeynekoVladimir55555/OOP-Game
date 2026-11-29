@@ -13,17 +13,17 @@
 #include "src/GameManager/FileLevelProvider.h"
 
 int main(){
-    Utils::Renderer* r = new Utils::Renderer();
+    //Utils::Renderer* r = new Utils::Renderer();
     //Game::Level* level = new Game::Level();
     //level->init(nullptr, r);
 
-    Game::IGame* g = new Game::Game<Game::FileLevelProvider>;
+    //Game::IGame* g = new Game::Game<Game::FileLevelProvider>;
 
-    Game::save.save(g, "test2");
-    return 0;
+    //Game::save.save(g, "test2");
+    //return 0;
 
     Game::GameManager* game = new Game::GameManager;
-    game->runMainMenu();
+    game->run_main_menu();
 
 
 /*

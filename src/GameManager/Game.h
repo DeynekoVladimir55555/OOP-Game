@@ -10,6 +10,8 @@
 #include "../Level/Level.h"
 
 namespace Game{
+    static const int MAIN_TEAM_ID = 0;
+    static const int BASE_LEVEL_COUNT = -1;
     NLOHMANN_JSON_SERIALIZE_ENUM(GameStatus, {
             {PLAYING, "PLAYING"},
             {DEFEAT, "DEFEAT"},
@@ -24,17 +26,19 @@ namespace Game{
         static_assert(!std::is_abstract_v<T>,
             "T must not be a abstract class");
         
-        T* level_provider = new T();
+        T* level_provider;
         Team* main_team;
         Level* level;
         GameStatus status = PLAYING;
 
 
     public:
-        Game(){
+        void init(int level_count){
+            level_provider = new T(level_count);
             level = level_provider->next_level(main_team);
-            main_team = level->find_team(0);
+            main_team = level->find_team(MAIN_TEAM_ID);
         }
+
         void start_new() override{
             main_team = new Team;
             main_team->add_player(new Human);
@@ -59,7 +63,7 @@ namespace Game{
             level = new Level();
             level->deserialize(j.at("level"));
 
-            level_provider = new T();
+            level_provider = new T(BASE_LEVEL_COUNT);
             level_provider->deserialize(j.at("provider"));
 
             status = j.at("status");

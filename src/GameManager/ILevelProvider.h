@@ -1,6 +1,7 @@
 #ifndef I_LEVEL_PROVIDER_H
 #define I_LEVEL_PROVIDER_H
 #include <string>
+#include <nlohmann/json_fwd.hpp>
 
 namespace Game{
     class Level;
@@ -11,7 +12,6 @@ namespace Game{
         virtual ~ILevelProvider() = default;
         virtual std::string get_name() const = 0;
 
-        virtual void set_level_count(float count) = 0;
         virtual Level* next_level(Team* player) = 0;
         virtual bool has_next_level() = 0;
 

@@ -4,6 +4,7 @@
 #include "FileLevelProvider.h"
 #include "RandomLevelProvider.h"
 #include "Game.h"
+#include "GameFactory.h"
 
 namespace Game{
     InputSystem* in = new InputSystem;
@@ -33,7 +34,8 @@ namespace Game{
 
         case 1:
             clear_active_game();
-            active_game = new Game<FileLevelProvider>;
+            active_game = GameFactory::create(FILE_GAME_NAME);
+            active_game->init(-1);
             active_game->start_new();
         break;
         case 2:
@@ -59,7 +61,7 @@ namespace Game{
 
     }
 
-    void GameManager::runMainMenu(){
+    void GameManager::run_main_menu(){
         while (is_running){
             out.print_msg("\n=== MAIN MENU ===");
             if (active_game){

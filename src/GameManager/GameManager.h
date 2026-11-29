@@ -4,6 +4,9 @@
 
 namespace Game{
     class GameManager{
+        static const int RANDOM_LEVEL_COUNT = 5;
+        static const int ENDLESS_LEVEL_COUNT = -1;
+
         IGame* active_game;
         bool is_running;
         
@@ -14,7 +17,7 @@ namespace Game{
     public:
         GameManager():active_game(nullptr),is_running(true){}
 
-        void runMainMenu();
+        void run_main_menu();
 
     };
 }

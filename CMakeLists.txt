@@ -15,7 +15,8 @@ file(GLOB ROOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
 file(GLOB_RECURSE SRC_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
 # 2. Создаем исполняемый файл (теперь включая main.cpp)
-add_executable(MyProject ${ROOT_SRC} ${SRC_FILES})
+add_executable(MyProject ${ROOT_SRC} ${SRC_FILES}
+    src/GameManager/GameFactory.cpp)
 
 # 3. Указываем пути к заголовочным файлам, чтобы работал #include
 target_include_directories(MyProject PRIVATE 

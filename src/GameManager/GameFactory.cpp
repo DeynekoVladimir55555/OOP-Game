@@ -1,0 +1,21 @@
+#include <unordered_map>
+#include <functional>
+#include "GameFactory.h"
+#include "FileLevelProvider.h"
+#include "RandomLevelProvider.h"
+
+namespace Game{
+    IGame* GameFactory::create(const std::string& name){
+        static const std::unordered_map<std::string, std::function<IGame*()>> games = {
+            {FILE_GAME_NAME, &create_instance<FileLevelProvider>},
+            {RANDOM_GAME_NAME, &create_instance<RandomLevelProvider>},
+            {ENDLESS_GAME_NAME, &create_instance<RandomLevelProvider>}
+        };
+
+        auto it = games.find(name);
+        if (it != games.end()){
+            return it->second();
+        }
+        return nullptr;
+    }
+}

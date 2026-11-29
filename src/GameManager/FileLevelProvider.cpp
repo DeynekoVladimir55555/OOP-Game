@@ -11,12 +11,6 @@ namespace Game{
         return NAME;
     }
 
-    void FileLevelProvider::set_level_count(float count){
-        if (count < levels.size()){
-            level_count = count;
-        }
-    }
-
     bool FileLevelProvider::has_next_level(){
         return level_index < level_count - 1;
     }
