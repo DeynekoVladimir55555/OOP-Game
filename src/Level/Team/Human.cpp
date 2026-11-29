@@ -35,7 +35,7 @@ namespace Game{
             new MoveAbility,
             new AttackAbility,
             inv};
-        unit->init(team_id, 100, 100, 20, cell, HUMAN, 3, abils);
+        unit->init(team_id, 20, 20, 2, cell, HUMAN, 3, abils);
         cell->set_status(OCCUPATED);
 
         //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("heal", 10)));

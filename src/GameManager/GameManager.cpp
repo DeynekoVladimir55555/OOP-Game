@@ -40,11 +40,15 @@ namespace Game{
         break;
         case 2:
             clear_active_game();
-            active_game = new Game<FileLevelProvider>;
+            active_game = GameFactory::create(RANDOM_GAME_NAME);
+            active_game->init(RANDOM_LEVEL_COUNT);
+            active_game->start_new();
         break;
         case 3:
             clear_active_game();
-            active_game = new Game<FileLevelProvider>;
+            active_game = GameFactory::create(ENDLESS_GAME_NAME);
+            active_game->init(-1);
+            active_game->start_new();
         break;
         default:
             out.print_msg("Incorrect mode");

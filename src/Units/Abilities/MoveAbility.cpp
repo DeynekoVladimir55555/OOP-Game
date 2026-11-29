@@ -18,6 +18,9 @@ namespace Game{
         ActionDirection direction = move_args->direction;
         if (direction == NONE){
             std::vector<Cell2D*> targets = move_args->radar->targets({ pos }, FREE);
+            if (targets.size() == 0){
+                return false;
+            }
             int index = 0; // random index
             direction = pos->get_direction(targets.at(index));
         }

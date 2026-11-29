@@ -39,6 +39,9 @@ namespace Game{
         int visible_distance = rand->get_index(MIN_VISIBLE_DISTANCE, MAX_VISIBLE_DISTANCE);
         std::vector<Cell2D*> cells = radar->far_targets(map->get_cell(0, 0), 0, map->get_size().lines, FREE);
         human->init(team_id, visible_distance, cells[rand->get_index(0, cells.size() - 1)], radar);
+        Utils::Renderer* r = new Utils::Renderer();
+        r->set_map(map);
+        human->set_renderer(r);
         return human;
     }
 
@@ -67,9 +70,9 @@ namespace Game{
         Robot* robot = new Robot();
         robot->init(
             0,
-            rand->get_index(difficulty, difficulty * 10),
-            rand->get_index(difficulty / 10, difficulty),
-            rand->get_index(difficulty / 100, difficulty),
+            rand->get_index(difficulty + 1, difficulty * 10 + 1),
+            rand->get_index(difficulty / 10 + 1, difficulty + 1),
+            rand->get_index(difficulty / 100 + 1, difficulty + 1),
             pos,
             AI,
             difficulty * 10,
@@ -108,7 +111,7 @@ namespace Game{
         std::vector<Team*> teams;
 
         int main_team = -1;
-        if (params.main_team){
+        if (params.main_team != nullptr){
             main_team = params.main_team->get_id();
             init_main_team(params.main_team, gen_map.map);
         }
@@ -123,7 +126,7 @@ namespace Game{
         }
 
         for (Factory* factory : create_factories(gen_map.map, gen_map.fabric_poses, params.difficulty, radar)){
-            teams[rand->get_index(1, teams.size() - 1)]->add_factory(factory);
+            teams[rand->get_index(1, params.teams - 1)]->add_factory(factory);
         }
 
         Level* level = new Level();

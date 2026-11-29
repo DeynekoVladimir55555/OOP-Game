@@ -54,6 +54,10 @@ namespace Game{
         std::cout << "Bot turn\n";
         bool action = false;
         for (Robot* unit : units){
+            if (unit->is_dead()){
+                continue;
+            }
+            
             use_ability(unit);
 
             IAbility* ability = unit->find_ability("hit");

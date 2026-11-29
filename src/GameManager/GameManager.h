@@ -3,6 +3,8 @@
 #include "IGame.h"
 
 namespace Game{
+    static const int RANDOM_LEveLS_COUNT = 3;
+
     class GameManager{
         static const int RANDOM_LEVEL_COUNT = 5;
         static const int ENDLESS_LEVEL_COUNT = -1;

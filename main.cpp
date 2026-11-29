@@ -11,16 +11,10 @@
 #include "src/GameManager/SaveManager.h"
 #include "src/GameManager/Game.h"
 #include "src/GameManager/FileLevelProvider.h"
+#include "src/Level/MapGenerator.h"
+#include "src/Level/LevelGenerator.h"
 
 int main(){
-    //Utils::Renderer* r = new Utils::Renderer();
-    //Game::Level* level = new Game::Level();
-    //level->init(nullptr, r);
-
-    //Game::IGame* g = new Game::Game<Game::FileLevelProvider>;
-
-    //Game::save.save(g, "test2");
-    //return 0;
 
     Game::GameManager* game = new Game::GameManager;
     game->run_main_menu();

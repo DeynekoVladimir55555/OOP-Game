@@ -21,6 +21,7 @@ namespace Game{
         static const std::string NAME;
         std::vector<std::string> levels;
         int level_index;
+        int main_team;
     public:
         FileLevelProvider(int level_count):levels(LEVELS),level_index(0),
                         level_count(level_count < 0 ? LEVELS.size() : level_count){}
@@ -30,6 +31,7 @@ namespace Game{
 
         Level* next_level(Team* player) override;
         bool has_next_level() override;
+        int get_main_team() const override;
         nlohmann::json serialize() const override;
         void deserialize(const nlohmann::json& j) override;
     };

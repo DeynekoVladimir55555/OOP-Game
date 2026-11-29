@@ -34,20 +34,18 @@ namespace Game{
 
     public:
         void init(int level_count){
+            main_team = nullptr;
             level_provider = new T(level_count);
-            level = level_provider->next_level(main_team);
-            main_team = level->find_team(MAIN_TEAM_ID);
         }
 
         void start_new() override{
-            main_team = new Team;
-            main_team->add_player(new Human);
             level = level_provider->next_level(main_team);
-            level->start();
+            main_team = level->find_team(level_provider->get_main_team());
+            //level->start();
         }
         
         GameStatus run() override{
-
+            level->start();
         }
 
         nlohmann::json serialize() const override{

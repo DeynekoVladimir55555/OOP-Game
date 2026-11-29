@@ -18,7 +18,12 @@ namespace Game{
     Level* FileLevelProvider::next_level(Team* player){
         Level* level = new Level;
         level->init(new Utils::Renderer);
+        main_team = 0;
         return level;
+    }
+
+    int FileLevelProvider::get_main_team() const{
+        return main_team;
     }
 
     nlohmann::json FileLevelProvider::serialize() const{

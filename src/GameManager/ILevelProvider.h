@@ -14,6 +14,7 @@ namespace Game{
 
         virtual Level* next_level(Team* player) = 0;
         virtual bool has_next_level() = 0;
+        virtual int get_main_team() const = 0;
 
         virtual nlohmann::json serialize() const = 0;
         virtual void deserialize(const nlohmann::json& j) = 0;
