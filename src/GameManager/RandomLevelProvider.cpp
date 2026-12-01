@@ -13,6 +13,8 @@ namespace Game{
             return nullptr;
         }
 
+        level_index++;
+
         static LevelGenerator gen = LevelGenerator();
         LevelData level = gen.generate_level({
             2,

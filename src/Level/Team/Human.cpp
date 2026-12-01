@@ -46,15 +46,15 @@ namespace Game{
         add_abil();
     }
 
-    bool Human::make_turn(){
+    GameStatus Human::make_turn(){
         //while (true){add_abil();}
 
         if (is_dead || unit->is_dead()){
-            return false;
+            return DEFEAT;
         }
 
         bool action = false;
-        renderer->render_map();
+        Utils::render.render_map();
         while (!action){
             CommandId com = input.read_command(unit->get_cell()->get_position());
             while (com != MOVE && com != ATTACK){
@@ -83,10 +83,13 @@ namespace Game{
                     }
                 }
                 else if (com == SKIP){
-                    return true;
+                    return PLAYING;
+                }
+                else if (com == EXIT){
+                    return EXITED;
                 }
                 
-                renderer->render_map();
+                Utils::render.render_map();
                 com = input.read_command(unit->get_cell()->get_position());
             }
 
@@ -102,7 +105,10 @@ namespace Game{
 
         unit->regen_energy(ENERGY_REGEN);
         unit->update_effects();
-        return action;
+        if (action){
+            return PLAYING;
+        }
+        return DEFEAT;
     }
 
     bool Human::make_factory_turn(const std::vector<Factory*>& factories){
@@ -166,10 +172,6 @@ namespace Game{
         }
         std::cout << "Could not run ability\n";
         return false;
-    }
-
-    void Human::set_renderer(Utils::Renderer* renderer){
-        this->renderer = renderer;
     }
 
     nlohmann::json Human::serialize() const{

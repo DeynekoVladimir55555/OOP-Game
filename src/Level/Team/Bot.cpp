@@ -50,7 +50,7 @@ namespace Game{
         }
     }
 
-    bool Bot::make_turn(){
+    GameStatus Bot::make_turn(){
         std::cout << "Bot turn\n";
         bool action = false;
         for (Robot* unit : units){
@@ -85,7 +85,10 @@ namespace Game{
             }
         }
         end_turn();
-        return action;
+        if (action){
+            return PLAYING;
+        }
+        return DEFEAT;
         
     }
 

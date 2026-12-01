@@ -17,7 +17,7 @@ namespace Game{
         SaveManager& operator=(const SaveManager&) = delete;
         static SaveManager& get_instance(std::string folder_path);
 
-        void save(const IGame* level, const std::string& file_name) const;
+        void save(const IGame* game, const std::string& file_name) const;
         IGame* load(const std::string& file_name) const;
     };
 

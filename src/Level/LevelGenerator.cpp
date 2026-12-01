@@ -39,9 +39,6 @@ namespace Game{
         int visible_distance = rand->get_index(MIN_VISIBLE_DISTANCE, MAX_VISIBLE_DISTANCE);
         std::vector<Cell2D*> cells = radar->far_targets(map->get_cell(0, 0), 0, map->get_size().lines, FREE);
         human->init(team_id, visible_distance, cells[rand->get_index(0, cells.size() - 1)], radar);
-        Utils::Renderer* r = new Utils::Renderer();
-        r->set_map(map);
-        human->set_renderer(r);
         return human;
     }
 
@@ -107,6 +104,7 @@ namespace Game{
         
         robot_count = get_robot_count(params.teams, size, params.difficulty);
         radar = new Radar2D(gen_map.map);
+        Utils::render.set_map(gen_map.map);
 
         std::vector<Team*> teams;
 
@@ -114,6 +112,7 @@ namespace Game{
         if (params.main_team != nullptr){
             main_team = params.main_team->get_id();
             init_main_team(params.main_team, gen_map.map);
+            teams.push_back(params.main_team);
         }
         else{
             teams.push_back(generate_team(gen_map.map, 1, 0, params.difficulty));
@@ -130,7 +129,7 @@ namespace Game{
         }
 
         Level* level = new Level();
-        level->init(new Utils::Renderer);
+        level->init();
         for (Team* team : teams){
             level->add_team(team);
         }
@@ -143,8 +142,10 @@ namespace Game{
         Player* player = team->get_player(0);
 
         for (Robot* unit : player->get_units()){
-            std::vector<Cell2D*> cells = radar->far_targets(map->get_cell(0, 0), 0, map->get_size().lines, FREE);
+            std::vector<Cell2D*> cells = radar->far_targets(map->get_cell(0, 0), 0, map->get_size().cols, FREE);
             unit->set_cell(cells[rand->get_index(0, cells.size() - 1)]);
         }
+
+        
     }
 }

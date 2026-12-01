@@ -59,8 +59,8 @@ namespace Game{
     }
 
     void BaseAbility::deserialize(const nlohmann::json& j){
-        name = j.value("name", "base");
-        level = j.value("level", 0);
+        name = j.at("name");
+        level = j.at("level");
         if (level > max_level){
             level = max_level;
         }

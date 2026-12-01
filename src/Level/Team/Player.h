@@ -26,7 +26,7 @@ namespace Game{
         int get_visible_distance() const;
         virtual std::vector<Robot*> get_units() const = 0;
         
-        virtual bool make_turn() = 0;
+        virtual GameStatus make_turn() = 0;
         virtual bool make_factory_turn(const std::vector<Factory*>& factories) = 0;
         virtual nlohmann::json serialize() const;
         virtual void deserialize(const nlohmann::json& j, Map2D* map) = 0;

@@ -11,7 +11,6 @@ namespace Game{
         Radar2D* radar;
         bool is_dead;
         InputSystem input;
-        Utils::Renderer* renderer;
 
         bool add_abil();
         bool execute_ability(const std::string name, const AbilityArgs& args);
@@ -22,10 +21,9 @@ namespace Game{
             void init(int team_id, int visible_distance, Cell2D* cell, Radar2D* radar);
 
             PlayerType get_player_type() override;
-            bool make_turn() override;
+            GameStatus make_turn() override;
             bool make_factory_turn(const std::vector<Factory*>& factories) override;
             std::vector<Robot*> get_units() const override;
-            void set_renderer(Utils::Renderer* renderer);
 
             nlohmann::json serialize() const override;
             void deserialize(const nlohmann::json& j, Map2D* map) override;

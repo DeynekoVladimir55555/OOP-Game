@@ -13,43 +13,54 @@ namespace Game{
 
     Level::~Level(){}
 
-    void Level::init(Utils::Renderer* rd){
-        renderer = rd;
-        renderer->set_map(map);
+    void Level::init(){
+        losers = 0;
+        active_team = 0;
     }
 
-    void Level::start(){
-        int losers;
+    GameStatus Level::start(){
         do {
+            losers = 0;
             //render();
             for (Team* team : this->teams){
                 team->refresh_fog();
             }
             
-            losers = 0;
-            for (int i = 0; i < teams.size(); i++){
-                losers += teams[i]->make_turn() ? 0 : 1;
+            for (int i = active_team; i < teams.size(); i++){
+                GameStatus status = teams[i]->make_turn();
+                switch (status){
+                case EXITED:
+                    active_team = i;
+                    return EXITED;
+                break;
+
+                case DEFEAT:
+                    losers += 1;
+                break;
+
+                default:
+                    break;
+                }
             }
+
             map->reset_visibility();
+            active_team = 0;
         }
-        while (teams.size() - losers > 1);
-        return;
+        while ((teams.size() - losers) > 1);
+        return ENDED;
+    }
+
+    void Level::update_map(){
+        if (map){
+            Utils::render.set_map(map);
+        }
     }
 
     void Level::set_map(Map2D* map){
         if (map){
             this->map = map;
-            renderer->set_map(map);
-            return;
+            update_map();
         }
-        this->map = new Map2D();
-        this->map->init(DECART, MapSize2D{5, 5}, true);
-        
-        renderer->set_map(map);
-    }
-
-    void Level::render(){
-        renderer->render_map();
     }
 
     Team* Level::find_team(int id){
@@ -70,6 +81,8 @@ namespace Game{
     nlohmann::json Level::serialize() const{
         nlohmann::json j;
         j["map"] = map->serialize();
+        j["active_team"] = active_team;
+        j["losers"] = losers;
 
         j["teams"] = nlohmann::json::array();
         for (Team* team : teams){
@@ -81,6 +94,8 @@ namespace Game{
     void Level::deserialize(const nlohmann::json& j){
         map = new Map2D();
         map->deserialize(j.at("map"));
+        active_team = j.at("active_team");
+        losers = j.at("losers");
 
         Radar2D* radar = new Radar2D(map);
         for (auto team_json : j.at("teams")){

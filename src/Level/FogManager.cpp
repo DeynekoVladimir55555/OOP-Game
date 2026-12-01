@@ -27,7 +27,8 @@ namespace Game{
 
         for (int i = 0; i < this->size.lines; i++){
             for (int j = 0; j < this->size.cols; j++){
-                this->cells[i][j] = FogCell{false, map->get_cell(i, j)};
+                //this->cells[i][j] = FogCell{false, map->get_cell(i, j)};
+                this->cells[i][j] = FogCell{map->get_cell(i, j)};
             }
         }
     }
@@ -57,7 +58,7 @@ namespace Game{
                 else{
                     this->cells[i][j].cell->set_visibility(VISIBLE);
                 }
-                this->cells[i][j].visible = true;
+                //this->cells[i][j].visible = true;
             }
         }
     }

@@ -31,21 +31,50 @@ namespace Game{
         Level* level;
         GameStatus status = PLAYING;
 
-
     public:
         void init(int level_count){
             main_team = nullptr;
             level_provider = new T(level_count);
         }
 
-        void start_new() override{
-            level = level_provider->next_level(main_team);
-            main_team = level->find_team(level_provider->get_main_team());
-            //level->start();
+        Level* get_level() const override{
+            return level;
+        }
+
+        bool start_new() override{
+            Level* new_level = level_provider->next_level(main_team);
+            if (new_level){
+                level = new_level;
+                main_team = level->find_team(level_provider->get_main_team());
+                return true;
+            }
+
+            return false;
         }
         
         GameStatus run() override{
-            level->start();
+            GameStatus status = EXITED;
+            do{
+                status = level->start();
+
+                if (main_team->is_dead()){
+                    return DEFEAT;
+                }
+
+                if (status == ENDED){
+                    if (level_provider->has_next_level()){
+                        if (!start_new()){
+                            return ERROR;
+                        };
+                        continue;
+                    }
+
+                return VICTORY;
+                }
+            }
+            while (status != EXITED);
+
+            return EXITED;
         }
 
         nlohmann::json serialize() const override{

@@ -308,9 +308,9 @@ namespace Game{
         team_id = j.at("team_id");
         type = j.at("type");
         max_hp = j.at("max_hp");
-        set_hp(j.at("team_id"));
+        set_hp(max_hp);
         max_energy = j.at("max_energy");
-        set_energy(j.at("team_id"));
+        set_energy(max_energy);
         attack = j.at("attack");
         speed = j.at("speed");
         exp = j.at("exp");

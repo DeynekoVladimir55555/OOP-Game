@@ -15,7 +15,7 @@ namespace Game{
     IAbility* AbilityFactory::create(const std::string& name){
         static const std::unordered_map<std::string, std::function<IAbility*()>> abilities = {
             {"move", &create_instance<MoveAbility>},
-            {"attack", &create_instance<AttackAbility>},
+            {"hit", &create_instance<AttackAbility>},
             {"farhit", &create_instance<FarAttackAbility>},
             {"heal", &create_instance<HealAbility>},
             {"help", &create_instance<HelpAbility>},

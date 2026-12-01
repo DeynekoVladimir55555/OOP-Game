@@ -55,7 +55,9 @@ namespace Game{
         PLAYING,
         VICTORY,
         DEFEAT,
-        EXITED
+        EXITED,
+        ENDED,
+        ERROR
     };
 
     inline const std::vector<ActionDirection> DIRECTIONS_2D = {

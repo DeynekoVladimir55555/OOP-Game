@@ -27,9 +27,9 @@ namespace Game{
     static const int PLAYER_TEAM_BOT_COUNT = 0;
     static const int TEAM_BOT_COUNT = 1;
     static const int MAX_FABRICS_COUNT = 1;
-    static const float BASE_CHANCE_ROBOT = 0.2f;
-    static const float MAX_CHANCE_ROBOT = 0.4f;
-    static const float DIFFICULTY_ROBOT_CHANCE = 0.02f;
+    static const float BASE_CHANCE_ROBOT = 0;//0.2f;
+    static const float MAX_CHANCE_ROBOT = 0;//0.4f;
+    static const float DIFFICULTY_ROBOT_CHANCE = 0;//0.02f;
     static const int MIN_VISIBLE_DISTANCE = 2;
     static const int MAX_VISIBLE_DISTANCE = 4;
     static const int SPAWN_ATTEMPTS = 10;

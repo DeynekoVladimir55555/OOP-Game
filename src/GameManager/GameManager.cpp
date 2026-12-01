@@ -5,6 +5,7 @@
 #include "RandomLevelProvider.h"
 #include "Game.h"
 #include "GameFactory.h"
+#include "SaveManager.h"
 
 namespace Game{
     InputSystem* in = new InputSystem;
@@ -54,15 +55,69 @@ namespace Game{
             out.print_msg("Incorrect mode");
             return;
         }
-        active_game->run();
+        handle_game_result(active_game->run());
     }
 
     void GameManager::load_game(){
-        
+        out.print_msg("Enter save name:");
+        std::string name = InputSystem::read_line();
+        //check
+
+        try{
+            IGame* new_game = save.load(name);
+            if (new_game){
+                clear_active_game();
+                active_game = new_game;
+            }
+            handle_game_result(active_game->run());
+        }
+        catch (const std::exception& e){
+            out.print_msg("Load error ocurred");
+        }
+    }
+
+    void GameManager::save_game(){
+        if (!active_game){
+            out.print_msg("No game, nothing to save");
+        }
+        out.print_msg("Enter save name:");
+        std::string name = InputSystem::read_line();
+        // check
+
+        try{
+            save.save(active_game, name);
+        }
+        catch (const std::exception& e){
+
+        }
     }
 
     void GameManager::handle_game_result(GameStatus result){
+        switch (result){
+            case EXITED:
+            break;
 
+            case VICTORY:
+                out.print_msg("=== Game Won ===");
+                clear_active_game();
+            break;
+
+            case DEFEAT:
+                out.print_msg("=== Game Lose ===");
+                clear_active_game();
+            break;
+
+            case ENDED:
+            break;
+
+            case ERROR:
+                out.print_msg("Error: cannot load game");
+            break;
+
+            default:
+                throw std::logic_error("Incerrect game status");
+            break;
+        }
     }
 
     void GameManager::run_main_menu(){
@@ -73,7 +128,8 @@ namespace Game{
             }
             out.print_msg({
                 "2. New Game",
-                "3. Load",
+                "3. Save",
+                "4. Load",
                 "0. Exit"
             }, "\n");
 
@@ -94,11 +150,14 @@ namespace Game{
                 start_new_game();
             break;
             case 3:
+                save_game();
+            break;
+            case 4:
                 load_game();
             break;
             default:
             out.print_msg("Not a operation");
-                break;
+            break;
             }
         }
     }

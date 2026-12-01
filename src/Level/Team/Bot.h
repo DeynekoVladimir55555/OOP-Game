@@ -26,7 +26,7 @@ namespace Game{
         void add_unit(Robot* robot);
 
         PlayerType get_player_type() override;
-        bool make_turn() override;
+        GameStatus make_turn() override;
         bool make_factory_turn(const std::vector<Factory*>& factories) override;
         std::vector<Robot*> get_units() const override;
         void end_turn();

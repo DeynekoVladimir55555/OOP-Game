@@ -1,8 +1,10 @@
 #include <nlohmann/json.hpp>
 #include "FileLevelProvider.h"
+#include "SaveManager.h"
 #include "../Level/Level.h"
 #include "../Level/Team/Team.h"
 #include "../Visualisation/RenderMap.h"
+#include "IGame.h"
 
 namespace Game{
     const std::string FileLevelProvider::NAME = FILE_LEVEL_PROVIDER_NAME;
@@ -16,10 +18,15 @@ namespace Game{
     }
 
     Level* FileLevelProvider::next_level(Team* player){
-        Level* level = new Level;
-        level->init(new Utils::Renderer);
+        IGame* game = save.load(levels[level_index]);
+        if (!game){
+            return nullptr;
+        }
+        level_index++;
+        game->get_level()->update_map();
         main_team = 0;
-        return level;
+
+        return game->get_level();
     }
 
     int FileLevelProvider::get_main_team() const{

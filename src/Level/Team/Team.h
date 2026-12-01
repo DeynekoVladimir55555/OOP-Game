@@ -11,6 +11,9 @@ namespace Game{
     class Team{
         static int max_id;
         int id;
+        int active_player;
+        bool dead;
+        GameStatus turn;
         FogManager* fog;
         std::vector<Player*> teammates;
         std::vector<Factory*> factories;
@@ -20,10 +23,11 @@ namespace Game{
 
         void init(Map2D* map);
         void add_player(Player* player);
-        bool make_turn();
+        GameStatus make_turn();
         void add_factory(Factory* factory);
         void refresh_fog();
         int get_id() const;
+        bool is_dead() const;
 
         Player* get_player(int index);
 

@@ -12,6 +12,9 @@ namespace Game{
     }
 
     void Team::init(Map2D* map){
+        dead = false;
+        active_player = 0;
+        turn = DEFEAT;
         id = ++max_id;
         this->fog->init(map);
     }
@@ -20,18 +23,33 @@ namespace Game{
         this->teammates.push_back(player);
     }
     
-    bool Team::make_turn(){
-        bool turn = false;
-        for (Player* elem : teammates){
-            turn |= elem->make_turn();
+    GameStatus Team::make_turn(){
+        for (int i = active_player; i < teammates.size(); i++){
+            GameStatus status = teammates[i]->make_turn();
+            switch (status){
+                case EXITED:
+                    active_player = i;
+                    return EXITED;
+                break;
+
+                case PLAYING:
+                    turn = PLAYING;
+                break;
+            }
         }
         //this->fog->refresh(this->teammates);
-        if (turn){
+        if (turn == PLAYING){
             for (Player* player : teammates){
                 player->make_factory_turn(factories);
             }
         }
-        return turn;
+        active_player = 0;
+        GameStatus result = turn;
+        if (turn == DEFEAT){
+            dead = true;
+        }
+        turn = DEFEAT;
+        return result;
     }
 
     void Team::refresh_fog(){
@@ -46,6 +64,10 @@ namespace Game{
         return id;
     }
 
+    bool Team::is_dead() const{
+        return dead;
+    }
+
     Player* Team::get_player(int index){
         return teammates[index];
     }
@@ -53,6 +75,8 @@ namespace Game{
     nlohmann::json Team::serialize() const{
         nlohmann::json j;
         j["id"] = id;
+        j["active_player"] = active_player;
+        j["dead"] = dead;
 
         j["teammates"] = nlohmann::json::array();
         for (Player* player : teammates){
@@ -68,6 +92,8 @@ namespace Game{
 
     void Team::deserialize(const nlohmann::json& j, Map2D* map, Radar2D* radar){
         id = j.at("id");
+        active_player = j.at("active_player");
+        dead = j.at("dead");
 
         for (auto player_json : j.at("teammates")){
             Player* player = PlayerFactory::create(player_json.at("type"));
@@ -82,5 +108,7 @@ namespace Game{
             factory->deserialize(factory_json, map);
             factories.push_back(factory);
         }
+
+        init(map);
     }
 }

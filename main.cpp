@@ -19,7 +19,11 @@ int main(){
     Game::GameManager* game = new Game::GameManager;
     game->run_main_menu();
 
-
+    //сделать сброс энергии и статусов
+    //сделать конфиг команд
+    //протестировать загрузку из сломаного файла
+    //уровни сложности (доп)
+    //логирование
 /*
     Utils::Logger* logger = new Utils::FileLogger();
     Renderer* render = new Renderer();

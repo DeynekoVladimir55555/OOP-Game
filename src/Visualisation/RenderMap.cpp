@@ -18,12 +18,13 @@ namespace Utils{
         cell_vertical = '|';
     }
 
-    Renderer::~Renderer(){
-
-    }
-
     void Renderer::render_cell_horisontal_line(Game::Cell2D* cell){
         std::cout << ' ' << cell_horisontal << ' ' << cell_corner;
+    }
+
+    Renderer& Renderer::get_instance(){
+        static Renderer instance = Renderer();
+        return instance;
     }
 
     void Renderer::render_cell_middle_line(Game::Cell2D* cell){
