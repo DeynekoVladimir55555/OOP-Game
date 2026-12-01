@@ -1,6 +1,6 @@
 #include <iostream>
 #include "HealAbility.h"
-#include "Robot.h"
+#include "../Robot.h"
 
 namespace Game{
     bool HealAbility::apply(const AbilityArgs& args, bool energy_cost){

@@ -15,6 +15,14 @@ namespace Game{
 
         while (com == NULL_COM){
             std::cin >> command;
+            auto parse_command = commands.find(command);
+            if (parse_command != commands.end()){
+                command = parse_command->second;
+            }
+            else{
+                out.print_msg("Unknown command '" + command + "'. Type 'help' to see commands");
+                continue;
+            }
 
             if (command == "help"){
                 help();
@@ -60,7 +68,6 @@ namespace Game{
                 direction = read_direction();
                 if (direction == NONE){
                     com = NULL_COM;
-                    out.print_msg("Invalid command argument. Type 'help' to see possible arguments");
                 }
             }
             else if (com == FAR_ATTACK || com == TELEPORT){
@@ -131,6 +138,15 @@ namespace Game{
     ActionDirection InputSystem::read_direction() const{
         std::string arg;
         std::cin >> arg;
+        auto parse_arg = commands.find(arg);
+        if (parse_arg == commands.end()){
+            out.print_msg("Incorrect argument: " + arg);
+            return NONE;
+        }
+        else{
+            arg = parse_arg->second;
+        }
+        
         if (arg == "up"){
             return UP;
         }
