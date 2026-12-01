@@ -8,8 +8,6 @@
 #include "SaveManager.h"
 
 namespace Game{
-    InputSystem* in = new InputSystem;
-
     void GameManager::clear_active_game(){
         if (active_game){
             delete active_game;
@@ -27,7 +25,7 @@ namespace Game{
         }, "\n");
 
         int mode;
-        in->read_menu_mode(&mode);
+        input.read_menu_mode(&mode);
         switch (mode){
         case 0:
             return;
@@ -134,7 +132,7 @@ namespace Game{
             }, "\n");
 
             int mode;
-            in->read_menu_mode(&mode);
+            input.read_menu_mode(&mode);
             switch (mode)
             {
             case 0:

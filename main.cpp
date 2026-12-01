@@ -14,24 +14,18 @@
 #include "src/Level/MapGenerator.h"
 #include "src/Level/LevelGenerator.h"
 
+#include "src/GameManager/IOSystem/InputSystem.h"
+
 int main(){
+    Game::input.set_config(Game::CONFIG_NAME);
 
     Game::GameManager* game = new Game::GameManager;
     game->run_main_menu();
-
+    delete game;
     //сделать сброс энергии и статусов
     //сделать конфиг команд
-    //протестировать загрузку из сломаного файла
     //уровни сложности (доп)
     //логирование
-/*
-    Utils::Logger* logger = new Utils::FileLogger();
-    Renderer* render = new Renderer();
-    
-    Level* level = new Level();
-    level->init(logger, render);
-    level->start();
-    //level->render();*/
     std::cout << "Game Ended\n";
     return 0;
 }

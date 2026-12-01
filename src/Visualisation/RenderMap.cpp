@@ -23,7 +23,7 @@ namespace Utils{
     }
 
     Renderer& Renderer::get_instance(){
-        static Renderer instance = Renderer();
+        static Renderer instance;
         return instance;
     }
 

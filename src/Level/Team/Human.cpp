@@ -16,7 +16,6 @@
 
 namespace Game{
     Human::Human(){
-        input = InputSystem();
     }
 
     Human::~Human(){

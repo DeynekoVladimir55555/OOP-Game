@@ -1,10 +1,14 @@
 #include <iostream>
+#include <fstream>
+#include <nlohmann/json.hpp>
 #include <algorithm>
 #include "InputSystem.h"
 #include "OutputSystem.h"
 #include "../../../Constants.h"
 
 namespace Game{
+    
+
     CommandId InputSystem::read_command(Position2D pos){
         CommandId com = NULL_COM;
         out.print_msg("Enter command");
@@ -14,6 +18,9 @@ namespace Game{
 
             if (command == "help"){
                 help();
+            }
+            else if (command == "menu"){
+                return EXIT;
             }
             else if (command == "move"){
                 com = MOVE;
@@ -223,11 +230,65 @@ namespace Game{
         return arg;
     }
 
-    std::string InputSystem::get_inv() const{
+    std::string InputSystem::get_inv(){
         return inv_arg;
     }
 
     void InputSystem::read_menu_mode(int* mode){
         std::cin >> *mode;
+    }
+
+    std::string InputSystem::read_line(){
+        std::string line;
+        std::cin >> line;
+        return line;
+    }
+
+    void InputSystem::set_base_config(){
+        commands = BASE_COMMAND_NAMES;
+    }
+
+    void InputSystem::set_config(std::string file_name){
+        std::ifstream file(file_name);
+        if (!file){
+            out.print_msg("No file, setted to base");
+            return;
+        }
+
+        nlohmann::json commands_json;
+        try{
+            file >> commands_json;
+        }
+        catch (const nlohmann::json::parse_error& e){
+            out.print_msg("Parsing config error. Setted to default");
+            return set_base_config();
+        }
+
+        commands.clear();
+        for (std::string com : COMMANDS){
+            try{
+                if (!commands.insert({commands_json.at(com), com}).second){
+                    throw std::invalid_argument("Dublicate key for command" + com);
+                };
+            }
+            catch (const nlohmann::json::out_of_range& e){
+                out.print_msg("Config error. Set to default");
+                return set_base_config();
+            }
+            catch (const nlohmann::json::type_error& e){
+                out.print_msg("Key type error. Set to default");
+                return set_base_config();
+            }
+            catch (const std::invalid_argument& e){
+                out.print_msg("Dublicate key error. Set to default");
+                return set_base_config();
+            }
+        }
+        out.print_msg("Config is set");
+    }
+
+    InputSystem& InputSystem::get_instance(){
+        static InputSystem instance;
+        return instance;
     }
 }

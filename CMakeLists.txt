@@ -32,6 +32,10 @@ target_include_directories(MyProject PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/GameManager/IOSystem
 )
 
+# Копируем config.json в папку, где собирается исполняемый файл
+configure_file(${CMAKE_SOURCE_DIR}/src/GameManager/IOSystem/config.json ${CMAKE_BINARY_DIR}/config.json COPYONLY)
+
+
 
 # 4. Привязываем библиотеку JSON к вашему проекту
 target_link_libraries(MyProject PRIVATE nlohmann_json::nlohmann_json)

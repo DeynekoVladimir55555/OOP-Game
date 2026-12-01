@@ -1,0 +1,16 @@
+{
+    "move": "m",
+    "attack": "f",
+    "up": "w",
+    "down": "s",
+    "left": "a",
+    "right": "d",
+    "roundhit": "r",
+    "farhit": "e",
+    "heal": "h",
+    "teleport": "t",
+    "menu": "esc",
+    "help": "?",
+    "inv": "i",
+    "skip": "space"
+}

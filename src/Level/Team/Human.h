@@ -10,7 +10,6 @@ namespace Game{
         Robot* unit;
         Radar2D* radar;
         bool is_dead;
-        InputSystem input;
 
         bool add_abil();
         bool execute_ability(const std::string name, const AbilityArgs& args);
