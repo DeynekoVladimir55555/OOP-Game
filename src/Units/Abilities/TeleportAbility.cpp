@@ -1,9 +1,9 @@
 #include <iostream>
 #include "TeleportAbility.h"
-#include "../Level/Map/Cell2D.h"
-#include "Robot.h"
-#include "Radar2D.h"
-#include "../../Constants.h"
+#include "../../Level/Map/Cell2D.h"
+#include "../Robot.h"
+#include "../../Level/Map/Radar2D.h"
+#include "../../../Constants.h"
 
 namespace Game{
     bool TeleportAbility::apply(const AbilityArgs& args, bool energy_cost){
@@ -13,7 +13,6 @@ namespace Game{
         }
 
         if (!check_apply(teleport_args->actor)){
-            std::cout << "Overload, could not apply ability\n";
             return false;
         }
 
@@ -42,6 +41,8 @@ namespace Game{
         pos->set_status(FREE);
         destination->set_unit(tp_args.actor);
         std::cout << "Teleported\n";
+
+        teleport_args->actor->set_ability_used(true);
         return true;
     }
 

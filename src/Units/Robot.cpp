@@ -257,6 +257,14 @@ namespace Game{
         this->duration = duration;
     }
 
+    void Robot::set_ability_used(bool status){
+        ability_used = status;
+    }
+
+    bool Robot::get_ability_used() const{
+        return ability_used;
+    }
+
     NLOHMANN_JSON_SERIALIZE_ENUM(PlayerType, {
         {BASE, "BASE"},
         {HUMAN, "HUMAN"},

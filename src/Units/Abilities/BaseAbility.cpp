@@ -1,9 +1,11 @@
-#include <iostream>
 #include <nlohmann/json.hpp>
 #include "BaseAbility.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
 #include "../../Level/Map/IEffect.h"
 #include "../Robot.h"
 #include "../../GameManager/IOSystem/OutputSystem.h"
+#include"../../GameManager/GameContext/GameContext.h"
+#include "../../GameManager/GameContext/IGameDifficulty.h"
 
 namespace Game{
     BaseAbility::BaseAbility(std::string name, int level, int max_level, size_t experience){
@@ -19,7 +21,7 @@ namespace Game{
 
     bool BaseAbility::level_up(){
         if (level == max_level){
-            std::cout << "Ability is already on its max level\n";
+            out.print_msg("Ability is already on its max level");
             return false;
         }
 
@@ -44,6 +46,15 @@ namespace Game{
         IEffect* overload = unit->find_effect("overload");
         if (overload && overload->is_active()){
             overload->stack(0);
+            out.print_msg("Overload cleared");
+            return false;
+        }
+
+        if (unit->get_ability_used()){
+            if (!context.get_difficulty()->twise_ability()){
+                unit->set_ability_used(true);
+            }
+            out.print_msg("Limit of using abilities in this turn");
             return false;
         }
 

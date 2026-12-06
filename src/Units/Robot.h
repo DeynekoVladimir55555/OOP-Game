@@ -36,6 +36,7 @@ namespace Game{
         std::vector<IEffect*> effects;
         int damage_buff;
         int duration;
+        bool ability_used = false;
 
         void level_up();
 
@@ -74,6 +75,9 @@ namespace Game{
         void add_effect(IEffect* effect);
         void update_effects();
         void set_buff(int value, int duration);
+
+        void set_ability_used(bool status);
+        bool get_ability_used() const;
 
         nlohmann::json serialize() const;
         void deserialize(const nlohmann::json& j, Map2D* map);

@@ -10,7 +10,6 @@ namespace Game{
         }
 
         if (!check_apply(heal_args->actor)){
-            std::cout << "Overload, could not apply ability\n";
             return false;
         }
 
@@ -20,6 +19,7 @@ namespace Game{
             }
         }
         
+        heal_args->actor->set_ability_used(true);
         int value = level * 10;
         std::cout << "Healed self " << value << "\n";
         return heal_args->actor->heal(value, true);
