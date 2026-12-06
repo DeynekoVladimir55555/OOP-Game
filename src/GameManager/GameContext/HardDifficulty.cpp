@@ -32,8 +32,6 @@ namespace Game{
                 out.print_msg("Ability upgrades banned");
             break;
         }
-        
-        f_upgrade_abilities = true;
     }
 
     bool HardDifficulty::twise_ability() const{

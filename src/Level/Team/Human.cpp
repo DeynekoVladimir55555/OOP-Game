@@ -139,6 +139,14 @@ namespace Game{
 
     bool Human::add_abil(){
         bool added = false;
+
+        if (!context.get_difficulty()->upgrade_abilities()){
+            out.print_msg({
+                "Abilities could not be upgraded",
+                "If you choose one you have this will be skipped"
+            }, "\n", "\n\n");
+        }
+
         while (!added){
             CommandId new_abil = input.choose_ability(unit->get_abilities());
             std::string name;
@@ -166,6 +174,9 @@ namespace Game{
             IAbility* ability = unit->find_ability(name);
             if (ability){
                 delete new_ability;
+                if (!context.get_difficulty()->upgrade_abilities()){
+                    return false;
+                }
                 added =  ability->level_up();
                 continue;
             }
