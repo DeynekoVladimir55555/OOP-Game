@@ -198,7 +198,7 @@ namespace Game{
         };
 
         Randomizer r;
-        unit->add_effect(EffectFactory::create(all_effects[r.get_index(0, all_effects.size() - 1)]));
+        EffectFactory::create(all_effects[r.get_index(0, all_effects.size() - 1)])->apply(unit);
     }
 
     nlohmann::json Human::serialize() const{

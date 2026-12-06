@@ -32,9 +32,7 @@ namespace Game{
                 out.print_msg("Ability upgrades banned");
             break;
         }
-
-        f_twise_ability = false;
-        f_random_status = true;
+        
         f_save_status = true;
         f_upgrade_abilities = true;
     }
