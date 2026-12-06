@@ -183,7 +183,15 @@ namespace Game{
     }
 
     void Bot::clear_effects(){
-        
+        for (Robot* unit : units){
+            unit->clear_effects();
+        }
+    }
+
+    void Bot::reset_energy(){
+        for (Robot* unit : units){
+            unit->reset_energy();
+        }
     }
 
     nlohmann::json Bot::serialize() const{

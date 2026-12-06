@@ -36,7 +36,6 @@ namespace Game{
         void init(int level_count){
             main_team = nullptr;
             level_provider = new T(level_count);
-
         }
 
         Level* get_level() const override{
@@ -51,6 +50,7 @@ namespace Game{
                 if (!context.get_difficulty()->save_effects()){
                     main_team->clear_effects();
                 }
+                main_team->reset_energy();
                 return true;
             }
 

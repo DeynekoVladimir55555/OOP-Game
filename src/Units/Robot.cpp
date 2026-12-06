@@ -272,6 +272,10 @@ namespace Game{
         effects.clear();
     }
 
+    void Robot::reset_energy(){
+        energy = max_energy;
+    }
+
     NLOHMANN_JSON_SERIALIZE_ENUM(PlayerType, {
         {BASE, "BASE"},
         {HUMAN, "HUMAN"},

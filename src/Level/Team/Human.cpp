@@ -216,6 +216,10 @@ namespace Game{
         unit->clear_effects();
     }
 
+    void Human::reset_energy(){
+        unit->reset_energy();
+    }
+
     nlohmann::json Human::serialize() const{
         nlohmann::json j = Player::serialize();
         j["unit"] = unit->serialize();

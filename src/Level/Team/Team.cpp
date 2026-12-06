@@ -78,6 +78,12 @@ namespace Game{
         }
     }
 
+    void Team::reset_energy(){
+        for (Player* player : teammates){
+            player->reset_energy();
+        }
+    }
+
     nlohmann::json Team::serialize() const{
         nlohmann::json j;
         j["id"] = id;

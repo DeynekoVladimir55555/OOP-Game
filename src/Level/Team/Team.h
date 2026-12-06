@@ -29,6 +29,7 @@ namespace Game{
         int get_id() const;
         bool is_dead() const;
         void clear_effects();
+        void reset_energy();
 
         Player* get_player(int index);
 

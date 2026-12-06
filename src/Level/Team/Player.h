@@ -26,6 +26,7 @@ namespace Game{
         int get_visible_distance() const;
         virtual std::vector<Robot*> get_units() const = 0;
         virtual void clear_effects() = 0;
+        virtual void reset_energy() = 0;
         
         virtual GameStatus make_turn() = 0;
         virtual bool make_factory_turn(const std::vector<Factory*>& factories) = 0;

@@ -31,6 +31,7 @@ namespace Game{
         std::vector<Robot*> get_units() const override;
         void clear_effects() override;
         void end_turn();
+        void reset_energy() override;
 
         nlohmann::json serialize() const override;
         void deserialize(const nlohmann::json& j, Map2D* map) override;
