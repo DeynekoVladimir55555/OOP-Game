@@ -6,6 +6,10 @@
 #include "Game.h"
 #include "GameFactory.h"
 #include "SaveManager.h"
+#include "GameContext/GameContext.h"
+#include "GameContext/EasyDifficulty.h"
+#include "GameContext/HardDifficulty.h"
+#include "GameContext/DifficultyFactory.h"
 
 namespace Game{
     void GameManager::clear_active_game(){
@@ -53,7 +57,28 @@ namespace Game{
             out.print_msg("Incorrect mode");
             return;
         }
+        set_difficulty();
         handle_game_result(active_game->run());
+    }
+
+    void GameManager::set_difficulty(){
+        out.print_msg({
+            "Choose difficulty:",
+            "1. Easy",
+            "2. Hard"
+        }, "\n");
+
+        int mode;
+        input.read_menu_mode(&mode);
+        switch (mode){
+            case 1:
+                context.set_difficulty(DifficultyFactory::create(EASY_DIFFICULTY_NAME));
+            break;
+
+            case 2:
+                context.set_difficulty(DifficultyFactory::create(HARD_DIFFICULTY_NAME));
+            break;
+        }
     }
 
     void GameManager::load_game(){

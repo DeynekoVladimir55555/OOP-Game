@@ -12,10 +12,11 @@ namespace Game{
         bool f_upgrade_abilities = true;
     public:
         std::string get_name() const override;
+        void init() override;
 
         bool twise_ability() const override;
-        bool random_status() const override;
-        bool save_status() const override;
+        bool random_effect() const override;
+        bool save_effects() const override;
         bool upgrade_abilities() const override;
         
         nlohmann::json serialize() const override;

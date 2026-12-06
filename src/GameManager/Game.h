@@ -30,11 +30,11 @@ namespace Game{
         Team* main_team;
         Level* level;
         GameStatus status = PLAYING;
-
     public:
         void init(int level_count){
             main_team = nullptr;
             level_provider = new T(level_count);
+
         }
 
         Level* get_level() const override{

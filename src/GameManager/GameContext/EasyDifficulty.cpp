@@ -1,20 +1,25 @@
 #include <nlohmann/json.hpp>
 #include "EasyDifficulty.h"
+#include "../IOSystem/OutputSystem.h"
 
 namespace Game{
     std::string EasyDifficulty::get_name() const{
         return EASY_DIFFICULTY_NAME;
     }
 
+    void EasyDifficulty::init(){
+        out.print_msg("Easy level has no difficulties");
+    }
+
     bool EasyDifficulty::twise_ability() const{
         return f_twise_ability;
     }
 
-    bool EasyDifficulty::random_status() const{
+    bool EasyDifficulty::random_effect() const{
         return f_random_status;
     }
 
-    bool EasyDifficulty::save_status() const{
+    bool EasyDifficulty::save_effects() const{
         return f_save_status;
     }
 

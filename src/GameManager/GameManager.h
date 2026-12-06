@@ -17,6 +17,7 @@ namespace Game{
         void handle_game_result(GameStatus result);
         void load_game();
         void save_game();
+        void set_difficulty();
     public:
         GameManager():active_game(nullptr),is_running(true){}
 

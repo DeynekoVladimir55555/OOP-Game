@@ -23,6 +23,7 @@ namespace Game{
 
         clear_difficulty();
         this->difficulty = difficulty;
+        difficulty->init();
     }
 
     IGameDifficulty* GameContext::get_difficulty() const{

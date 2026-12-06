@@ -13,6 +13,7 @@ namespace Game{
 
         bool add_abil();
         bool execute_ability(const std::string name, const AbilityArgs& args);
+        void apply_random_effect();
         public:
             Human();
             ~Human();

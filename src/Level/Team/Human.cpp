@@ -1,9 +1,13 @@
 #include <string>
 #include <vector>
-#include <iostream>
 #include <algorithm>
 #include <nlohmann/json.hpp>
 #include "Human.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
+#include "../../GameManager/GameContext/GameContext.h"
+#include "../../GameManager/GameContext/IGameDifficulty.h"
+#include "../../Randomizer.h"
+#include "../Map/EffectFactory.h"
 #include "../../Units/Inventory/InventoryAbility.h"
 #include "../../Units/Abilities/AbilityArgs.h"
 #include "../../Units/Abilities/AttackAbility.h"
@@ -13,6 +17,11 @@
 #include "../../Units/Abilities/RoundAttackAbility.h"
 #include "../../Units/Abilities/MoveAbility.h"
 #include "../../Units/Abilities/AttackAbility.h"
+#include "../Map/BurningEffect.h"
+#include "../Map/SlownessEffect.h"
+#include "../Map/ShieldEffect.h"
+#include "../Map/ItemAddEffect.h"
+#include "../Map/OverloadEffect.h"
 
 namespace Game{
     Human::Human(){
@@ -50,6 +59,11 @@ namespace Game{
 
         if (is_dead || unit->is_dead()){
             return DEFEAT;
+        }
+
+        if (context.get_difficulty()->random_effect()){
+            out.print_msg("Got random effect");
+            apply_random_effect();
         }
 
         bool action = false;
@@ -104,6 +118,7 @@ namespace Game{
 
         unit->regen_energy(ENERGY_REGEN);
         unit->update_effects();
+
         if (action){
             return PLAYING;
         }
@@ -169,8 +184,21 @@ namespace Game{
             }
             return ability->apply(args);
         }
-        std::cout << "Could not run ability\n";
+        out.print_msg("Could not run ability");
         return false;
+    }
+
+    void Human::apply_random_effect(){
+        static const std::vector<std::string> all_effects = {
+            SLOWNESS_EFFECT_NAME,
+            BURNING_EFFECT_NAME,
+            OVERLOAD_EFFECT_NAME,
+            ADD_ITEM_EFFECT_NAME,
+            SHIELD_EFFECT_NAME
+        };
+
+        Randomizer r;
+        unit->add_effect(EffectFactory::create(all_effects[r.get_index(0, all_effects.size() - 1)]));
     }
 
     nlohmann::json Human::serialize() const{
