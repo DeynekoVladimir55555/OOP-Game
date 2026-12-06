@@ -23,7 +23,7 @@ int main(){
     game->run_main_menu();
     delete game;
     // копирование кода в сложности, вынести в общий класс
-    //логирование
+    // логирование
     std::cout << "Game Ended\n";
     return 0;
 }

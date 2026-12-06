@@ -84,10 +84,13 @@ namespace Game{
 
         nlohmann::json serialize() const override{
             nlohmann::json j;
+            j["name"] = level_provider->get_name();
             j["main_team"] = main_team->get_id();
             j["status"] = EXITED;
             j["provider"] = level_provider->serialize();
             j["level"] = level->serialize();
+
+            j["context"] = context.save_difficulty();
             return j;
         }
 
@@ -100,6 +103,8 @@ namespace Game{
 
             status = j.at("status");
             main_team = level->find_team(j.at("main_team"));
+
+            context.load_difficulty(j.at("context"));
         }
     };
 }

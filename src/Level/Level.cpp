@@ -7,6 +7,7 @@
 #include "Map/OverloadEffect.h"
 #include "Map/ShieldEffect.h"
 #include "Map/ItemAddEffect.h"
+#include "../Visualisation/RenderMap.h"
 
 namespace Game{
     Level::Level():map(nullptr){}
@@ -19,6 +20,7 @@ namespace Game{
     }
 
     GameStatus Level::start(){
+        Utils::render.set_map(map);
         do {
             losers = 0;
             //render();

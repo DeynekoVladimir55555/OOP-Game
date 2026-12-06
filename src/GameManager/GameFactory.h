@@ -4,9 +4,6 @@
 #include "Game.h"
 
 namespace Game{
-    static const std::string& FILE_GAME_NAME = "filegame";
-    static const std::string& RANDOM_GAME_NAME = "randgame";
-    static const std::string& ENDLESS_GAME_NAME = "endlessgame";
     class IGame;
 
     class GameFactory{

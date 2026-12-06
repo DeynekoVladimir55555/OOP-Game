@@ -61,10 +61,6 @@ namespace Game{
             return DEFEAT;
         }
 
-        if (context.get_difficulty()->random_effect()){
-            out.print_msg("Got random effect");
-            apply_random_effect();
-        }
 
         bool action = false;
         Utils::render.render_map();
@@ -96,7 +92,8 @@ namespace Game{
                     }
                 }
                 else if (com == SKIP){
-                    return PLAYING;
+                    action = true;
+                    break;
                 }
                 else if (com == EXIT){
                     return EXITED;
@@ -118,6 +115,12 @@ namespace Game{
 
         unit->regen_energy(ENERGY_REGEN);
         unit->update_effects();
+
+        
+        if (context.get_difficulty()->random_effect()){
+            out.print_msg("Got random effect");
+            apply_random_effect();
+        }
 
         if (action){
             return PLAYING;

@@ -5,7 +5,7 @@
 
 namespace Game{
     static const std::string ENDLESS_PROVIDER_NAME = "endless";
-    static const std::string RANDOM_LEVEL_PROVIDER = "random";
+    static const std::string RANDOM_PROVIDER_NAME = "random";
 
     class RandomLevelProvider : public ILevelProvider{
         std::string name;
@@ -14,7 +14,7 @@ namespace Game{
         int main_team;
     public:
         RandomLevelProvider(int levels_count):levels_count(levels_count), level_index(0),
-                            name(levels_count < 0 ? ENDLESS_PROVIDER_NAME : RANDOM_LEVEL_PROVIDER){}
+                            name(levels_count < 0 ? ENDLESS_PROVIDER_NAME : RANDOM_PROVIDER_NAME){}
         
         std::string get_name() const override;
 

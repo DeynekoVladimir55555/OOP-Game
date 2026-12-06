@@ -7,9 +7,9 @@
 namespace Game{
     IGame* GameFactory::create(const std::string& name){
         static const std::unordered_map<std::string, std::function<IGame*()>> games = {
-            {FILE_GAME_NAME, &create_instance<FileLevelProvider>},
-            {RANDOM_GAME_NAME, &create_instance<RandomLevelProvider>},
-            {ENDLESS_GAME_NAME, &create_instance<RandomLevelProvider>}
+            {FILE_PROVIDER_NAME, &create_instance<FileLevelProvider>},
+            {RANDOM_PROVIDER_NAME, &create_instance<RandomLevelProvider>},
+            {ENDLESS_PROVIDER_NAME, &create_instance<RandomLevelProvider>}
         };
 
         auto it = games.find(name);

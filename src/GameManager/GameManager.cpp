@@ -37,17 +37,17 @@ namespace Game{
 
             case 1:
                 clear_active_game();
-                active_game = GameFactory::create(FILE_GAME_NAME);
+                active_game = GameFactory::create(FILE_PROVIDER_NAME);
                 active_game->init(-1);
             break;
             case 2:
                 clear_active_game();
-                active_game = GameFactory::create(RANDOM_GAME_NAME);
+                active_game = GameFactory::create(RANDOM_PROVIDER_NAME);
                 active_game->init(RANDOM_LEVEL_COUNT);
             break;
             case 3:
                 clear_active_game();
-                active_game = GameFactory::create(ENDLESS_GAME_NAME);
+                active_game = GameFactory::create(ENDLESS_PROVIDER_NAME);
                 active_game->init(-1);
             break;
             default:

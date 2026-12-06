@@ -30,12 +30,17 @@ namespace Game{
         return difficulty;
     }
 
+    nlohmann::json GameContext::save_difficulty(){
+        return difficulty->serialize();
+    }
+
     void GameContext::load_difficulty(const nlohmann::json& j){
         try{
             IGameDifficulty* new_diff = DifficultyFactory::create(j.at("name"));
             if (new_diff){
                 clear_difficulty();
                 difficulty = new_diff;
+                difficulty->deserialize(j);
                 return;
             }
             throw std::invalid_argument("Incorrect difficulty name");

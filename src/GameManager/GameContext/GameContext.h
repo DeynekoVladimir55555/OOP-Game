@@ -19,6 +19,7 @@ namespace Game{
 
         void set_difficulty(IGameDifficulty* difficulty);
         void load_difficulty(const nlohmann::json& j);
+        nlohmann::json save_difficulty();
         IGameDifficulty* get_difficulty() const;
     };
 

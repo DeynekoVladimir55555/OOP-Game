@@ -8,6 +8,7 @@
 #include "FileLevelProvider.h"
 #include "../Loggers/FileLogger.h"
 #include "Game.h"
+#include "GameFactory.h"
 
 namespace Game{
     SaveManager& SaveManager::get_instance(std::string folder_path){
@@ -61,17 +62,17 @@ namespace Game{
             return nullptr;
         }
 
-        nlohmann::json level_json;
+        nlohmann::json game_json;
         try{
-            file >> level_json;
+            file >> game_json;
             file.close();
         } catch (const nlohmann::json::parse_error&){
             out.print_msg("File is corrupted. Error while parsing");
             return nullptr;
         }
 
-        IGame* game = new Game<FileLevelProvider>;
-        game->deserialize(level_json);
+        IGame* game = GameFactory::create(game_json.at("name"));
+        game->deserialize(game_json);
         return game;
     }
 

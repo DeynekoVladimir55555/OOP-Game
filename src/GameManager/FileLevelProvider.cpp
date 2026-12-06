@@ -7,7 +7,7 @@
 #include "IGame.h"
 
 namespace Game{
-    const std::string FileLevelProvider::NAME = FILE_LEVEL_PROVIDER_NAME;
+    const std::string FileLevelProvider::NAME = FILE_PROVIDER_NAME;
 
     std::string FileLevelProvider::get_name() const{
         return NAME;
