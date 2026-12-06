@@ -31,33 +31,31 @@ namespace Game{
         int mode;
         input.read_menu_mode(&mode);
         switch (mode){
-        case 0:
-            return;
-        break;
+            case 0:
+                return;
+            break;
 
-        case 1:
-            clear_active_game();
-            active_game = GameFactory::create(FILE_GAME_NAME);
-            active_game->init(-1);
-            active_game->start_new();
-        break;
-        case 2:
-            clear_active_game();
-            active_game = GameFactory::create(RANDOM_GAME_NAME);
-            active_game->init(RANDOM_LEVEL_COUNT);
-            active_game->start_new();
-        break;
-        case 3:
-            clear_active_game();
-            active_game = GameFactory::create(ENDLESS_GAME_NAME);
-            active_game->init(-1);
-            active_game->start_new();
-        break;
-        default:
-            out.print_msg("Incorrect mode");
-            return;
+            case 1:
+                clear_active_game();
+                active_game = GameFactory::create(FILE_GAME_NAME);
+                active_game->init(-1);
+            break;
+            case 2:
+                clear_active_game();
+                active_game = GameFactory::create(RANDOM_GAME_NAME);
+                active_game->init(RANDOM_LEVEL_COUNT);
+            break;
+            case 3:
+                clear_active_game();
+                active_game = GameFactory::create(ENDLESS_GAME_NAME);
+                active_game->init(-1);
+            break;
+            default:
+                out.print_msg("Incorrect mode");
+                return;
         }
         set_difficulty();
+        active_game->start_new();
         handle_game_result(active_game->run());
     }
 

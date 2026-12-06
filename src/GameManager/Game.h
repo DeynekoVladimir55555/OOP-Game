@@ -8,6 +8,8 @@
 #include "../Level/Team/Team.h"
 #include "../Level/Team/Human.h"
 #include "../Level/Level.h"
+#include "GameContext/IGameDifficulty.h"
+#include "GameContext/GameContext.h"
 
 namespace Game{
     static const int MAIN_TEAM_ID = 0;
@@ -46,6 +48,9 @@ namespace Game{
             if (new_level){
                 level = new_level;
                 main_team = level->find_team(level_provider->get_main_team());
+                if (!context.get_difficulty()->save_effects()){
+                    main_team->clear_effects();
+                }
                 return true;
             }
 

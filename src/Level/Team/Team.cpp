@@ -72,6 +72,12 @@ namespace Game{
         return teammates[index];
     }
 
+    void Team::clear_effects(){
+        for (Player* player : teammates){
+            player->clear_effects();
+        }
+    }
+
     nlohmann::json Team::serialize() const{
         nlohmann::json j;
         j["id"] = id;

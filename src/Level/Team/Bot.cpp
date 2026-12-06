@@ -182,6 +182,10 @@ namespace Game{
         }
     }
 
+    void Bot::clear_effects(){
+        
+    }
+
     nlohmann::json Bot::serialize() const{
         nlohmann::json j = Player::serialize();
         

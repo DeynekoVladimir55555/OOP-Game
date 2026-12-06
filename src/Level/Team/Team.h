@@ -28,6 +28,7 @@ namespace Game{
         void refresh_fog();
         int get_id() const;
         bool is_dead() const;
+        void clear_effects();
 
         Player* get_player(int index);
 

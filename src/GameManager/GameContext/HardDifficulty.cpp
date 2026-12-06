@@ -33,7 +33,6 @@ namespace Game{
             break;
         }
         
-        f_save_status = true;
         f_upgrade_abilities = true;
     }
 

@@ -265,6 +265,13 @@ namespace Game{
         return ability_used;
     }
 
+    void Robot::clear_effects(){
+        for (IEffect* effect : effects){
+            delete effect;
+        }
+        effects.clear();
+    }
+
     NLOHMANN_JSON_SERIALIZE_ENUM(PlayerType, {
         {BASE, "BASE"},
         {HUMAN, "HUMAN"},

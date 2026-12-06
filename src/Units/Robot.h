@@ -78,6 +78,7 @@ namespace Game{
 
         void set_ability_used(bool status);
         bool get_ability_used() const;
+        void clear_effects();
 
         nlohmann::json serialize() const;
         void deserialize(const nlohmann::json& j, Map2D* map);

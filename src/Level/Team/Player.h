@@ -25,6 +25,7 @@ namespace Game{
         virtual PlayerType get_player_type() = 0;
         int get_visible_distance() const;
         virtual std::vector<Robot*> get_units() const = 0;
+        virtual void clear_effects() = 0;
         
         virtual GameStatus make_turn() = 0;
         virtual bool make_factory_turn(const std::vector<Factory*>& factories) = 0;

@@ -201,6 +201,10 @@ namespace Game{
         EffectFactory::create(all_effects[r.get_index(0, all_effects.size() - 1)])->apply(unit);
     }
 
+    void Human::clear_effects(){
+        unit->clear_effects();
+    }
+
     nlohmann::json Human::serialize() const{
         nlohmann::json j = Player::serialize();
         j["unit"] = unit->serialize();
