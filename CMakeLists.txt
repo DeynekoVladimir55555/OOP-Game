@@ -5,7 +5,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Ищем библиотеку, установленную в MSYS2
 find_package(nlohmann_json REQUIRED)
 
 set(CMAKE_CXX_USE_RESPONSE_FILE_FOR_INCLUDES OFF)
@@ -14,11 +13,11 @@ set(CMAKE_CXX_USE_RESPONSE_FILE_FOR_INCLUDES OFF)
 file(GLOB ROOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
 file(GLOB_RECURSE SRC_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
-# 2. Создаем исполняемый файл (теперь включая main.cpp)
+# 2. Создаем исполняемый файл
 add_executable(MyProject ${ROOT_SRC} ${SRC_FILES}
     src/GameManager/GameFactory.cpp)
 
-# 3. Указываем пути к заголовочным файлам, чтобы работал #include
+# 3. Указываем пути к заголовочным файлам
 target_include_directories(MyProject PRIVATE 
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/src
@@ -30,6 +29,7 @@ target_include_directories(MyProject PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Visualisation
     ${CMAKE_CURRENT_SOURCE_DIR}/src/GameManager
     ${CMAKE_CURRENT_SOURCE_DIR}/src/GameManager/IOSystem
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/GameManager/GameContext
 )
 
 # Копируем config.json в папку, где собирается исполняемый файл
@@ -37,5 +37,5 @@ configure_file(${CMAKE_SOURCE_DIR}/src/GameManager/IOSystem/config.json ${CMAKE_
 
 
 
-# 4. Привязываем библиотеку JSON к вашему проекту
+# 4. Привязываем библиотеку JSON
 target_link_libraries(MyProject PRIVATE nlohmann_json::nlohmann_json)

@@ -22,8 +22,8 @@ int main(){
     Game::GameManager* game = new Game::GameManager;
     game->run_main_menu();
     delete game;
+    // копирование кода в сложности, вынести в общий класс
     //сделать сброс энергии и статусов
-    //сделать конфиг команд
     //уровни сложности (доп)
     //логирование
     std::cout << "Game Ended\n";

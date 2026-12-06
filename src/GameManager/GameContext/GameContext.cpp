@@ -1,0 +1,46 @@
+#include <nlohmann/json.hpp>
+#include "GameContext.h"
+#include "IGameDifficulty.h"
+#include "DifficultyFactory.h"
+#include "../IOSystem/OutputSystem.h"
+
+namespace Game{
+    void GameContext::clear_difficulty(){
+        if (difficulty){
+            delete difficulty;
+        }
+    }
+
+    GameContext& GameContext::get_instance(){
+        static GameContext instance;
+        return instance;
+    }
+
+    void GameContext::set_difficulty(IGameDifficulty* difficulty){
+        if (!difficulty){
+            return;
+        }
+
+        clear_difficulty();
+        this->difficulty = difficulty;
+    }
+
+    IGameDifficulty* GameContext::get_difficulty() const{
+        return difficulty;
+    }
+
+    void GameContext::load_difficulty(const nlohmann::json& j){
+        try{
+            IGameDifficulty* new_diff = DifficultyFactory::create(j.at("name"));
+            if (new_diff){
+                clear_difficulty();
+                difficulty = new_diff;
+                return;
+            }
+            throw std::invalid_argument("Incorrect difficulty name");
+        }
+        catch (const std::exception& e){
+            out.print_msg("Error loading difficulty");
+        }
+    }
+}

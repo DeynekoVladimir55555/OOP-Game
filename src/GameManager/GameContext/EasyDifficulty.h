@@ -1,0 +1,26 @@
+#ifndef EASY_DIFFICULTY_H
+#define EASY_DIFFICULTY_H
+#include "IGameDifficulty.h"
+
+namespace Game{
+    static const std::string EASY_DIFFICULTY_NAME = "easy";
+
+    class EasyDifficulty : public IGameDifficulty{
+        bool f_twise_ability = true;
+        bool f_random_status = false;
+        bool f_save_status = false;
+        bool f_upgrade_abilities = true;
+    public:
+        std::string get_name() const override;
+
+        bool twise_ability() const override;
+        bool random_status() const override;
+        bool save_status() const override;
+        bool upgrade_abilities() const override;
+        
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j) override;
+    };
+}
+
+#endif
