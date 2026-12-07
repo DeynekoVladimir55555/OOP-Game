@@ -5,14 +5,12 @@
 #include "Map/Map2D.h"
 #include "Team/Bot.h"
 #include "Team/Human.h"
-#include "../Loggers/Logger.h"
 #include "../Visualisation/RenderMap.h"
 
 namespace Game{
     class Level{
         std::vector<Team*> teams;
         Map2D* map;
-        Utils::Logger* logger;
         int active_team;
         int losers;
     public:

@@ -2,7 +2,6 @@
 #define PLAYER_H
 #include <vector>
 #include <nlohmann/json_fwd.hpp>
-#include "../../Loggers/Logger.h"
 #include "../Map/Cell2D.h"
 #include "Factory.h"
 #include "../../Units/Robot.h"
@@ -13,7 +12,6 @@ namespace Game{
         int team_id;
         int visible_distance;
         PlayerType type;
-        Utils::Logger* logger;
 
         void init(int team_id, int visible_distance, PlayerType type);
         void deserialize(const nlohmann::json& j);

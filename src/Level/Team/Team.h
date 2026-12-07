@@ -3,7 +3,6 @@
 #include <vector>
 #include "Player.h"
 #include "Bot.h"
-#include "../../Loggers/Logger.h"
 #include "Factory.h"
 #include "../FogManager.h"
 
