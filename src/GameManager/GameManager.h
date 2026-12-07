@@ -18,6 +18,7 @@ namespace Game{
         void load_game();
         void save_game();
         void set_difficulty();
+        void set_log_level();
     public:
         GameManager():active_game(nullptr),is_running(true){}
 

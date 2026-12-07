@@ -10,6 +10,7 @@
 #include "GameContext/EasyDifficulty.h"
 #include "GameContext/HardDifficulty.h"
 #include "GameContext/DifficultyFactory.h"
+#include "../Loggers/LoggerSystem.h"
 
 namespace Game{
     void GameManager::clear_active_game(){
@@ -141,6 +142,59 @@ namespace Game{
         }
     }
 
+    void GameManager::set_log_level(){
+        int log_level = Utils::LogLevels::NONE;
+        bool confirm = false;
+
+        while (!confirm){
+            out.print_msg({
+                "Choose log levels",
+                "1. Game info",
+                "2. Game errors",
+                "3. Program info",
+                "4. Program errors",
+                "5. Clear",
+                "0. Confirm"
+            }, "\n");
+
+            int mode;
+            input.read_menu_mode(&mode);
+            switch (mode){
+                case 0:
+                    Utils::log.set_log_level(log_level);
+                    out.print_msg("Log levels confirmed and are set");
+                    confirm = true;
+                break;
+
+                case 1:
+                    log_level |= Utils::GAME_INFO;
+                break;
+                
+                case 2:
+                    log_level |= Utils::GAME_ERR;
+                break;
+                
+                case 3:
+                    log_level |= Utils::PROG_INFO;
+                break;
+                
+                case 4:
+                    log_level |= Utils::PROG_ERR;
+                break;
+                
+                case 5:
+                    log_level = Utils::LogLevels::NONE;
+                break;
+                
+                default:
+                    out.print_msg("Incorrect input");
+                    continue;
+                break;
+            }
+            out.print_msg("Confirmed input");
+        }
+    }
+
     void GameManager::run_main_menu(){
         while (is_running){
             out.print_msg("\n=== MAIN MENU ===");
@@ -151,6 +205,7 @@ namespace Game{
                 "2. New Game",
                 "3. Save",
                 "4. Load",
+                "5. Set log levels",
                 "0. Exit"
             }, "\n");
 
@@ -175,6 +230,9 @@ namespace Game{
             break;
             case 4:
                 load_game();
+            break;
+            case 5:
+                set_log_level();
             break;
             default:
             out.print_msg("Not a operation");
