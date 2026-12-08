@@ -18,9 +18,9 @@ namespace Game{
         static GameContext& get_instance();
 
         void set_difficulty(IGameDifficulty* difficulty);
+        IGameDifficulty* get_difficulty() const;
         void load_difficulty(const nlohmann::json& j);
         nlohmann::json save_difficulty();
-        IGameDifficulty* get_difficulty() const;
     };
 
     inline GameContext& context = GameContext::get_instance();

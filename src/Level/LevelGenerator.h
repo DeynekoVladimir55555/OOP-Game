@@ -41,7 +41,6 @@ namespace Game{
         Randomizer* rand;
         Radar2D* radar;
         std::vector<Factory*> factories;
-        int factory_index;
         int robot_count;
 
         Team* generate_team(Map2D* map, int humans, int robots, int difficulty);

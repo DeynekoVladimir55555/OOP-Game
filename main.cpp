@@ -22,7 +22,6 @@ int main(){
     Game::GameManager* game = new Game::GameManager;
     game->run_main_menu();
     delete game;
-    // копирование кода в сложности, вынести в общий класс
     std::cout << "Game Ended\n";
     return 0;
 }

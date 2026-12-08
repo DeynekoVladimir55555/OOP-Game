@@ -16,7 +16,9 @@ namespace Game{
 
         void set_stream(std::ostream& stream);
         void print_msg(const std::string_view msg, const std::string_view end = "\n");
-        void print_msg(const std::initializer_list<std::string_view> parts, const std::string_view sep = " ", const std::string_view end = "\n");
+        void print_msg(const std::initializer_list<std::string_view> parts,
+                        const std::string_view sep = " ",
+                        const std::string_view end = "\n");
     };
 
     inline OutputSystem& out = OutputSystem::get_instance();

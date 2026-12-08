@@ -60,12 +60,14 @@ namespace Game{
     IGame* SaveManager::load(const std::string& file_name) const{
         std::filesystem::path file_path = set_extension(std::filesystem::path(folder_path) / file_name);
         if (!std::filesystem::exists(file_path)){
+            Utils::log.err_log("No file found");
             out.print_msg("Save file not found");
             return nullptr;
         }
 
         std::ifstream file(file_path);
         if (!file){
+            Utils::log.err_log("File error");
             out.print_msg("Error while reading file");
             return nullptr;
         }
