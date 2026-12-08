@@ -2,6 +2,7 @@
 #include "Cell2D.h"
 #include "IEffect.h"
 #include "EffectFactory.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     Cell2D::Cell2D(){
@@ -83,6 +84,7 @@ namespace Game{
         }
 
         status = !unit ? FREE: OCCUPATED;
+        Utils::log.game_info_log("Unit setted at " + std::to_string(pos.x + 1) + "," + std::to_string(pos.y + 1));
     }
 
     Robot* Cell2D::get_unit(){

@@ -1,5 +1,4 @@
 #include <nlohmann/json.hpp>
-#include <iostream>
 #include "Robot.h"
 #include "../Level/Map/Map2D.h"
 #include "../Level/Map/Cell2D.h"
@@ -7,6 +6,8 @@
 #include "../Level/Map/ShieldEffect.h"
 #include "Abilities/AbilityFactory.h"
 #include "../Level/Map/EffectFactory.h"
+#include "../Loggers/LoggerSystem.h"
+#include "../GameManager/IOSystem/OutputSystem.h"
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
@@ -95,8 +96,7 @@ namespace Game{
         max_energy += 20;
         energy = max_energy;
         attack += 5;
-        
-        
+        Utils::log.info_log("Level increased");
     }
 
     bool Robot::move(ActionDirection direction, size_t speed){
@@ -112,7 +112,7 @@ namespace Game{
         }
         Robot* target = cell->get_unit();
         if (!target){
-            std::cout << "No entity found.";
+            out.print_msg("No entity found");
             return false;
         }
 
@@ -130,6 +130,7 @@ namespace Game{
     }
 
     void Robot::hitted(size_t value){
+        Utils::log.game_info_log("Taking damage");
         IEffect* shield = find_effect("shield");
         int damage;
         if (shield){
@@ -141,10 +142,10 @@ namespace Game{
         Position2D pos = cell->get_position();
         if (hp > damage){
             set_hp(hp - damage);
-            std::cout << "Hitted, pos " << pos.x + 1 << ";" << pos.y + 1 << ", hp " << hp << '\n';
+            out.print_msg({"Hitted, pos ", std::to_string(pos.x + 1), ";", std::to_string(pos.y + 1), ", hp ", std::to_string(hp)}, "");
         }
         else {
-            std::cout << "Dead, pos "<< pos.x + 1 << ";" << pos.y + 1 << "\n";
+            out.print_msg({"Dead, pos ", std::to_string(pos.x + 1), ";", std::to_string(pos.y + 1)}, "");
             set_hp(0);
             cell->set_status(FREE);
         }
@@ -217,12 +218,14 @@ namespace Game{
     }
 
     bool Robot::spend_energy(size_t value){
+        
         if (value > energy){
-            std::cout << "Not enougth energy. Avaliable " << energy << " need " << value << "\n";
+            out.print_msg({"Not enougth energy. Avaliable ", std::to_string(energy), " need ", std::to_string(value)}, "");
             return false;
         }
 
         set_energy(energy - value);
+        Utils::log.game_info_log("Spending energy");
         return true;
     }
 

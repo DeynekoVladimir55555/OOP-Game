@@ -55,8 +55,8 @@ namespace Game{
         void read_menu_mode(int* mode);
     };
 
-    static const std::string CONFIG_NAME = "build/config.json";
-    static const std::vector<std::string> COMMANDS = {
+    inline static const std::string CONFIG_NAME = "build/config.json";
+    inline static const std::vector<std::string> COMMANDS = {
         "move",
         "attack",
         "up",
@@ -72,7 +72,7 @@ namespace Game{
         "inv",
         "skip"
     };
-    static const std::unordered_map<std::string, std::string> BASE_COMMAND_NAMES = {
+    inline static const std::unordered_map<std::string, std::string> BASE_COMMAND_NAMES = {
         {"move", "move"},
         {"attack", "attack"},
         {"up", "up"},

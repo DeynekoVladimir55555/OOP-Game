@@ -3,7 +3,7 @@
 #include "IGameDifficulty.h"
 
 namespace Game{
-    static const std::string HARD_DIFFICULTY_NAME = "hard";
+    inline static const std::string HARD_DIFFICULTY_NAME = "hard";
 
     class HardDifficulty : public IGameDifficulty{
         bool f_twise_ability = true;

@@ -3,9 +3,9 @@
 #include "IEffect.h"
 
 namespace Game{
-    static const int BURNING_DURATION = 3;
-    static const int BURNING_DAMAGE = 1;
-    static const std::string BURNING_EFFECT_NAME = "burn";
+    inline static const int BURNING_DURATION = 3;
+    inline static const int BURNING_DAMAGE = 1;
+    inline static const std::string BURNING_EFFECT_NAME = "burn";
 
     class BurningEffect : public IEffect{
         static const std::string NAME;

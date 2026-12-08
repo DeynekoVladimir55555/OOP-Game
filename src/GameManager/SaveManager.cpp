@@ -6,7 +6,7 @@
 #include "IOSystem/OutputSystem.h"
 #include "../Visualisation/RenderMap.h"
 #include "FileLevelProvider.h"
-#include "../Loggers/FileLogger.h"
+#include "../Loggers/LoggerSystem.h"
 #include "Game.h"
 #include "GameFactory.h"
 
@@ -32,6 +32,7 @@ namespace Game{
             std::error_code ec;
             std::filesystem::create_directories(dir_path, ec);
             if (ec){
+                Utils::log.err_log("Saving error: " + ec.message());
                 out.print_msg({"Error occurred", ec.message()}, ": ");
                 return;
             }
@@ -39,14 +40,21 @@ namespace Game{
 
         std::ofstream file(file_path);
         if (!file){
+            Utils::log.err_log("No file found");
             out.print_msg("Error while oppening file");
             return;
         }
 
-        nlohmann::json level_json = game->serialize();
-        file << level_json.dump(4);
+        try{
+            nlohmann::json level_json = game->serialize();
+            file << level_json.dump(4);
+            out.print_msg("Saved successfully");
+        }
+        catch (const std::exception& e){
+            Utils::log.err_log(e.what());
+        }
+        
         file.close();
-        out.print_msg("Saved successfully");
     }
 
     IGame* SaveManager::load(const std::string& file_name) const{
@@ -66,7 +74,9 @@ namespace Game{
         try{
             file >> game_json;
             file.close();
-        } catch (const nlohmann::json::parse_error&){
+        }
+        catch (const nlohmann::json::parse_error& e){
+            Utils::log.err_log(e.what());
             out.print_msg("File is corrupted. Error while parsing");
             return nullptr;
         }

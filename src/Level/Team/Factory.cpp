@@ -1,6 +1,6 @@
 #include <nlohmann/json.hpp>
 #include "Factory.h"
-
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     Factory::Factory(Radar2D* radar){
@@ -47,6 +47,8 @@ namespace Game{
             Robot* unit = new Robot(this->unit_prototype);
             unit->set_cell(targets.at(index));
             unit->set_team(team_id);
+
+            Utils::log.info_log("Spawn unit");
             return unit;
         }
         return nullptr;

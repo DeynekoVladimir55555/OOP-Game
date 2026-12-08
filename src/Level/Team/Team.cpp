@@ -3,6 +3,7 @@
 #include "Bot.h"
 #include "../Map/Map2D.h"
 #include "PlayerFactory.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     int Team::max_id = -1;
@@ -21,9 +22,11 @@ namespace Game{
 
     void Team::add_player(Player* player){
         this->teammates.push_back(player);
+        Utils::log.info_log("Team added player");
     }
     
     GameStatus Team::make_turn(){
+        Utils::log.game_info_log("Team turn");
         for (int i = active_player; i < teammates.size(); i++){
             GameStatus status = teammates[i]->make_turn();
             switch (status){

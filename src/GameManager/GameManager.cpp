@@ -94,6 +94,7 @@ namespace Game{
             handle_game_result(active_game->run());
         }
         catch (const std::exception& e){
+            Utils::log.err_log(e.what());
             out.print_msg("Load error ocurred");
         }
     }
@@ -110,7 +111,8 @@ namespace Game{
             save.save(active_game, name);
         }
         catch (const std::exception& e){
-
+            Utils::log.err_log(e.what());
+            out.print_msg("Error while saving");
         }
     }
 
@@ -137,7 +139,7 @@ namespace Game{
             break;
 
             default:
-                throw std::logic_error("Incerrect game status");
+                throw std::logic_error("Incorrect game status");
             break;
         }
     }
@@ -163,6 +165,7 @@ namespace Game{
                 case 0:
                     Utils::log.set_log_level(log_level);
                     out.print_msg("Log levels confirmed and are set");
+                    Utils::log.info_log("Log levels changed");
                     confirm = true;
                 break;
 

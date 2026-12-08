@@ -7,6 +7,7 @@
 #include "ShieldEffect.h"
 #include "BurningEffect.h"
 #include "OverloadEffect.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     IEffect* EffectFactory::create(const std::string& name){
@@ -20,6 +21,7 @@ namespace Game{
 
         auto it = effects.find(name);
         if (it != effects.end()){
+            Utils::log.info_log("Creating <Effect> object: " + name);
             return it->second();
         }
         return nullptr;

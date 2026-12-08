@@ -1,8 +1,6 @@
 #include <vector>
-#include <iostream>
 #include <random>
 #include <algorithm>
-//#include <iostream>
 #include <nlohmann/json.hpp>
 #include "Bot.h"
 #include "../../Units/Abilities/MoveAbility.h"
@@ -10,6 +8,8 @@
 #include "../../Units/Abilities/HelpAbility.h"
 #include "../../Units/Abilities/HealAbility.h"
 #include "../../Units/Abilities/TeleportAbility.h"
+#include "../../Loggers/LoggerSystem.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
 
 namespace Game{
     Bot::Bot(){
@@ -51,7 +51,8 @@ namespace Game{
     }
 
     GameStatus Bot::make_turn(){
-        std::cout << "Bot turn\n";
+        out.print_msg("Bot turn");
+        Utils::log.game_info_log("Bot turn");
         bool action = false;
         for (Robot* unit : units){
             if (unit->is_dead()){
@@ -121,21 +122,21 @@ namespace Game{
         ActionDirection direction = unit->get_cell()->get_direction(targets.at(index));
 
         if (unit->move(direction)){
-                std::cout << "Bot moved\n";
+            out.print_msg("Bot moved");
             return true;
-            }
+        }
         return false;
     }
 
     bool Bot::attack(Robot* unit, Robot* target){
-        std::cout << "Bot attacked\n";
+        out.print_msg("Bot attacked");
         target->hitted(unit->get_attack());
         return true;
     }
 
     bool Bot::heal(Robot* unit, Robot* target){
         if (target->heal(unit->get_attack())){
-            std::cout << "Bot healed\n";
+            out.print_msg("Bot healed");
             return true;
         }
         else {
@@ -160,6 +161,8 @@ namespace Game{
             robot->add_ability(new HealAbility);
         }
         this->units.push_back(robot);
+
+        Utils::log.info_log("Bot added unit");
     }
 
     std::vector<Robot*> Bot::get_units() const{
@@ -178,7 +181,6 @@ namespace Game{
                 ability->apply(TeleportArgs(unit, radar));
                 return;
             }
-            std::cout << "Not any ability\n";
         }
     }
 

@@ -3,8 +3,8 @@
 #include "IEffect.h"
 
 namespace Game{
-    static const bool BASE_ACTIVE = true;
-    static const std::string OVERLOAD_EFFECT_NAME = "overload";
+    inline static const bool BASE_ACTIVE = true;
+    inline static const std::string OVERLOAD_EFFECT_NAME = "overload";
 
     class OverloadEffect : public IEffect{
         static const std::string NAME;

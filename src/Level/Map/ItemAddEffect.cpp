@@ -2,6 +2,7 @@
 #include "ItemAddEffect.h"
 #include "../../Units/Abilities/IAbility.h"
 #include "../../Units/Robot.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     const std::string ItemAddEffect::NAME = ADD_ITEM_EFFECT_NAME;
@@ -13,6 +14,7 @@ namespace Game{
     bool ItemAddEffect::apply(Robot* unit){
         IAbility* inventory = unit->find_ability("inventory");
         if (inventory){
+            Utils::log.game_info_log("Effect applied: " + ADD_ITEM_EFFECT_NAME);
             return inventory->apply(InventoryArgs(unit, ADD, create_item()));
         }
         return false;

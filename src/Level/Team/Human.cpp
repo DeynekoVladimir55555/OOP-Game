@@ -22,6 +22,7 @@
 #include "../Map/ShieldEffect.h"
 #include "../Map/ItemAddEffect.h"
 #include "../Map/OverloadEffect.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     Human::Human(){
@@ -57,10 +58,10 @@ namespace Game{
     GameStatus Human::make_turn(){
         //while (true){add_abil();}
 
+        Utils::log.game_info_log("Human turn");
         if (is_dead || unit->is_dead()){
             return DEFEAT;
         }
-
 
         bool action = false;
         Utils::render.render_map();
@@ -115,7 +116,6 @@ namespace Game{
 
         unit->regen_energy(ENERGY_REGEN);
         unit->update_effects();
-
         
         if (context.get_difficulty()->random_effect()){
             out.print_msg("Got random effect");

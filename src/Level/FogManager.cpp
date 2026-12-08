@@ -2,6 +2,7 @@
 #include "FogManager.h"
 #include "Map/Map2D.h"
 #include "Map/Cell2D.h"
+#include "../Loggers/LoggerSystem.h"
 
 namespace Game{
     FogManager::FogManager(){
@@ -34,6 +35,7 @@ namespace Game{
     }
 
     void FogManager::refresh(const std::vector<Player*>& players){
+        Utils::log.info_log("Refreshing fog for team");
         for (Player* player : players){
             if (player->get_player_type() == HUMAN){
                 for (Robot* unit : player->get_units()){

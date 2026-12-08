@@ -5,6 +5,7 @@
 #include "../Robot.h"
 #include "../../Level/Map/Radar2D.h"
 #include "../../Level/Map/OverloadEffect.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     bool RoundAttackAbility::apply(const AbilityArgs& args, bool energy_cost){
@@ -30,6 +31,7 @@ namespace Game{
 
                 if (energy_cost){
                     if (!(round_args->actor->spend_energy(5))){
+                        Utils::log.game_err_log("No energy");
                         return flag;
                     }
                 }

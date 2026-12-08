@@ -8,7 +8,7 @@
 namespace Game{
     class Robot;
     class IEffect;
-    static const VisibleStatus BASE_VISIBLE_STATUS = VISIBLE;
+    inline static const VisibleStatus BASE_VISIBLE_STATUS = VISIBLE;
 
     class Cell2D{
         Randomizer* rand;

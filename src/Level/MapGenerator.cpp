@@ -6,6 +6,7 @@
 #include "Map/SlownessEffect.h"
 #include "Map/ItemAddEffect.h"
 #include "Map/EffectFactory.h"
+#include "../Loggers/LoggerSystem.h"
 
 namespace Game{
     const std::vector<std::string> MapGenerator::allowed_effects = {
@@ -25,6 +26,7 @@ namespace Game{
     }
 
     GeneratedMap MapGenerator::generate_map(const MapSize2D& size, const MapGenParams& params) const{
+        Utils::log.info_log("Generating map");
         Map2D* map = new Map2D();
         map->init(DECART, size, true);
         auto fabric_poses = generate_fabrics(map, params.fabrics_count);

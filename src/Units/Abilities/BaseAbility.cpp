@@ -3,9 +3,9 @@
 #include "../../GameManager/IOSystem/OutputSystem.h"
 #include "../../Level/Map/IEffect.h"
 #include "../Robot.h"
-#include "../../GameManager/IOSystem/OutputSystem.h"
 #include"../../GameManager/GameContext/GameContext.h"
 #include "../../GameManager/GameContext/IGameDifficulty.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     BaseAbility::BaseAbility(std::string name, int level, int max_level, size_t experience){
@@ -21,6 +21,7 @@ namespace Game{
 
     bool BaseAbility::level_up(){
         if (level == max_level){
+            Utils::log.game_err_log("Ability at max level");
             out.print_msg("Ability is already on its max level");
             return false;
         }
@@ -45,6 +46,7 @@ namespace Game{
     bool BaseAbility::check_apply(Robot* unit){
         IEffect* overload = unit->find_effect("overload");
         if (overload && overload->is_active()){
+            Utils::log.game_err_log("Overload blocked ability");
             overload->stack(0);
             out.print_msg("Overload cleared");
             return false;
@@ -54,6 +56,7 @@ namespace Game{
             if (!context.get_difficulty()->twise_ability()){
                 unit->set_ability_used(true);
             }
+            Utils::log.game_err_log("Limit of using ability");
             out.print_msg("Limit of using abilities in this turn");
             return false;
         }

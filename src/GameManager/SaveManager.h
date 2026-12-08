@@ -4,7 +4,7 @@
 #include "IGame.h"
 
 namespace Game{
-    static const std::string SAVE_EXTENSION = ".json";
+    inline static const std::string SAVE_EXTENSION = ".json";
 
     class SaveManager{
         std::string folder_path;

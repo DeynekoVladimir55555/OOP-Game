@@ -12,8 +12,8 @@
 #include "GameContext/GameContext.h"
 
 namespace Game{
-    static const int MAIN_TEAM_ID = 0;
-    static const int BASE_LEVEL_COUNT = -1;
+    inline static const int MAIN_TEAM_ID = 0;
+    inline static const int BASE_LEVEL_COUNT = -1;
     NLOHMANN_JSON_SERIALIZE_ENUM(GameStatus, {
             {PLAYING, "PLAYING"},
             {DEFEAT, "DEFEAT"},

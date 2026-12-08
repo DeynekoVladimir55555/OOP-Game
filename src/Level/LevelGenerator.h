@@ -24,17 +24,17 @@ namespace Game{
         int main_team;
     };
 
-    static const int PLAYER_TEAM_BOT_COUNT = 0;
-    static const int TEAM_BOT_COUNT = 1;
-    static const int MAX_FABRICS_COUNT = 1;
-    static const float BASE_CHANCE_ROBOT = 0;//0.2f;
-    static const float MAX_CHANCE_ROBOT = 0;//0.4f;
-    static const float DIFFICULTY_ROBOT_CHANCE = 0;//0.02f;
-    static const int MIN_VISIBLE_DISTANCE = 2;
-    static const int MAX_VISIBLE_DISTANCE = 4;
-    static const int SPAWN_ATTEMPTS = 10;
-    static const int MIN_FACTORY_TURN = 10;
-    static const int MAX_FACTORY_TURN = 30;
+    inline static const int PLAYER_TEAM_BOT_COUNT = 0;
+    inline static const int TEAM_BOT_COUNT = 1;
+    inline static const int MAX_FABRICS_COUNT = 1;
+    inline static const float BASE_CHANCE_ROBOT = 0.2f;
+    inline static const float MAX_CHANCE_ROBOT = 0.4f;
+    inline static const float DIFFICULTY_ROBOT_CHANCE = 0.02f;
+    inline static const int MIN_VISIBLE_DISTANCE = 2;
+    inline static const int MAX_VISIBLE_DISTANCE = 4;
+    inline static const int SPAWN_ATTEMPTS = 10;
+    inline static const int MIN_FACTORY_TURN = 10;
+    inline static const int MAX_FACTORY_TURN = 30;
 
     class LevelGenerator{
         MapGenerator* map_gen;

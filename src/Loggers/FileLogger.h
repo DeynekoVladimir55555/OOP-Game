@@ -4,7 +4,7 @@
 #include <fstream>
 
 namespace Utils{
-    inline const std::string PREFIX_SEPARATOR = ":";
+    inline const std::string PREFIX_SEPARATOR = ": ";
 
     class FileLogger{
         std::ofstream file;

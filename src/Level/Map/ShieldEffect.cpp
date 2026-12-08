@@ -3,6 +3,7 @@
 #include "ShieldEffect.h"
 #include "../../Units/Robot.h"
 #include "Cell2D.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     const std::string ShieldEffect::NAME = SHIELD_EFFECT_NAME;
@@ -14,6 +15,8 @@ namespace Game{
     bool ShieldEffect::apply(Robot* unit){
         Position2D pos = unit->get_cell()->get_position();
         out.print_msg({"Shield pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1), "\n"}, "");
+        Utils::log.game_info_log("Effect applied: " + SHIELD_EFFECT_NAME);
+
         IEffect* shield = unit->find_effect(SHIELD_EFFECT_NAME);
         if (shield){
             return stack(BASE_DURABILITY);
@@ -25,7 +28,7 @@ namespace Game{
 
     int ShieldEffect::stack(int stack_value){
         if (stack_value >= 0){
-            std::cout << "Increased shield " << stack_value << "\n";
+            out.print_msg({"Increased shield", std::to_string(stack_value)});
             durability += stack_value;
             return 0;
         }
@@ -37,7 +40,7 @@ namespace Game{
             durability = 0;
         }
         
-        std::cout << "Blocked damage " << -(stack_value) - damage << "\n";
+        out.print_msg({"Blocked damage", std::to_string(-(stack_value) - damage)});
         return damage;
     }
 

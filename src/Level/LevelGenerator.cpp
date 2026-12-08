@@ -5,6 +5,7 @@
 #include "Team/Human.h"
 #include "Team/Bot.h"
 #include "Map/Radar2D.h"
+#include "../Loggers/LoggerSystem.h"
 
 namespace Game{
     LevelGenerator::LevelGenerator(){
@@ -95,6 +96,7 @@ namespace Game{
     }
 
     LevelData LevelGenerator::generate_level(const LevelGenParams& params){
+        Utils::log.info_log("Generating level");
         MapSize2D size = {rand->get_index(5, 5), rand->get_index(5, 5)};
         GeneratedMap gen_map = map_gen->generate_map(size,
                                                     MapGenParams(params.difficulty,

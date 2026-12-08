@@ -3,6 +3,7 @@
 #include "GameFactory.h"
 #include "FileLevelProvider.h"
 #include "RandomLevelProvider.h"
+#include "../Loggers/LoggerSystem.h"
 
 namespace Game{
     IGame* GameFactory::create(const std::string& name){
@@ -14,6 +15,7 @@ namespace Game{
 
         auto it = games.find(name);
         if (it != games.end()){
+            Utils::log.info_log("Creating <Game> object: " + name);
             return it->second();
         }
         return nullptr;

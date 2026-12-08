@@ -3,6 +3,7 @@
 #include "../../GameManager/IOSystem/OutputSystem.h"
 #include "../../Units/Robot.h"
 #include "Cell2D.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     const std::string SlownessEffect::NAME = SLOWNESS_EFFECT_NAME;
@@ -14,6 +15,7 @@ namespace Game{
     bool SlownessEffect::apply(Robot* unit){
         Position2D pos = unit->get_cell()->get_position();
         out.print_msg({"Slowness pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1)}, "");
+        Utils::log.game_info_log("Effect applied: " + SLOWNESS_EFFECT_NAME);
         IEffect* effect = unit->find_effect(SLOWNESS_EFFECT_NAME);
         if (effect){
             return effect->stack(duration);

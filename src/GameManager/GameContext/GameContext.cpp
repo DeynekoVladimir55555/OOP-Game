@@ -3,6 +3,7 @@
 #include "IGameDifficulty.h"
 #include "DifficultyFactory.h"
 #include "../IOSystem/OutputSystem.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     void GameContext::clear_difficulty(){
@@ -24,6 +25,7 @@ namespace Game{
         clear_difficulty();
         this->difficulty = difficulty;
         difficulty->init();
+        Utils::log.info_log("Set difficulty: " + difficulty->get_name());
     }
 
     IGameDifficulty* GameContext::get_difficulty() const{
@@ -46,6 +48,7 @@ namespace Game{
             throw std::invalid_argument("Incorrect difficulty name");
         }
         catch (const std::exception& e){
+            Utils::log.err_log(e.what());
             out.print_msg("Error loading difficulty");
         }
     }

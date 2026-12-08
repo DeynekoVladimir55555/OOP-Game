@@ -3,6 +3,7 @@
 #include "../../GameManager/IOSystem/OutputSystem.h"
 #include "../../Units/Robot.h"
 #include "Cell2D.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     const std::string OverloadEffect::NAME = OVERLOAD_EFFECT_NAME;
@@ -19,6 +20,7 @@ namespace Game{
 
         Position2D pos = unit->get_cell()->get_position();
         out.print_msg({"Overload pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1), ""});
+        Utils::log.game_info_log("Effect applied: " + OVERLOAD_EFFECT_NAME);
         return true;
     }
 

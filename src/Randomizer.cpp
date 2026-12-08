@@ -1,4 +1,5 @@
 #include "Randomizer.h"
+#include "Loggers/LoggerSystem.h"
 
 namespace Game{
     Randomizer::Randomizer(){
@@ -13,6 +14,7 @@ namespace Game{
         if (start > end){
             throw std::logic_error("start is greater end");
         }
+        Utils::log.info_log("Generating random integer");
         auto distrib = std::uniform_int_distribution<int>(start, end);
         return distrib(gen);
     }
@@ -21,6 +23,7 @@ namespace Game{
         if (start > end){
             throw std::logic_error("start is greater end");
         }
+        Utils::log.info_log("Generating random float");
         auto distrib = std::uniform_real_distribution<float>(start, end);
         return distrib(gen);
     }

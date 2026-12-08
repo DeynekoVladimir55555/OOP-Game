@@ -5,6 +5,7 @@
 #include "InputSystem.h"
 #include "OutputSystem.h"
 #include "../../../Constants.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     
@@ -276,6 +277,7 @@ namespace Game{
             file >> commands_json;
         }
         catch (const nlohmann::json::parse_error& e){
+            Utils::log.err_log(e.what());
             out.print_msg("Parsing config error. Setted to default");
             return set_base_config();
         }
@@ -284,18 +286,21 @@ namespace Game{
         for (std::string com : COMMANDS){
             try{
                 if (!commands.insert({commands_json.at(com), com}).second){
-                    throw std::invalid_argument("Dublicate key for command" + com);
+                    throw std::invalid_argument("Dublicate key for command " + com);
                 };
             }
             catch (const nlohmann::json::out_of_range& e){
+                Utils::log.err_log(e.what());
                 out.print_msg("Config error. Set to default");
                 return set_base_config();
             }
             catch (const nlohmann::json::type_error& e){
+                Utils::log.err_log(e.what());
                 out.print_msg("Key type error. Set to default");
                 return set_base_config();
             }
             catch (const std::invalid_argument& e){
+                Utils::log.err_log(e.what());
                 out.print_msg("Dublicate key error. Set to default");
                 return set_base_config();
             }

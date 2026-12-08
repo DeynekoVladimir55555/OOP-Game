@@ -18,14 +18,11 @@
 
 int main(){
     Game::input.set_config(Game::CONFIG_NAME);
-    Utils::log.err_log("ERROR");
 
     Game::GameManager* game = new Game::GameManager;
     game->run_main_menu();
     delete game;
     // копирование кода в сложности, вынести в общий класс
-    // логирование
-    // логирование настройка из меню (?)
     std::cout << "Game Ended\n";
     return 0;
 }

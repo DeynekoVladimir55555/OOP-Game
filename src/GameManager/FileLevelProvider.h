@@ -8,7 +8,7 @@
 namespace Game{
     class Team;
 
-    static const std::string FILE_PROVIDER_NAME = "file";
+    inline static const std::string FILE_PROVIDER_NAME = "file";
     const std::vector<std::string> LEVELS = {
         "test2",
         "lvl1",

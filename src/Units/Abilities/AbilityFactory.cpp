@@ -10,6 +10,7 @@
 #include "RoundAttackAbility.h"
 #include "TeleportAbility.h"
 #include "../Inventory/InventoryAbility.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     IAbility* AbilityFactory::create(const std::string& name){
@@ -26,6 +27,7 @@ namespace Game{
         
         auto it = abilities.find(name);
         if (it != abilities.end()){
+            Utils::log.info_log("Creating <Ability> object: " + name);
             return it->second();
         }
         return nullptr;

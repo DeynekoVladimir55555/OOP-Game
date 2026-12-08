@@ -4,8 +4,8 @@
 #include "ILevelProvider.h"
 
 namespace Game{
-    static const std::string ENDLESS_PROVIDER_NAME = "endless";
-    static const std::string RANDOM_PROVIDER_NAME = "random";
+    inline static const std::string ENDLESS_PROVIDER_NAME = "endless";
+    inline static const std::string RANDOM_PROVIDER_NAME = "random";
 
     class RandomLevelProvider : public ILevelProvider{
         std::string name;

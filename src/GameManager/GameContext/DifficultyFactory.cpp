@@ -3,6 +3,7 @@
 #include "DifficultyFactory.h"
 #include "EasyDifficulty.h"
 #include "HardDifficulty.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     IGameDifficulty* DifficultyFactory::create(const std::string& name){
@@ -13,6 +14,7 @@ namespace Game{
 
         auto it = difficulties.find(name);
         if (it != difficulties.end()){
+            Utils::log.info_log("Creating <GameDifficulty> object: " + name);
             return it->second();
         }
         return nullptr;
