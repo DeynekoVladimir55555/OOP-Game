@@ -106,6 +106,8 @@ namespace Game{
     }
 
     void Team::deserialize(const nlohmann::json& j, Map2D* map, Radar2D* radar){
+        init(map);
+
         id = j.at("id");
         active_player = j.at("active_player");
         dead = j.at("dead");
@@ -123,7 +125,5 @@ namespace Game{
             factory->deserialize(factory_json, map);
             factories.push_back(factory);
         }
-
-        init(map);
     }
 }
