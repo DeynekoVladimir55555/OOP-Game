@@ -12,8 +12,7 @@ namespace Game{
     const std::vector<std::string> LEVELS = {
         "test2",
         "lvl1",
-        "lvl2",
-        "lvl3"
+        "lvl2"
     };
 
     class FileLevelProvider : public ILevelProvider{

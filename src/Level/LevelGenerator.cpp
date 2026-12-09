@@ -97,7 +97,7 @@ namespace Game{
 
     LevelData LevelGenerator::generate_level(const LevelGenParams& params){
         Utils::log.info_log("Generating level");
-        MapSize2D size = {rand->get_index(5, 5), rand->get_index(5, 5)};
+        MapSize2D size = {rand->get_index(MIN_MAP_SIZE, MAX_MAP_SIZE), rand->get_index(MIN_MAP_SIZE, MAX_MAP_SIZE)};
         GeneratedMap gen_map = map_gen->generate_map(size,
                                                     MapGenParams(params.difficulty,
                                                                 rand->get_index(0, MAX_FABRICS_COUNT)

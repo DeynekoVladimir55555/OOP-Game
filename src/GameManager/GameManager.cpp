@@ -87,13 +87,14 @@ namespace Game{
 
         try{
             IGame* new_game = save.load(name);
-            if (new_game){
-                clear_active_game();
-                active_game = new_game;
+            if (!new_game){
+                throw std::runtime_error("Failed to load save");
             }
+            clear_active_game();
+            active_game = new_game;
             handle_game_result(active_game->run());
         }
-        catch (const std::exception& e){
+        catch (const std::runtime_error& e){
             Utils::log.err_log(e.what());
             out.print_msg("Load error ocurred");
         }
