@@ -76,4 +76,6 @@ Testing/
 
 # user saves
 saves/*
-!saves/test.json
+!saves/test2.json
+!saves/lvl1.json
+!saves/lvl2.json
