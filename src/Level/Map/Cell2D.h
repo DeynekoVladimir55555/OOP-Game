@@ -1,12 +1,14 @@
 #ifndef CELL2D_H
 #define CELL2D_H
 #include <vector>
-#include "Randomizer.h"
+#include <nlohmann/json_fwd.hpp>
+#include "../../Randomizer.h"
 #include "../../../Constants.h"
 
 namespace Game{
     class Robot;
     class IEffect;
+    inline static const VisibleStatus BASE_VISIBLE_STATUS = VISIBLE;
 
     class Cell2D{
         Randomizer* rand;
@@ -40,6 +42,10 @@ namespace Game{
         void set_unit(Robot* unit);
         void set_visibility(VisibleStatus status);
         void add_effect(IEffect* effect);
+        void set_passability(int value);
+
+        nlohmann::json serialize() const;
+        void deserialize(const nlohmann::json& j);
     };
 }
 #endif

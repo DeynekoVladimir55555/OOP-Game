@@ -2,6 +2,7 @@
 #define ROBOT_H
 #include <vector>
 #include <string>
+#include <nlohmann/json_fwd.hpp>
 #include "../../Constants.h"
 #include "Abilities/AbilityArgs.h"
 
@@ -9,6 +10,18 @@ namespace Game{
     class Cell2D;
     class IAbility;
     class IEffect;
+    class Map2D;
+    /*
+    const struct DEFAULT_ROBOT{
+        int team_id = -1;
+        size_t max_hp = 1;
+        size_t max_energy = 0;
+        size_t attack = 0;
+        Cell2D* cell = nullptr;
+        PlayerType type = BASE;
+        size_t speed = 0;
+        std::vector<IAbility*> abilities;
+    };*/
 
     class Robot{
         size_t hp, max_hp;
@@ -23,6 +36,7 @@ namespace Game{
         std::vector<IEffect*> effects;
         int damage_buff;
         int duration;
+        bool ability_used = false;
 
         void level_up();
 
@@ -61,6 +75,14 @@ namespace Game{
         void add_effect(IEffect* effect);
         void update_effects();
         void set_buff(int value, int duration);
+
+        void set_ability_used(bool status);
+        bool get_ability_used() const;
+        void clear_effects();
+        void reset_energy();
+
+        nlohmann::json serialize() const;
+        void deserialize(const nlohmann::json& j, Map2D* map);
     };
 }
 #endif

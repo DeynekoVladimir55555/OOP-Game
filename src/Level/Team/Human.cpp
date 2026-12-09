@@ -1,9 +1,14 @@
 #include <string>
 #include <vector>
-#include <iostream>
 #include <algorithm>
+#include <nlohmann/json.hpp>
 #include "Human.h"
-#include "Inventory/InventoryAbility.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
+#include "../../GameManager/GameContext/GameContext.h"
+#include "../../GameManager/GameContext/IGameDifficulty.h"
+#include "../../Randomizer.h"
+#include "../Map/EffectFactory.h"
+#include "../../Units/Inventory/InventoryAbility.h"
 #include "../../Units/Abilities/AbilityArgs.h"
 #include "../../Units/Abilities/AttackAbility.h"
 #include "../../Units/Abilities/HealAbility.h"
@@ -12,20 +17,25 @@
 #include "../../Units/Abilities/RoundAttackAbility.h"
 #include "../../Units/Abilities/MoveAbility.h"
 #include "../../Units/Abilities/AttackAbility.h"
+#include "../Map/BurningEffect.h"
+#include "../Map/SlownessEffect.h"
+#include "../Map/ShieldEffect.h"
+#include "../Map/ItemAddEffect.h"
+#include "../Map/OverloadEffect.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     Human::Human(){
-        input = InputSystem();
     }
 
     Human::~Human(){
         delete unit;
     }
 
-    void Human::init(int team_id, int visible_distance, Utils::Logger* lg, Cell2D* cell, Radar2D* radar){
+    void Human::init(int team_id, int visible_distance,Cell2D* cell, Radar2D* radar){
         this->radar = radar;
         cell->set_visibility(VISIBLE);
-        Player::init(team_id, visible_distance, lg, HUMAN);
+        Player::init(team_id, visible_distance, HUMAN);
         is_dead = false;
         
         unit = new Robot();
@@ -34,7 +44,7 @@ namespace Game{
             new MoveAbility,
             new AttackAbility,
             inv};
-        unit->init(team_id, 10, 100, 3, cell, HUMAN, 2, abils);
+        unit->init(team_id, 20, 20, 2, cell, HUMAN, 3, abils);
         cell->set_status(OCCUPATED);
 
         //inv->apply(InventoryArgs(unit, ADD, new InventoryItem("heal", 10)));
@@ -45,15 +55,16 @@ namespace Game{
         add_abil();
     }
 
-    bool Human::make_turn(){
+    GameStatus Human::make_turn(){
         //while (true){add_abil();}
 
+        Utils::log.game_info_log("Human turn");
         if (is_dead || unit->is_dead()){
-            return false;
+            return DEFEAT;
         }
 
         bool action = false;
-        renderer->render_map();
+        Utils::render.render_map();
         while (!action){
             CommandId com = input.read_command(unit->get_cell()->get_position());
             while (com != MOVE && com != ATTACK){
@@ -82,10 +93,14 @@ namespace Game{
                     }
                 }
                 else if (com == SKIP){
-                    return true;
+                    action = true;
+                    break;
+                }
+                else if (com == EXIT){
+                    return EXITED;
                 }
                 
-                renderer->render_map();
+                Utils::render.render_map();
                 com = input.read_command(unit->get_cell()->get_position());
             }
 
@@ -101,7 +116,16 @@ namespace Game{
 
         unit->regen_energy(ENERGY_REGEN);
         unit->update_effects();
-        return action;
+        
+        if (context.get_difficulty()->random_effect()){
+            out.print_msg("Got random effect");
+            apply_random_effect();
+        }
+
+        if (action){
+            return PLAYING;
+        }
+        return DEFEAT;
     }
 
     bool Human::make_factory_turn(const std::vector<Factory*>& factories){
@@ -118,6 +142,14 @@ namespace Game{
 
     bool Human::add_abil(){
         bool added = false;
+
+        if (!context.get_difficulty()->upgrade_abilities()){
+            out.print_msg({
+                "Abilities could not be upgraded",
+                "If you choose one you have this will be skipped"
+            }, "\n", "\n\n");
+        }
+
         while (!added){
             CommandId new_abil = input.choose_ability(unit->get_abilities());
             std::string name;
@@ -145,6 +177,9 @@ namespace Game{
             IAbility* ability = unit->find_ability(name);
             if (ability){
                 delete new_ability;
+                if (!context.get_difficulty()->upgrade_abilities()){
+                    return false;
+                }
                 added =  ability->level_up();
                 continue;
             }
@@ -163,20 +198,42 @@ namespace Game{
             }
             return ability->apply(args);
         }
-        std::cout << "Could not run ability\n";
+        out.print_msg("Could not run ability");
         return false;
     }
 
-    int Human::abil_index(CommandId abil){
-        for (int i = 0; i < abils.size(); i++){
-            if (abils[i] == abil){
-                return i;
-            }
-        }
-        return -1;
+    void Human::apply_random_effect(){
+        static const std::vector<std::string> all_effects = {
+            SLOWNESS_EFFECT_NAME,
+            BURNING_EFFECT_NAME,
+            OVERLOAD_EFFECT_NAME,
+            ADD_ITEM_EFFECT_NAME,
+            SHIELD_EFFECT_NAME
+        };
+
+        Randomizer r;
+        EffectFactory::create(all_effects[r.get_index(0, all_effects.size() - 1)])->apply(unit);
     }
 
-    void Human::set_renderer(Utils::Renderer* renderer){
-        this->renderer = renderer;
+    void Human::clear_effects(){
+        unit->clear_effects();
+    }
+
+    void Human::reset_energy(){
+        unit->reset_energy();
+    }
+
+    nlohmann::json Human::serialize() const{
+        nlohmann::json j = Player::serialize();
+        j["unit"] = unit->serialize();
+        j["dead"] = is_dead;
+        return j;
+    }
+
+    void Human::deserialize(const nlohmann::json& j, Map2D* map){
+        Player::deserialize(j);
+        unit = new Robot();
+        unit->deserialize(j.at("unit"), map);
+        is_dead = j.at("dead");
     }
 }

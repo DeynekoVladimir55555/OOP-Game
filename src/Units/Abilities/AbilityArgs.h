@@ -1,7 +1,8 @@
 #ifndef ABILITY_ARGS_H
 #define ABILITY_ARGS_H
-#include "Constants.h"
+#include "../../../Constants.h"
 #include "../Inventory/InventoryItem.h"
+#include "../Robot.h"
 
 namespace Game{
     class Robot;

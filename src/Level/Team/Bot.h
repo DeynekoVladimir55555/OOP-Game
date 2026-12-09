@@ -22,14 +22,19 @@ namespace Game{
         Bot();
         ~Bot();
 
-        void init(int team_id, Utils::Logger* lg, Cell2D** cells, int count, Radar2D* radar);
+        void init(int team_id, Cell2D** cells, int count, Radar2D* radar);
         void add_unit(Robot* robot);
 
         PlayerType get_player_type() override;
-        bool make_turn() override;
+        GameStatus make_turn() override;
         bool make_factory_turn(const std::vector<Factory*>& factories) override;
         std::vector<Robot*> get_units() const override;
+        void clear_effects() override;
         void end_turn();
+        void reset_energy() override;
+
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j, Map2D* map) override;
     };
 }
 #endif

@@ -1,18 +1,15 @@
 #include <vector>
-#include <iostream>
 #include <random>
 #include <algorithm>
-//#include <iostream>
+#include <nlohmann/json.hpp>
 #include "Bot.h"
 #include "../../Units/Abilities/MoveAbility.h"
 #include "../../Units/Abilities/AttackAbility.h"
 #include "../../Units/Abilities/HelpAbility.h"
 #include "../../Units/Abilities/HealAbility.h"
 #include "../../Units/Abilities/TeleportAbility.h"
-#include "SlownessEffect.h"
-#include "ShieldEffect.h"
-#include "OverloadEffect.h"
-#include "BurningEffect.h"
+#include "../../Loggers/LoggerSystem.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
 
 namespace Game{
     Bot::Bot(){
@@ -25,9 +22,9 @@ namespace Game{
         }
     }
 
-    void Bot::init(int team_id, Utils::Logger* lg, Cell2D** cells, int count, Radar2D* radar){
+    void Bot::init(int team_id, Cell2D** cells, int count, Radar2D* radar){
         this->radar = radar;
-        Player::init(team_id, 0, lg, AI);
+        Player::init(team_id, 0, AI);
 
         for (int i = 0; i < count; i++){
             Robot* unit = new Robot();
@@ -53,10 +50,15 @@ namespace Game{
         }
     }
 
-    bool Bot::make_turn(){
-        std::cout << "Bot turn\n";
+    GameStatus Bot::make_turn(){
+        out.print_msg("Bot turn");
+        Utils::log.game_info_log("Bot turn");
         bool action = false;
         for (Robot* unit : units){
+            if (unit->is_dead()){
+                continue;
+            }
+            
             use_ability(unit);
 
             IAbility* ability = unit->find_ability("hit");
@@ -84,7 +86,10 @@ namespace Game{
             }
         }
         end_turn();
-        return action;
+        if (action){
+            return PLAYING;
+        }
+        return DEFEAT;
         
     }
 
@@ -117,21 +122,21 @@ namespace Game{
         ActionDirection direction = unit->get_cell()->get_direction(targets.at(index));
 
         if (unit->move(direction)){
-                std::cout << "Bot moved\n";
+            out.print_msg("Bot moved");
             return true;
-            }
+        }
         return false;
     }
 
     bool Bot::attack(Robot* unit, Robot* target){
-        std::cout << "Bot attacked\n";
+        out.print_msg("Bot attacked");
         target->hitted(unit->get_attack());
         return true;
     }
 
     bool Bot::heal(Robot* unit, Robot* target){
         if (target->heal(unit->get_attack())){
-            std::cout << "Bot healed\n";
+            out.print_msg("Bot healed");
             return true;
         }
         else {
@@ -145,7 +150,19 @@ namespace Game{
     }
 
     void Bot::add_unit(Robot* robot){
+        robot->set_team(team_id);
+        robot->add_ability(new MoveAbility);
+        robot->add_ability(new AttackAbility);
+        robot->add_ability(new HelpAbility);
+        if (rand.get_float(0, 1) < 0.5f){
+            robot->add_ability(new TeleportAbility);
+        }
+        else{
+            robot->add_ability(new HealAbility);
+        }
         this->units.push_back(robot);
+
+        Utils::log.info_log("Bot added unit");
     }
 
     std::vector<Robot*> Bot::get_units() const{
@@ -164,7 +181,39 @@ namespace Game{
                 ability->apply(TeleportArgs(unit, radar));
                 return;
             }
-            std::cout << "Not any ability\n";
+        }
+    }
+
+    void Bot::clear_effects(){
+        for (Robot* unit : units){
+            unit->clear_effects();
+        }
+    }
+
+    void Bot::reset_energy(){
+        for (Robot* unit : units){
+            unit->reset_energy();
+        }
+    }
+
+    nlohmann::json Bot::serialize() const{
+        nlohmann::json j = Player::serialize();
+        
+        j["units"] = nlohmann::json::array();
+        for (Robot* unit : units){
+            j["units"].push_back(unit->serialize());
+        }
+        return j;
+        
+    }
+
+    void Bot::deserialize(const nlohmann::json& j, Map2D* map){
+        Player::deserialize(j);
+
+        for (auto unit_json : j.at("units")){
+            Robot* unit = new Robot();
+            unit->deserialize(unit_json, map);
+            units.push_back(unit);
         }
     }
 }

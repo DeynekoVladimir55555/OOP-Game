@@ -1,0 +1,16 @@
+{
+    "move": "move",
+    "attack": "attack",
+    "up": "up",
+    "down": "down",
+    "left": "left",
+    "right": "right",
+    "roundhit": "roundhit",
+    "farhit": "farhit",
+    "heal": "heal",
+    "teleport": "tp",
+    "menu": "menu",
+    "help": "help",
+    "inv": "inv",
+    "skip": "skip"
+}

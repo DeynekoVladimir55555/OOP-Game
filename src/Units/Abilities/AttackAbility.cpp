@@ -1,8 +1,8 @@
-#include <iostream>
 #include "AttackAbility.h"
-#include "Robot.h"
-#include "Radar2D.h"
-#include "../Level/Map/Cell2D.h"
+#include "../Robot.h"
+#include "../../Level/Map/Radar2D.h"
+#include "../../Loggers/LoggerSystem.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
 
 namespace Game{
     bool AttackAbility::apply(const AbilityArgs& args, bool energy_cost){
@@ -17,20 +17,24 @@ namespace Game{
 
         Cell2D* pos = attack_args->actor->get_cell()->get_sibling(attack_args->direction);
         if (!pos){
-            std::cout << "Cell not found\n";
+            Utils::log.game_err_log("Not cell found");
+            out.print_msg("Cell not found");
             return false;
         }
         Robot* target = pos->get_unit();
         if (!target){
-            std::cout << "Unit not found\n";
+            Utils::log.game_err_log("No unit found");
+            out.print_msg("Unit not found");
             return false;
         }
 
         if (target->same_team(attack_args->actor)){
-            std::cout << "Attacking friend unit";
+            Utils::log.game_err_log("Friend attack");
+            out.print_msg("Attacking friend unit");
             return false;
         }
         target->hitted(attack_args->actor->get_attack());
+        Utils::log.game_info_log("Attacking");
         return true;
     }
 

@@ -1,3 +1,4 @@
+#include <nlohmann/json.hpp>
 #include "Map2D.h"
 
 namespace Game{
@@ -71,6 +72,36 @@ namespace Game{
             for (int j = 0; j < this->size.cols; j++){
                 if (map[i][j].get_status() != BLOCKED){
                     map[i][j].set_visibility(INVISIBLE);
+                }
+            }
+        }
+    }
+
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(MapSize2D, lines, cols)
+
+    nlohmann::json Map2D::serialize() const{
+        nlohmann::json j;
+        j["MapSize"] = size;
+        
+        j["cells"] = nlohmann::json::array();
+        for (size_t line = 0; line < size.lines; line++){
+            for (size_t col = 0; col < size.cols; col++){
+                if (Cell2D* cell = get_cell(line, col)){
+                    j["cells"].push_back(cell->serialize());
+                }
+            }
+        }
+        return j;
+    }
+
+    void Map2D::deserialize(const nlohmann::json& j){
+        init(DECART, j.at("MapSize"), true);
+        if (j.contains("cells") && j["cells"].is_array()){
+            for (auto cell_json : j["cells"]){
+                int x = cell_json.value("x", -1);
+                int y = cell_json.value("y", -1);
+                if (Cell2D* cell = get_cell(y, x)){
+                    cell->deserialize(cell_json);
                 }
             }
         }

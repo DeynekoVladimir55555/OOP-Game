@@ -1,5 +1,8 @@
+#include <nlohmann/json.hpp>
 #include "Cell2D.h"
 #include "IEffect.h"
+#include "EffectFactory.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     Cell2D::Cell2D(){
@@ -17,8 +20,8 @@ namespace Game{
         this->down_cell = nullptr;
         this->left_cell = nullptr;
         this->status = FREE;
-        this->passability = 2;
-        this->visibility = INVISIBLE;
+        this->passability = 1;
+        this->visibility = BASE_VISIBLE_STATUS;
     }
 
     void Cell2D::set_siblings(Cell2D* up, Cell2D* right, Cell2D* down, Cell2D* left){
@@ -81,6 +84,7 @@ namespace Game{
         }
 
         status = !unit ? FREE: OCCUPATED;
+        Utils::log.game_info_log("Unit setted at " + std::to_string(pos.x + 1) + "," + std::to_string(pos.y + 1));
     }
 
     Robot* Cell2D::get_unit(){
@@ -105,5 +109,56 @@ namespace Game{
 
     void Cell2D::add_effect(IEffect* effect){
         effects.push_back(effect);
+    }
+
+    void Cell2D::set_passability(int value){
+        if (value > 0){
+            passability = value;
+        }
+    }
+
+    NLOHMANN_JSON_SERIALIZE_ENUM(CellStatus, {
+        {FREE, "FREE"},
+        {BLOCKED, "BLOCKED"},
+        {OCCUPATED, "OCCUPATED"},
+        {BUILDING, "BUILDING"}
+    })
+    NLOHMANN_JSON_SERIALIZE_ENUM(VisibleStatus, {
+        {VISIBLE, "VISIBLE"},
+        {PARTICULLARY, "PARTICULLARY"},
+        {INVISIBLE, "INVISIBLE"}
+    })
+
+    nlohmann::json Cell2D::serialize() const{
+        nlohmann::json j;
+        j["x"] = pos.x;
+        j["y"] = pos.y;
+        j["status"] = status;
+        j["passability"] = passability;
+        j["visibility"] = visibility;
+
+        j["effects"] = nlohmann::json::array();
+        for (const IEffect* effect : effects){
+            if (effect){
+                j["effects"].push_back(effect->serialize());
+            }
+        }
+        return j;
+    }
+
+    void Cell2D::deserialize(const nlohmann::json& j){
+        status = j.value("status", FREE);
+        passability = j.value("passability", 0);
+        visibility = j.value("visibility", VISIBLE);
+
+        if (j["effects"].is_array()){
+            for (auto effect_json : j["effects"]){
+                IEffect* effect = EffectFactory::create(effect_json.at("name"));
+                if (effect){
+                    effect->deserialize(effect_json);
+                    effects.push_back(effect);
+                }
+            }
+        }
     }
 }

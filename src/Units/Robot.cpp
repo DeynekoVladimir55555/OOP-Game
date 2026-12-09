@@ -1,8 +1,13 @@
-#include <iostream>
+#include <nlohmann/json.hpp>
 #include "Robot.h"
+#include "../Level/Map/Map2D.h"
 #include "../Level/Map/Cell2D.h"
 #include "Abilities/BaseAbility.h"
-#include "ShieldEffect.h"
+#include "../Level/Map/ShieldEffect.h"
+#include "Abilities/AbilityFactory.h"
+#include "../Level/Map/EffectFactory.h"
+#include "../Loggers/LoggerSystem.h"
+#include "../GameManager/IOSystem/OutputSystem.h"
 
 namespace Game{
     Robot::Robot():hp(0),max_hp(0),energy(0),max_energy(0),
@@ -28,10 +33,10 @@ namespace Game{
         this->abilities = abilities;
         this->speed = speed;
         this->type = type;
+        this->cell = cell;
         if (cell){
             cell->set_unit(this);
         }
-        this->cell = cell;
         this->team_id = team_id;
         set_max_hp(max_hp);
         set_max_energy(max_energy);
@@ -91,8 +96,7 @@ namespace Game{
         max_energy += 20;
         energy = max_energy;
         attack += 5;
-        
-        
+        Utils::log.info_log("Level increased");
     }
 
     bool Robot::move(ActionDirection direction, size_t speed){
@@ -108,7 +112,7 @@ namespace Game{
         }
         Robot* target = cell->get_unit();
         if (!target){
-            std::cout << "No entity found.";
+            out.print_msg("No entity found");
             return false;
         }
 
@@ -126,6 +130,7 @@ namespace Game{
     }
 
     void Robot::hitted(size_t value){
+        Utils::log.game_info_log("Taking damage");
         IEffect* shield = find_effect("shield");
         int damage;
         if (shield){
@@ -137,10 +142,10 @@ namespace Game{
         Position2D pos = cell->get_position();
         if (hp > damage){
             set_hp(hp - damage);
-            std::cout << "Hitted, pos " << pos.x + 1 << ";" << pos.y + 1 << ", hp " << hp << '\n';
+            out.print_msg({"Hitted, pos ", std::to_string(pos.x + 1), ";", std::to_string(pos.y + 1), ", hp ", std::to_string(hp)}, "");
         }
         else {
-            std::cout << "Dead, pos "<< pos.x + 1 << ";" << pos.y + 1 << "\n";
+            out.print_msg({"Dead, pos ", std::to_string(pos.x + 1), ";", std::to_string(pos.y + 1)}, "");
             set_hp(0);
             cell->set_status(FREE);
         }
@@ -213,12 +218,14 @@ namespace Game{
     }
 
     bool Robot::spend_energy(size_t value){
+        
         if (value > energy){
-            std::cout << "Not enougth energy. Avaliable " << energy << " need " << value << "\n";
+            out.print_msg({"Not enougth energy. Avaliable ", std::to_string(energy), " need ", std::to_string(value)}, "");
             return false;
         }
 
         set_energy(energy - value);
+        Utils::log.game_info_log("Spending energy");
         return true;
     }
 
@@ -251,5 +258,113 @@ namespace Game{
     void Robot::set_buff(int value, int duration){
         damage_buff = value;
         this->duration = duration;
+    }
+
+    void Robot::set_ability_used(bool status){
+        ability_used = status;
+    }
+
+    bool Robot::get_ability_used() const{
+        return ability_used;
+    }
+
+    void Robot::clear_effects(){
+        for (IEffect* effect : effects){
+            delete effect;
+        }
+        effects.clear();
+    }
+
+    void Robot::reset_energy(){
+        energy = max_energy;
+    }
+
+    NLOHMANN_JSON_SERIALIZE_ENUM(PlayerType, {
+        {BASE, "BASE"},
+        {HUMAN, "HUMAN"},
+        {AI, "BOT"}
+    })
+
+    nlohmann::json Robot::serialize() const{
+        nlohmann::json j;
+        j["team_id"] = team_id;
+        j["type"] = type;
+        j["hp"] = hp;
+        j["max_hp"] = max_hp;
+        j["energy"] = energy;
+        j["max_energy"] = max_energy;
+        j["attack"] = attack;
+        j["speed"] = speed;
+        j["exp"] = exp;
+        j["level_up_exp"] = level_up_exp;
+        j["level"] = level;
+        j["damage_buff"] = damage_buff;
+        j["duration"] = duration;
+
+        if (cell){
+            j["x"] = cell->get_position().x;
+            j["y"] = cell->get_position().y;
+        }
+        else{
+            j["x"] = -1;
+            j["y"] = -1;
+        }
+
+        j["abilities"] = nlohmann::json::array();
+        for (const IAbility* abil : abilities){
+            if (abil){
+                j["abilities"].push_back(abil->serialize());
+            }
+        }
+
+        j["effects"] = nlohmann::json::array();
+        for (const IEffect* effect : effects){
+            if (effect){
+                j["effects"].push_back(effect->serialize());
+            }
+        }
+        return j;
+    }
+
+    void Robot::deserialize(const nlohmann::json& j, Map2D* map){
+        team_id = j.at("team_id");
+        type = j.at("type");
+        max_hp = j.at("max_hp");
+        set_hp(max_hp);
+        max_energy = j.at("max_energy");
+        set_energy(max_energy);
+        attack = j.at("attack");
+        speed = j.at("speed");
+        exp = j.at("exp");
+        level_up_exp = j.at("level_up_exp");
+        level = j.at("level");
+        damage_buff = j.at("damage_buff");
+        duration = j.at("duration");
+
+        if (map){
+            if (Cell2D* pos = map->get_cell(j.at("y"), j.at("x"))){
+                set_cell(pos);
+            }
+        }
+
+        if (j["abilities"].is_array()){
+            for (auto abil_json : j["abilities"]){
+                IAbility* ability = AbilityFactory::create(abil_json.at("name"));
+                if (ability){
+                    ability->deserialize(abil_json);
+                    abilities.push_back(ability);
+                }
+            }
+        }
+
+        if (j["effects"].is_array()){
+            for (auto effect_json : j["effects"]){
+                IEffect* effect = EffectFactory::create(effect_json.at("name"));
+                if (effect){
+                    effect->deserialize(effect_json);
+                    effects.push_back(effect);
+                }
+            }
+        }
     }
 }

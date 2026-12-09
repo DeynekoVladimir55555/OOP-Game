@@ -1,9 +1,10 @@
-#include <iostream>
 #include "TeleportAbility.h"
-#include "../Level/Map/Cell2D.h"
-#include "Robot.h"
-#include "Radar2D.h"
-#include "../../Constants.h"
+#include "../../Level/Map/Cell2D.h"
+#include "../Robot.h"
+#include "../../Level/Map/Radar2D.h"
+#include "../../../Constants.h"
+#include "../../Loggers/LoggerSystem.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
 
 namespace Game{
     bool TeleportAbility::apply(const AbilityArgs& args, bool energy_cost){
@@ -13,12 +14,12 @@ namespace Game{
         }
 
         if (!check_apply(teleport_args->actor)){
-            std::cout << "Overload, could not apply ability\n";
             return false;
         }
 
         if (energy_cost){
             if (!(teleport_args->actor->spend_energy(40 - level * 2))){
+                Utils::log.game_err_log("No energy");
                 return false;
             }
         }
@@ -34,6 +35,7 @@ namespace Game{
         Cell2D* pos = tp_args.actor->get_cell();
         Cell2D* destination = tp_args.destination;
         if (destination->get_status() != FREE){
+            Utils::log.game_err_log("Cell is not avaiable to teleport");
             return false;
         }
 
@@ -41,7 +43,10 @@ namespace Game{
         destination->set_status(OCCUPATED);
         pos->set_status(FREE);
         destination->set_unit(tp_args.actor);
-        std::cout << "Teleported\n";
+        Utils::log.game_info_log("Teleporting");
+        out.print_msg("Teleported");
+
+        teleport_args->actor->set_ability_used(true);
         return true;
     }
 

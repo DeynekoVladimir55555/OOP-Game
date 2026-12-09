@@ -1,6 +1,7 @@
-#include <iostream>
+#include <nlohmann/json.hpp>
 #include "InventoryItem.h"
-#include "Robot.h"
+#include "../Robot.h"
+#include "../../GameManager/IOSystem/OutputSystem.h"
 
 namespace Game{
     InventoryItem::InventoryItem(std::string name, int value){
@@ -25,6 +26,20 @@ namespace Game{
     }
 
     void InventoryItem::print(){
-        std::cout << "\t" << name << " item" << "\n";
+        out.print_msg({"\t", name, " item"}, "");
+    }
+
+    nlohmann::json InventoryItem::serialize() const{
+        nlohmann::json j;
+        j["name"] = name;
+        j["value"] = value;
+        return j;
+    }
+
+    void InventoryItem::deserialize(const nlohmann::json& j){
+        if (j.at("name") != name){
+            return;
+        }
+        value = j.at("value");
     }
 }

@@ -5,7 +5,9 @@
 #include "IEffect.h"
 
 namespace Game{
-    static const std::string BASE_ITEM = "heal";
+    inline static const std::string BASE_ITEM = "heal";
+    inline static const std::string ADD_ITEM_EFFECT_NAME = "additem";
+    inline static const int ITEM_VALUE = 10;
 
     class ItemAddEffect : public IEffect{
         static const std::string NAME;
@@ -20,6 +22,8 @@ namespace Game{
         int stack(int stack_value) override;
         void update() override;
         bool is_active() const override;
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j) override;
     };
 }
 

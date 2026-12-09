@@ -3,7 +3,8 @@
 #include "IEffect.h"
 
 namespace Game{
-    static const int SLOWNESS_DURATION = 2;
+    inline static const int SLOWNESS_DURATION = 2;
+    inline static const std::string SLOWNESS_EFFECT_NAME = "slow";
 
     class SlownessEffect : public IEffect{
         static const std::string NAME;
@@ -15,6 +16,8 @@ namespace Game{
         int stack(int stack_value) override;
         void update() override;
         bool is_active() const override;
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j) override;
     };
 }
 
