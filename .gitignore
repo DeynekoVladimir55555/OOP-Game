@@ -74,7 +74,7 @@ Testing/
 # patch file
 *.patch
 
-# user saves
+# campaing levels
 saves/*
 !saves/test2.json
 !saves/lvl1.json
