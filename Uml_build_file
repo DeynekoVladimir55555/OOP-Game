@@ -720,3 +720,243 @@ namespace Game {
 ' --- Межпакетные зависимости ---
 Game.InputSystem ..> Game.CommandId
 @enduml
+
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+namespace Game {
+    struct LevelData{
+        Level* level
+        int main_team
+    }
+
+    struct GeneratedMap{
+      Map2D* map
+      std::vector<Position2D> fabric_poses
+    }
+
+    interface IGame {
+        + {abstract} init(level_count : int) : void
+        + {abstract} start_new() : bool
+        + {abstract} get_level() : Level*
+        + {abstract} run() : GameStatus
+        + {abstract} serialize() : json
+        + {abstract} deserialize(j : json) : void
+    }
+
+    class Game {
+        - level_provider : T*
+        - main_team : Team*
+        - level : Level*
+        - status : GameStatus
+        + init(level_count : int) : void
+        + start_new() : bool
+        + run() : GameStatus
+        + serialize() : json
+        + deserialize(j : json) : void
+    }
+
+    class GameManager {
+        - active_game : IGame*
+        - is_running : bool
+        + run_main_menu() : void
+        - start_new_game() : void
+        - handle_game_result(result : GameStatus) : void
+        - load_game() : void
+        - save_game() : void
+        - set_difficulty() : void
+        - set_log_level() : void
+    }
+
+    class GameFactory {
+        + {static} create(name : string) : IGame*
+    }
+
+    class SaveManager <Singleton> {
+        - folder_path : string
+        + {static} get_instance(folder_path : string) : SaveManager&
+        + save(game : IGame*, file_name : string) : void
+        + load(file_name : string) : IGame*
+    }
+
+    class GameContext <Singleton> {
+        - difficulty : IGameDifficulty*
+        + {static} get_instance() : GameContext&
+        + set_difficulty(difficulty : IGameDifficulty*) : void
+        + load_difficulty(j : json) : void
+        + save_difficulty() : json
+        + get_difficulty() : IGameDifficulty*
+    }
+
+    interface IGameDifficulty {
+        + {abstract} get_name() : string
+        + {abstract} init() : void
+        + {abstract} twise_ability() : bool
+        + {abstract} random_effect() : bool
+        + {abstract} save_effects() : bool
+        + {abstract} upgrade_abilities() : bool
+        + {abstract} serialize() : json
+        + {abstract} deserialize(j : json) : void
+    }
+
+    class EasyDifficulty {
+        - f_twise_ability : bool
+        - f_random_status : bool
+        - f_save_status : bool
+        - f_upgrade_abilities : bool
+        + get_name() : string
+        + init() : void
+        + serialize() : json
+        + deserialize(j : json) : void
+    }
+
+    class HardDifficulty {
+        - f_twise_ability : bool
+        - f_random_status : bool
+        - f_save_status : bool
+        - f_upgrade_abilities : bool
+        + get_name() : string
+        + init() : void
+        + serialize() : json
+        + deserialize(j : json) : void
+    }
+
+    class DifficultyFactory {
+        + {static} create(name : string) : IGameDifficulty*
+    }
+
+    interface ILevelProvider {
+        + {abstract} get_name() : string
+        + {abstract} next_level(player : Team*) : Level*
+        + {abstract} has_next_level() : bool
+        + {abstract} get_main_team() : int
+        + {abstract} serialize() : json
+        + {abstract} deserialize(j : json) : void
+    }
+
+    class FileLevelProvider {
+        - level_count : int
+        - levels : vector<string>
+        - level_index : int
+        - main_team : int
+        + next_level(player : Team*) : Level*
+        + has_next_level() : bool
+        + serialize() : json
+        + deserialize(j : json) : void
+    }
+
+    class RandomLevelProvider {
+        - name : string
+        - levels_count : int
+        - level_index : int
+        - main_team : int
+        + next_level(player : Team*) : Level*
+        + has_next_level() : bool
+        + serialize() : json
+        + deserialize(j : json) : void
+    }
+
+    class InputSystem <Singleton> {
+        - commands : unordered_map<string, string>
+        + {static} get_instance() : InputSystem&
+        + set_config(file : string) : void
+        + read_command(pos : Position2D) : CommandId
+        + read_menu_mode(mode : int*) : void
+    }
+
+    class OutputSystem <Singleton> {
+        - out : ostream*
+        + {static} get_instance(out : ostream&) : OutputSystem&
+        + set_stream(stream : ostream&) : void
+        + print_msg(msg : string_view, end : string_view) : void
+    }
+
+    class Level {
+        - teams : vector<Team*>
+        - map : Map2D*
+        - active_team : int
+        - losers : int
+        + init() : void
+        + start() : GameStatus
+        + update_map() : void
+        + find_team(id : int) : Team*
+        + add_team(team : Team*) : void
+        + serialize() : json
+        + deserialize(j : json) : void
+    }
+
+    class LevelGenerator {
+        - map_gen : MapGenerator*
+        - rand : Randomizer*
+        - radar : Radar2D*
+        - factories : vector<Factory*>
+        + generate_level(params : LevelGenParams) : LevelData
+    }
+
+    class MapGenerator {
+        - rand : Randomizer*
+        + generate_map(size : MapSize2D, params : MapGenParams) : GeneratedMap
+    }
+
+    class Team {
+        - {static} max_id : int
+        - id : int
+        - active_player : int
+        - dead : bool
+        - turn : GameStatus
+        - fog : FogManager*
+        - teammates : vector<Player*>
+        - factories : vector<Factory*>
+        + init(map : Map2D*) : void
+        + make_turn() : GameStatus
+        + is_dead() : bool
+        + clear_effects() : void
+        + reset_energy() : void
+        + serialize() : json
+        + deserialize(j : json, map : Map2D*, radar : Radar2D*) : void
+    }
+
+    IGame <|.. Game
+    GameManager o-- IGame
+    GameFactory ..> Game : creates
+    SaveManager ..> IGame : saves/loads
+    GameContext o-- IGameDifficulty
+    IGameDifficulty <|.. EasyDifficulty
+    IGameDifficulty <|.. HardDifficulty
+    DifficultyFactory ..> IGameDifficulty : creates
+    ILevelProvider <|.. FileLevelProvider
+    ILevelProvider <|.. RandomLevelProvider
+    Game o-- ILevelProvider
+    Game o-- Level
+    Game o-- Team
+    LevelGenerator o-- MapGenerator
+    LevelGenerator ..> LevelData : generates
+    MapGenerator ..> GeneratedMap : generates
+    ILevelProvider ..> Level
+}
+
+namespace Utils {
+    class FileLogger {
+        - file : ofstream
+        - file_name : string
+        + FileLogger(file_name : string)
+        + log(prefix : string, info : string) : bool
+    }
+    
+    class LoggerSystem <Singleton> {
+        - info_logger : FileLogger*
+        - err_logger : FileLogger*
+        - log_level : int
+        + {static} get_instance() : LoggerSystem&
+        + set_log_level(level : int) : void
+        + info_log(info : string) : void
+        + err_log(err : string) : void
+        + game_info_log(game_info : string) : void
+        + game_err_log(game_err : string) : void
+    }
+
+    LoggerSystem *-- FileLogger
+}
+@enduml
