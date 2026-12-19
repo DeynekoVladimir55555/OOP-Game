@@ -28,9 +28,9 @@ namespace Game{
         T level_provider;
         Team* main_team;
         Level* level;
-        GameStatus status = PLAYING;
+        GameStatus status;
     public:
-        Game(int level_count):main_team(nullptr),level_provider(level_count),level(nullptr){}
+        Game(int level_count):main_team(nullptr),level_provider(level_count),level(nullptr),status(PLAYING){}
 
         ~Game(){
             clear_level();
