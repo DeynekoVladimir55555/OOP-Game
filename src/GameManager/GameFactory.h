@@ -8,11 +8,11 @@ namespace Game{
 
     class GameFactory{
         template <typename T>
-        static IGame* create_instance(){
-            return new Game<T>;
+        static IGame* create_instance(int level_count){
+            return new Game<T>(level_count);
         }
     public:
-        static IGame* create(const std::string& name);
+        static IGame* create(const std::string& name, int level_count);
     };
 }
 

@@ -83,7 +83,7 @@ namespace Game{
             return nullptr;
         }
 
-        IGame* game = GameFactory::create(game_json.at("name"));
+        IGame* game = GameFactory::create(game_json.at("name"), BASE_LEVEL_COUNT);
         game->deserialize(game_json);
         return game;
     }

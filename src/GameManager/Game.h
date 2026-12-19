@@ -3,7 +3,6 @@
 #include <type_traits>
 #include <nlohmann/json.hpp>
 #include "IGame.h"
-#include "ILevelProvider.h"
 #include "../../Constants.h"
 #include "../Level/Team/Team.h"
 #include "../Level/Team/Human.h"
@@ -23,19 +22,18 @@ namespace Game{
     
     template <typename T>
     class Game : public IGame{
-        static_assert(std::is_base_of_v<ILevelProvider, T>,
-            "T nust be a derived class of ILevelProvider");
         static_assert(!std::is_abstract_v<T>,
             "T must not be a abstract class");
         
-        T* level_provider;
+        T level_provider;
         Team* main_team;
         Level* level;
         GameStatus status = PLAYING;
     public:
-        void init(int level_count){
-            main_team = nullptr;
-            level_provider = new T(level_count);
+        Game(int level_count):main_team(nullptr),level_provider(level_count),level(nullptr){}
+
+        ~Game(){
+            clear_level();
         }
 
         Level* get_level() const override{
@@ -43,10 +41,11 @@ namespace Game{
         }
 
         bool start_new() override{
-            Level* new_level = level_provider->next_level(main_team);
+            Level* new_level = level_provider.next_level(main_team);
             if (new_level){
+                clear_level();
                 level = new_level;
-                main_team = level->find_team(level_provider->get_main_team());
+                main_team = level->find_team(level_provider.get_main_team());
                 if (!context.get_difficulty()->save_effects()){
                     main_team->clear_effects();
                 }
@@ -55,6 +54,13 @@ namespace Game{
             }
 
             return false;
+        }
+
+        void clear_level(){
+            if (level){
+                delete level;
+                level = nullptr;
+            }
         }
         
         GameStatus run() override{
@@ -67,7 +73,7 @@ namespace Game{
                 }
 
                 if (status == ENDED){
-                    if (level_provider->has_next_level()){
+                    if (level_provider.has_next_level()){
                         if (!start_new()){
                             return ERROR;
                         };
@@ -84,10 +90,10 @@ namespace Game{
 
         nlohmann::json serialize() const override{
             nlohmann::json j;
-            j["name"] = level_provider->get_name();
+            j["name"] = level_provider.get_name();
             j["main_team"] = main_team->get_id();
             j["status"] = EXITED;
-            j["provider"] = level_provider->serialize();
+            j["provider"] = level_provider.serialize();
             j["level"] = level->serialize();
 
             j["context"] = context.save_difficulty();
@@ -98,8 +104,8 @@ namespace Game{
             level = new Level();
             level->deserialize(j.at("level"));
 
-            level_provider = new T(BASE_LEVEL_COUNT);
-            level_provider->deserialize(j.at("provider"));
+            level_provider = T(BASE_LEVEL_COUNT);
+            level_provider.deserialize(j.at("provider"));
 
             status = j.at("status");
             main_team = level->find_team(j.at("main_team"));

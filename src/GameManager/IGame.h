@@ -9,7 +9,6 @@ namespace Game{
     class IGame{
     public:
         virtual ~IGame() = default;
-        virtual void init(int level_count) = 0;
 
         virtual bool start_new() = 0;
         virtual Level* get_level() const = 0;
