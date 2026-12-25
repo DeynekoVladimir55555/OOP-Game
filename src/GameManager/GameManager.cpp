@@ -38,18 +38,15 @@ namespace Game{
 
             case 1:
                 clear_active_game();
-                active_game = GameFactory::create(FILE_PROVIDER_NAME);
-                active_game->init(-1);
+                active_game = GameFactory::create(FILE_PROVIDER_NAME, BASE_LEVEL_COUNT);
             break;
             case 2:
                 clear_active_game();
-                active_game = GameFactory::create(RANDOM_PROVIDER_NAME);
-                active_game->init(RANDOM_LEVEL_COUNT);
+                active_game = GameFactory::create(RANDOM_PROVIDER_NAME, RANDOM_LEVEL_COUNT);
             break;
             case 3:
                 clear_active_game();
-                active_game = GameFactory::create(ENDLESS_PROVIDER_NAME);
-                active_game->init(-1);
+                active_game = GameFactory::create(ENDLESS_PROVIDER_NAME, BASE_LEVEL_COUNT);
             break;
             default:
                 out.print_msg("Incorrect mode");
@@ -103,6 +100,7 @@ namespace Game{
     void GameManager::save_game(){
         if (!active_game){
             out.print_msg("No game, nothing to save");
+            return;
         }
         out.print_msg("Enter save name:");
         std::string name = InputSystem::read_line();

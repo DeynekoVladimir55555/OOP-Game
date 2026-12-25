@@ -6,8 +6,8 @@
 #include "../Loggers/LoggerSystem.h"
 
 namespace Game{
-    IGame* GameFactory::create(const std::string& name){
-        static const std::unordered_map<std::string, std::function<IGame*()>> games = {
+    IGame* GameFactory::create(const std::string& name, int level_count){
+        static const std::unordered_map<std::string, std::function<IGame*(int)>> games = {
             {FILE_PROVIDER_NAME, &create_instance<FileLevelProvider>},
             {RANDOM_PROVIDER_NAME, &create_instance<RandomLevelProvider>},
             {ENDLESS_PROVIDER_NAME, &create_instance<RandomLevelProvider>}
@@ -16,7 +16,7 @@ namespace Game{
         auto it = games.find(name);
         if (it != games.end()){
             Utils::log.info_log("Creating <Game> object: " + name);
-            return it->second();
+            return it->second(level_count);
         }
         return nullptr;
     }

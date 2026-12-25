@@ -14,7 +14,7 @@ namespace Game{
     }
 
     bool FileLevelProvider::has_next_level(){
-        return level_index < level_count - 1;
+        return level_index < level_count;
     }
 
     Level* FileLevelProvider::next_level(Team* player){
