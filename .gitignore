@@ -70,3 +70,12 @@ Testing/
 
 # VSCode files
 .vscode/
+
+# patch file
+*.patch
+
+# campaing levels
+saves/*
+!saves/test2.json
+!saves/lvl1.json
+!saves/lvl2.json

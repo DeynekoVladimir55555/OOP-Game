@@ -13,6 +13,9 @@ namespace Game{
     public:
         InventoryAbility() : BaseAbility("inventory", 0, 0, 0){}
         bool apply(const AbilityArgs& args, bool energy_cost = false) override;
+
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j) override;
     };
 }
 

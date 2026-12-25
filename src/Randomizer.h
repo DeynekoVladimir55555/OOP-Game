@@ -1,7 +1,7 @@
 #ifndef RANDOMIZER_H
 #define RANDOMIZER_H
 #include <random>
-#include "Constants.h"
+#include "../Constants.h"
 
 namespace Game{
     class Randomizer{
@@ -11,7 +11,7 @@ namespace Game{
         Randomizer();
         ~Randomizer();
         
-        size_t get_index(int start, int end);
+        int get_index(int start, int end);
         float get_float(float start, float end);
     };
 }

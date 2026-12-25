@@ -1,16 +1,20 @@
 #ifndef FILE_LOGGER_H
 #define FILE_LOGGER_H
 #include <string>
-#include "Logger.h"
+#include <fstream>
 
 namespace Utils{
-    class FileLogger : public Utils::Logger{
-        public:
-            FileLogger();
-            ~FileLogger();
+    inline const std::string PREFIX_SEPARATOR = ": ";
 
-            void write(std::string text) override;
-            void write_line(std::string text) override;
+    class FileLogger{
+        std::ofstream file;
+        std::string file_name;
+
+        void open_file();
+        void close_file();
+    public:
+        FileLogger(std::string file_name):file_name(file_name){}
+        bool log(const std::string& prefix, const std::string& info);
     };
 }
 #endif

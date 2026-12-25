@@ -1,10 +1,12 @@
-#include <iostream>
+#include <nlohmann/json.hpp>
+#include "../../GameManager/IOSystem/OutputSystem.h"
 #include "ShieldEffect.h"
-#include "Robot.h"
+#include "../../Units/Robot.h"
 #include "Cell2D.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
-    const std::string ShieldEffect::NAME = "shield";
+    const std::string ShieldEffect::NAME = SHIELD_EFFECT_NAME;
 
     std::string ShieldEffect::get_name() const{
         return NAME;
@@ -12,8 +14,10 @@ namespace Game{
 
     bool ShieldEffect::apply(Robot* unit){
         Position2D pos = unit->get_cell()->get_position();
-        std::cout << "Shield pos " << pos.x + 1 << "," << pos.y + 1 << "\n";
-        IEffect* shield = unit->find_effect("shield");
+        out.print_msg({"Shield pos ", std::to_string(pos.x + 1), ",", std::to_string(pos.y + 1), "\n"}, "");
+        Utils::log.game_info_log("Effect applied: " + SHIELD_EFFECT_NAME);
+
+        IEffect* shield = unit->find_effect(SHIELD_EFFECT_NAME);
         if (shield){
             return stack(BASE_DURABILITY);
         }
@@ -24,7 +28,7 @@ namespace Game{
 
     int ShieldEffect::stack(int stack_value){
         if (stack_value >= 0){
-            std::cout << "Increased shield " << stack_value << "\n";
+            out.print_msg({"Increased shield", std::to_string(stack_value)});
             durability += stack_value;
             return 0;
         }
@@ -36,7 +40,7 @@ namespace Game{
             durability = 0;
         }
         
-        std::cout << "Blocked damage " << -(stack_value) - damage << "\n";
+        out.print_msg({"Blocked damage", std::to_string(-(stack_value) - damage)});
         return damage;
     }
 
@@ -46,5 +50,20 @@ namespace Game{
 
     bool ShieldEffect::is_active() const{
         return durability != 0;
+    }
+
+    nlohmann::json ShieldEffect::serialize() const{
+        nlohmann::json j;
+        j["name"] = NAME;
+        j["durability"] = durability;
+        return j;
+    }
+
+    void ShieldEffect::deserialize(const nlohmann::json& j){
+        if (j.at("name") != NAME){
+            return;
+        }
+        auto debug = j.dump(2);
+        durability = j.at("durability");
     }
 }

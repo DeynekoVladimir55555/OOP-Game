@@ -1,6 +1,7 @@
 #ifndef EFFECT_H
 #define EFFECT_H
 #include <string>
+#include <nlohmann/json_fwd.hpp>
 
 namespace Game{
     class Robot;
@@ -13,6 +14,8 @@ namespace Game{
         virtual int stack(int stack_value) = 0;
         virtual void update() = 0;
         virtual bool is_active() const = 0;
+        virtual nlohmann::json serialize() const = 0;
+        virtual void deserialize(const nlohmann::json& j) = 0;
     };
 }
 

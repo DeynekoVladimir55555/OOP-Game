@@ -9,7 +9,7 @@ namespace Game{
     class Map2D;
 
     struct FogCell{
-        bool visible;
+        //bool visible;
         Cell2D* cell;
     };
 

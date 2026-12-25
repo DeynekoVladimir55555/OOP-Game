@@ -3,7 +3,8 @@
 #include "IEffect.h"
 
 namespace Game{
-    static const int BASE_DURABILITY = 100;
+    inline static const int BASE_DURABILITY = 100;
+    inline static const std::string SHIELD_EFFECT_NAME = "shield";
 
     class ShieldEffect : public IEffect{
         static const std::string NAME;
@@ -16,6 +17,8 @@ namespace Game{
         int stack(int stack_value) override;
         void update() override;
         bool is_active() const override;
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j) override;
     };
 }
 

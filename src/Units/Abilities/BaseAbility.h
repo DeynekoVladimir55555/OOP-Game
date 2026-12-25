@@ -21,6 +21,8 @@ namespace Game{
         int get_level() const override;
         int get_max_level() const override;
         int get_experience() const override;
+        nlohmann::json serialize() const override;
+        void deserialize(const nlohmann::json& j) override;
         virtual bool apply(const AbilityArgs& args, bool energy_cost = true) override = 0;
     };
 }

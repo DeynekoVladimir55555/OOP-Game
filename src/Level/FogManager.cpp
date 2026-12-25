@@ -2,6 +2,7 @@
 #include "FogManager.h"
 #include "Map/Map2D.h"
 #include "Map/Cell2D.h"
+#include "../Loggers/LoggerSystem.h"
 
 namespace Game{
     FogManager::FogManager(){
@@ -27,12 +28,14 @@ namespace Game{
 
         for (int i = 0; i < this->size.lines; i++){
             for (int j = 0; j < this->size.cols; j++){
-                this->cells[i][j] = FogCell{false, map->get_cell(i, j)};
+                //this->cells[i][j] = FogCell{false, map->get_cell(i, j)};
+                this->cells[i][j] = FogCell{map->get_cell(i, j)};
             }
         }
     }
 
     void FogManager::refresh(const std::vector<Player*>& players){
+        Utils::log.info_log("Refreshing fog for team");
         for (Player* player : players){
             if (player->get_player_type() == HUMAN){
                 for (Robot* unit : player->get_units()){
@@ -57,7 +60,7 @@ namespace Game{
                 else{
                     this->cells[i][j].cell->set_visibility(VISIBLE);
                 }
-                this->cells[i][j].visible = true;
+                //this->cells[i][j].visible = true;
             }
         }
     }

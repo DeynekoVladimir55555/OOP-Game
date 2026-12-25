@@ -1,8 +1,10 @@
 #include <algorithm>
+#include <string>
 #include "Radar2D.h"
 #include "Cell2D.h"
 #include "../../Units/Robot.h"
 #include "../../../Constants.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     Radar2D::Radar2D(Map2D* map){
@@ -30,6 +32,8 @@ namespace Game{
                 }
             }
         }
+
+        Utils::log.info_log("Targets found: " + std::to_string(result.size()));
         return result;
     }
 
@@ -58,6 +62,7 @@ namespace Game{
             }
         }
 
+        Utils::log.info_log("Targets found: " + std::to_string(result.size()));
         return result;
     }
 }

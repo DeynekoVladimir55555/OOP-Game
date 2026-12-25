@@ -1,20 +1,27 @@
 #include <iostream>
 #include "FileLogger.h"
+#include "../GameManager/IOSystem/OutputSystem.h"
 
 namespace Utils{
-    FileLogger::FileLogger(){
-
+    void FileLogger::open_file(){
+        file = std::ofstream(file_name, std::ios::app);
     }
 
-    FileLogger::~FileLogger(){
+    void FileLogger::close_file(){
+        if (file){
+            file.close();
+        }
+    }
+
+    bool FileLogger::log(const std::string& prefix, const std::string& info){
+        open_file();
         
-    }
-    
-    void FileLogger::write(std::string text){
-        std::cout << text;
-    }
+        if (!file){
+            return false;
+        }
 
-    void FileLogger::write_line(std::string text){
-        std::cout << text << '\n';
+        file << prefix << PREFIX_SEPARATOR << info << "\n";
+        close_file();
+        return true;
     }
 }

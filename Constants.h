@@ -35,6 +35,7 @@ namespace Game{
     };
 
     enum PlayerType{
+        BASE,
         HUMAN,
         AI
     };
@@ -50,13 +51,22 @@ namespace Game{
         INVISIBLE
     };
 
+    enum GameStatus{
+        PLAYING,
+        VICTORY,
+        DEFEAT,
+        EXITED,
+        ENDED,
+        ERROR
+    };
+
     inline const std::vector<ActionDirection> DIRECTIONS_2D = {
         UP,
         DOWN,
         LEFT,
         RIGHT
     };
-    inline const size_t MIN_MAP_SIZE = 15, MAX_MAP_SIZE = 50;
+    inline const int MIN_MAP_SIZE = 5, MAX_MAP_SIZE = 15;
     inline const size_t ENERGY_REGEN = 10;
 }
 #endif

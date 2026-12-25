@@ -1,10 +1,11 @@
 #include <vector>
 #include <iostream>
 #include "RoundAttackAbility.h"
-#include "../Level/Map/Cell2D.h"
-#include "Robot.h"
-#include "Radar2D.h"
-#include "OverloadEffect.h"
+#include "../../Level/Map/Cell2D.h"
+#include "../Robot.h"
+#include "../../Level/Map/Radar2D.h"
+#include "../../Level/Map/OverloadEffect.h"
+#include "../../Loggers/LoggerSystem.h"
 
 namespace Game{
     bool RoundAttackAbility::apply(const AbilityArgs& args, bool energy_cost){
@@ -14,7 +15,6 @@ namespace Game{
         }
 
         if (!check_apply(round_args->actor)){
-            std::cout << "Overload, could not apply ability\n";
             return false;
         }
 
@@ -31,6 +31,7 @@ namespace Game{
 
                 if (energy_cost){
                     if (!(round_args->actor->spend_energy(5))){
+                        Utils::log.game_err_log("No energy");
                         return flag;
                     }
                 }
@@ -42,6 +43,8 @@ namespace Game{
                 flag = true;
             }
         }
+
+        round_args->actor->set_ability_used(true);
         return true;
     }
 }
